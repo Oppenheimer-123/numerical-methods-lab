@@ -1,0 +1,105 @@
+# Scalar Root Finding
+
+[中文学习笔记](root_finding_zh.md)
+
+Given a real scalar function $f$, seek a root $r$ with $f(r)=0$. An algorithm produces approximations $x_k$. When a trusted reference root is available, measure the **absolute forward error** $|x_k-r|$. The **absolute residual** $|f(x_k)|$ can also be measured when the root is unknown.
+
+## Bisection
+
+Assume $a<b$, $f$ is continuous on $[a,b]$, and $f(a)$ and $f(b)$ have opposite signs. The intermediate value theorem gives at least one root in the bracket. A zero at either endpoint can be returned immediately.
+
+Let $[a_{k-1},b_{k-1}]$ be the bracket before midpoint $k$, with $[a_0,b_0]=[a,b]$. Compute $x_k=(a_{k-1}+b_{k-1})/2$. If $f(x_k)=0$, return $x_k$. Otherwise retain the half whose endpoints still have opposite signs. Compare the signs directly in code, since multiplying two function values can overflow or round to zero.
+
+Each retained half is a subset of the previous bracket and still contains a root. Its width is exactly half of the previous width. Induction gives $b_{k-1}-a_{k-1}=(b-a)/2^{k-1}$. If the iteration continues indefinitely in exact arithmetic, the nested brackets shrink to one point $r$, which is a root by continuity. The first trial midpoint has $k=1$, so the exact-arithmetic midpoint bound is
+
+$$
+|x_k-r|\le \frac{b_{k-1}-a_{k-1}}{2} = \frac{b-a}{2^k}.
+$$
+
+For a positive absolute target $\varepsilon$, at most $\max(1,\lceil\log_2((b-a)/\varepsilon)\rceil)$ midpoint evaluations are needed to make this bound at most $\varepsilon$ in exact arithmetic. The bound halves each iteration. The actual midpoint error can increase between iterations.
+
+The implementation accepts a computed zero or a bracket error bound within the combined tolerance $\text{atol}+\text{rtol}|x_k|$. It uses the larger distance from the rounded midpoint to the two endpoints and caps the number of iterations. On very narrow floating-point brackets the midpoint may round to an endpoint, and inaccurate function evaluations can affect the signs. The error analysis assumes exact signs and arithmetic.
+
+**Limitations.** A same-sign bracket gives no general existence test. For example, $(x-1)^2$ has a root in $[0,2]$ even though both endpoint values are positive. A sign change alone also falls short if continuity fails.
+
+## Newton's method
+
+Use the tangent approximation at $x_k$, assuming $f'(x_k)\ne0$,
+
+$$
+f(x_k+s)\approx f(x_k)+f'(x_k)s.
+$$
+
+Setting the right-hand side to zero gives $s=-f(x_k)/f'(x_k)$ and the update
+
+$$
+x_{k+1}=x_k-\frac{f(x_k)}{f'(x_k)}.
+$$
+
+### Local convergence at a simple root
+
+Assume $f$ is twice continuously differentiable near $r$, $f(r)=0$, and $f'(r)\ne 0$. With signed error $e_k=x_k-r$, Taylor's theorem about $x_k$ gives
+
+$$
+0=f(x_k)-f'(x_k)e_k+\tfrac12 f''(\xi_k)e_k^2
+$$
+
+for $\xi_k$ between $x_k$ and $r$. Substitution in the update yields
+
+$$
+e_{k+1}=\frac{f''(\xi_k)}{2f'(x_k)}e_k^2 .
+$$
+
+On a sufficiently small neighborhood, $|f'|$ is bounded below by some $\mu>0$ and $|f''|$ is bounded above by $M$. Hence $|e_{k+1}|\le (M/(2\mu))|e_k|^2$. Choose the starting error small enough that this upper bound contracts within the neighborhood. In exact arithmetic the errors converge to zero. If $f''(r)\ne0$, the asymptotic ratio $|e_{k+1}|/|e_k|^2$ tends to $|f''(r)/(2f'(r))|$ when the iterates do not reach the root in finitely many steps. If $f''(r)=0$, the quadratic bound still holds and the asymptotic ratio tends to zero for such a sequence.
+
+### Multiple roots and failure modes
+
+If $f(x)=(x-r)^m g(x)$ with $m>1$, $g$ continuously differentiable, and $g(r)\ne0$, then near the root
+
+$$
+\frac{f(x)}{f'(x)}
+=\frac{x-r}{m+(x-r)g'(x)/g(x)}
+=\frac{x-r}{m}+O\!\left((x-r)^2\right).
+$$
+
+The leading error factor for the ordinary Newton iteration is therefore $(m-1)/m$, giving local linear convergence. A zero derivative at a nonroot blocks the update, and a very small nonzero derivative can cause a large step. An unfavorable start can also produce a cycle. For $f(x)=x^3-2x+2$, the start $x_0=0$ yields $x_1=1$, $x_2=0$, and repeats.
+
+The implementation records the initial point as iteration zero. It accepts a computed zero or an update satisfying both of the following inequalities.
+
+$$
+|x_{k+1}-x_k|\le \text{atol}+\text{rtol}|x_{k+1}|,\qquad
+|f(x_{k+1})|\le \text{ftol}.
+$$
+
+These tests indicate numerical termination. Newton has no bracket-based error certificate, and a step that rounds back to $x_k$ can indicate stagnation. Check the returned convergence status when the derivative vanishes or the iteration budget is exhausted.
+
+## Residuals, accuracy, and cost
+
+Near a simple root, the mean value theorem gives $|f(x)|=|f'(\eta)|\,|x-r|$ for some $\eta$ between $x$ and $r$. If $|f'|\ge\mu>0$ there, $|x-r|\le |f(x)|/\mu$. A small derivative can make a small residual compatible with appreciable forward error. Replacing $f$ by $cf$ for nonzero $c$ scales the residual by $|c|$ and leaves the Newton update unchanged in exact arithmetic. Choose $\text{ftol}$ with the scale of the function in mind.
+
+After checking the endpoints, bisection needs one new function evaluation per midpoint and reuses endpoint signs. Each completed Newton update needs a derivative at the old iterate and a function value at the new iterate. The previous residual can be reused. Iteration count, function calls, and runtime describe different costs.
+
+## Worked example
+
+For $f(x)=x^2-2$, the root in $[1,2]$ is $\sqrt{2}$. The first three bisection midpoints are $1.5$, $1.25$, and $1.375$. Their retained brackets are $[1,1.5]$, $[1.25,1.5]$, and $[1.375,1.5]$. The second midpoint is farther from the root than the first even though the bound halves.
+
+Newton's update simplifies in exact arithmetic to $x_{k+1}=(x_k+2/x_k)/2$. Starting at $x_0=3/2$ gives $x_1=17/12$ and $x_2=577/408$. For this equation the exact Newton error satisfies
+
+$$
+e_{k+1}=\frac{e_k^2}{2x_k},\qquad e_k=x_k-\sqrt{2}.
+$$
+
+The comparison uses absolute position tolerance $\text{atol}=10^{-12}$, relative position tolerance $\text{rtol}=0$, Newton residual tolerance $\text{ftol}=10^{-12}$, and a limit of 100 iterations per method. The reference $\sqrt{2}$ is evaluated with 80-digit decimal precision. Converting each binary64 iterate with `Decimal.from_float` before subtraction retains the information needed to show errors near the floating-point limit. The experiment is one deterministic run per method.
+
+- Follow the update and stopping rules in [the solver source](../src/root_finding/solvers.py).
+- Reproduce the histories and figures with [the comparison script](../examples/compare_root_finding.py).
+- See the expected behavior on boundary cases in [the tests](../tests/test_root_finding.py).
+
+## Study questions
+
+1. Prove the bracket invariant and derive the midpoint error bound. How many midpoint evaluations does the bound require for $[1,2]$ and $\varepsilon=10^{-12}$?
+2. Reproduce Newton's first two updates by hand. Which hypothesis in the local proof fails at a multiple root?
+3. Compare the residual and forward error after replacing $f(x)=x^2-2$ with $10^{-8}f(x)$. Predict which stopping rule changes before running the experiment.
+4. Trace the derivative-zero and iteration-limit cases in the solver. Explain how a caller distinguishes convergence from a returned last iterate.
+
+Further reading on Newton's method and root conditioning is available in Driscoll and Braun's *Fundamentals of Numerical Computation*. [Newton's method](https://fncbook.com/python/newton/) · [The rootfinding problem](https://fncbook.com/python/rootproblem/)
