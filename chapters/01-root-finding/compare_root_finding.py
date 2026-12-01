@@ -16,7 +16,7 @@ from matplotlib.ticker import MaxNLocator
 from root_finding import RootResult, bisection, newton
 
 FIGURE_NAME = "root_finding_comparison"
-DEFAULT_OUTPUT_DIR = Path(__file__).resolve().parents[1] / "figures"
+DEFAULT_OUTPUT_DIR = Path(__file__).resolve().parent / "figures"
 STYLE = {
     "font.family": "sans-serif",
     "font.sans-serif": ["DejaVu Sans"],

@@ -1,10 +1,10 @@
-# Scalar Root Finding
+# Chapter 01 — Root Finding
 
-[中文学习笔记](root_finding_zh.md)
+[Book contents](../../README.md) · [中文学习笔记](root_finding_zh.md)
 
 Given a real scalar function $f$, seek a root $r$ with $f(r)=0$. An algorithm produces approximations $x_k$. When a trusted reference root is available, measure the **absolute forward error** $|x_k-r|$. The **absolute residual** $|f(x_k)|$ can also be measured when the root is unknown.
 
-## Bisection
+## 1.1 Bisection Method
 
 Assume $a<b$, $f$ is continuous on $[a,b]$, and $f(a)$ and $f(b)$ have opposite signs. The intermediate value theorem gives at least one root in the bracket. A zero at either endpoint can be returned immediately.
 
@@ -22,7 +22,7 @@ The implementation accepts a computed zero or a bracket error bound within the c
 
 **Limitations.** A same-sign bracket gives no general existence test. For example, $(x-1)^2$ has a root in $[0,2]$ even though both endpoint values are positive. A sign change alone also falls short if continuity fails.
 
-## Newton's method
+## 1.2 Newton's Method
 
 Use the tangent approximation at $x_k$, assuming $f'(x_k)\ne0$,
 
@@ -35,6 +35,17 @@ Setting the right-hand side to zero gives $s=-f(x_k)/f'(x_k)$ and the update
 $$
 x_{k+1}=x_k-\frac{f(x_k)}{f'(x_k)}.
 $$
+
+The implementation records the initial point as iteration zero. It accepts a computed zero or an update satisfying both of the following inequalities.
+
+$$
+|x_{k+1}-x_k|\le \text{atol}+\text{rtol}|x_{k+1}|,\qquad
+|f(x_{k+1})|\le \text{ftol}.
+$$
+
+These tests indicate numerical termination. Newton has no bracket-based error certificate, and a step that rounds back to $x_k$ can indicate stagnation. Check the returned convergence status when the derivative vanishes or the iteration budget is exhausted.
+
+## 1.3 Convergence Analysis
 
 ### Local convergence at a simple root
 
@@ -64,22 +75,13 @@ $$
 
 The leading error factor for the ordinary Newton iteration is therefore $(m-1)/m$, giving local linear convergence. A zero derivative at a nonroot blocks the update, and a very small nonzero derivative can cause a large step. An unfavorable start can also produce a cycle. For $f(x)=x^3-2x+2$, the start $x_0=0$ yields $x_1=1$, $x_2=0$, and repeats.
 
-The implementation records the initial point as iteration zero. It accepts a computed zero or an update satisfying both of the following inequalities.
-
-$$
-|x_{k+1}-x_k|\le \text{atol}+\text{rtol}|x_{k+1}|,\qquad
-|f(x_{k+1})|\le \text{ftol}.
-$$
-
-These tests indicate numerical termination. Newton has no bracket-based error certificate, and a step that rounds back to $x_k$ can indicate stagnation. Check the returned convergence status when the derivative vanishes or the iteration budget is exhausted.
-
-## Residuals, accuracy, and cost
+### Residuals, accuracy, and cost
 
 Near a simple root, the mean value theorem gives $|f(x)|=|f'(\eta)|\,|x-r|$ for some $\eta$ between $x$ and $r$. If $|f'|\ge\mu>0$ there, $|x-r|\le |f(x)|/\mu$. A small derivative can make a small residual compatible with appreciable forward error. Replacing $f$ by $cf$ for nonzero $c$ scales the residual by $|c|$ and leaves the Newton update unchanged in exact arithmetic. Choose $\text{ftol}$ with the scale of the function in mind.
 
 After checking the endpoints, bisection needs one new function evaluation per midpoint and reuses endpoint signs. Each completed Newton update needs a derivative at the old iterate and a function value at the new iterate. The previous residual can be reused. Iteration count, function calls, and runtime describe different costs.
 
-## Worked example
+### Worked example
 
 For $f(x)=x^2-2$, the root in $[1,2]$ is $\sqrt{2}$. The first three bisection midpoints are $1.5$, $1.25$, and $1.375$. Their retained brackets are $[1,1.5]$, $[1.25,1.5]$, and $[1.375,1.5]$. The second midpoint is farther from the root than the first even though the bound halves.
 
@@ -89,13 +91,67 @@ $$
 e_{k+1}=\frac{e_k^2}{2x_k},\qquad e_k=x_k-\sqrt{2}.
 $$
 
-The comparison uses absolute position tolerance $\text{atol}=10^{-12}$, relative position tolerance $\text{rtol}=0$, Newton residual tolerance $\text{ftol}=10^{-12}$, and a limit of 100 iterations per method. The reference $\sqrt{2}$ is evaluated with 80-digit decimal precision. Converting each binary64 iterate with `Decimal.from_float` before subtraction retains the information needed to show errors near the floating-point limit. The experiment is one deterministic run per method.
+- Follow the update and stopping rules in [the solver source](../../src/root_finding/solvers.py).
+- Reproduce the histories and figures with [the comparison script](compare_root_finding.py).
+- See the expected behavior on boundary cases in [the tests](../../tests/test_root_finding.py).
 
-- Follow the update and stopping rules in [the solver source](../src/root_finding/solvers.py).
-- Reproduce the histories and figures with [the comparison script](../examples/compare_root_finding.py).
-- See the expected behavior on boundary cases in [the tests](../tests/test_root_finding.py).
+### Reproduce the comparison
 
-## Study questions
+```python
+from root_finding import bisection, newton
+
+
+def f(x: float) -> float:
+    return x * x - 2.0
+
+
+def df(x: float) -> float:
+    return 2.0 * x
+
+
+for result in (bisection(f, 1.0, 2.0), newton(f, df, 1.5)):
+    print(result.root, result.converged, result.reason)
+```
+
+From the repository root, reproduce the table, figure, and source data in PowerShell with
+
+```powershell
+.\.venv\Scripts\python.exe chapters/01-root-finding/compare_root_finding.py
+```
+
+Use `./.venv/bin/python` on macOS or Linux. Pass `--output-dir PATH` to
+write the outputs to a different directory.
+
+### Experimental results
+
+The bisection bracket is $[1,2]$ and Newton starts at its midpoint, $x_0=1.5$.
+Each deterministic run uses absolute position tolerance $\text{atol}=10^{-12}$,
+relative tolerance $\text{rtol}=0$, and a limit of 100 iterations. Newton also
+uses absolute residual tolerance $\text{ftol}=10^{-12}$. The forward error is
+measured against an 80-digit decimal reference for $\sqrt{2}$.
+Converting each binary64 iterate with `Decimal.from_float` before subtraction
+retains the information needed to measure errors near the floating-point limit.
+
+| Method | Iterations | Root estimate | Absolute error | Absolute residual |
+| --- | ---: | ---: | ---: | ---: |
+| Bisection | 40 | `1.4142135623724243` | `6.707e-13` | `1.897e-12` |
+| Newton | 5 | `1.4142135623730949` | `1.254e-16` | `4.441e-16` |
+
+![Convergence and error comparison for bisection and Newton](figures/root_finding_comparison.png)
+
+Panel **a** shows the measured error of each iterate and the bisection error
+bound. Bisection counts its first midpoint as iteration 1. Newton records
+the starting value at iteration 0 and counts update steps. The number of
+iterations is an algorithm-specific measure, and each Newton update also
+evaluates a derivative. Panel **b** compares Newton's consecutive errors
+with the leading quadratic term while that term is above the rounding
+scale. The last updates are near one half of the spacing between binary64
+numbers around the root.
+
+[Iteration data (CSV)](figures/root_finding_history.csv) ·
+[PDF](figures/root_finding_comparison.pdf) · [SVG](figures/root_finding_comparison.svg)
+
+### Study questions
 
 1. Prove the bracket invariant and derive the midpoint error bound. How many midpoint evaluations does the bound require for $[1,2]$ and $\varepsilon=10^{-12}$?
 2. Reproduce Newton's first two updates by hand. Which hypothesis in the local proof fails at a multiple root?
