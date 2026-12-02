@@ -2,6 +2,8 @@
 
 数值计算与数学研究实验平台目前提供求根工作台。可输入函数，查看求根条件和迭代轨迹，并下载本次实验的原始记录。 [英文使用指南](README.md) · [现有求根章节](../../chapters/01-root-finding/README.md)
 
+**[在线体验](https://oppenheimer-numerical-lab.streamlit.app/)**
+
 ## Windows 安装和启动
 
 安装 Python 3.11 或更新版本后，在仓库根目录打开 PowerShell，运行下面三条命令。

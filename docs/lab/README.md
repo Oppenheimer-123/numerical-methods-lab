@@ -2,7 +2,7 @@
 
 Interactive Scientific Computing & Mathematical Research Platform
 
-A local browser app for the repository's [root-finding research](../../chapters/01-root-finding/README.md). [中文使用指南](guide-zh.md) · [Architecture and extension guide](architecture.md)
+**[Open the app](https://oppenheimer-numerical-lab.streamlit.app/)**. Explore the repository's [root-finding research](../../chapters/01-root-finding/README.md). [中文使用指南](guide-zh.md) · [Architecture and extension guide](architecture.md)
 
 ## Install and start
 

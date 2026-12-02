@@ -2,7 +2,7 @@
 
 An interactive scientific computing and mathematical research platform. The current lab explores one-variable root finding.
 
-**[Run the local app](#quick-start)** · **[Chapter 01](chapters/01-root-finding/README.md)** · **[中文使用指南](docs/lab/guide-zh.md)** · **[Architecture and extension](docs/lab/architecture.md)**
+**[Open the app](https://oppenheimer-numerical-lab.streamlit.app/)** · **[Run the local app](#quick-start)** · **[Chapter 01](chapters/01-root-finding/README.md)** · **[中文使用指南](docs/lab/guide-zh.md)** · **[Architecture and extension](docs/lab/architecture.md)**
 
 ![The local root-finding workspace running the square-root benchmark and showing the calculated bracket.](docs/lab/screenshots/root-finding.png)
 
