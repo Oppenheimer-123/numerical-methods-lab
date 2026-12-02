@@ -1,0 +1,4 @@
+# Extra dependencies for this section's baselines and independent references.
+-r ../../../requirements.txt
+scipy==1.17.1
+mpmath==1.3.0

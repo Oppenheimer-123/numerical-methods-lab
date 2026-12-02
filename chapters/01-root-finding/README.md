@@ -159,3 +159,12 @@ numbers around the root.
 4. Trace the derivative-zero and iteration-limit cases in the solver. Explain how a caller distinguishes convergence from a returned last iterate.
 
 Further reading on Newton's method and root conditioning is available in Driscoll and Braun's *Fundamentals of Numerical Computation*. [Newton's method](https://fncbook.com/python/newton/) · [The rootfinding problem](https://fncbook.com/python/rootproblem/)
+
+
+## 1.4 Quadratic Enclosure–Bisection Method
+
+The [QEB V1.0 study](1.4-qeb/README.md) adds a safeguarded quadratic enclosure and compares it with six classical solvers.
+
+## 1.5 QEB Intelligent Solver V1.1
+
+The [expression-driven solver](1.5-qeb-intelligent/README.md) adds symbolic derivatives, interval proofs, method selection and automatic plots.

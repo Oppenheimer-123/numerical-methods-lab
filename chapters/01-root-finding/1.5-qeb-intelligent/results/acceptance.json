@@ -1,0 +1,2318 @@
+[
+  {
+    "source": "x**2 - 2",
+    "variable": "x",
+    "expression": "x**2 - 2",
+    "first_derivative": "2*x",
+    "second_derivative": "2",
+    "interval": [
+      "1",
+      "2"
+    ],
+    "tolerance": "1/100000000",
+    "domain_conditions": [
+      "all real inputs"
+    ],
+    "proofs": {
+      "domain": {
+        "status": "proved",
+        "basis": "Every original denominator and logarithm restriction holds on the interval."
+      },
+      "continuity": {
+        "status": "proved",
+        "basis": "Continuous elementary operations with all domain restrictions proved."
+      },
+      "differentiability": {
+        "status": "proved",
+        "basis": "The expression is C^2 near every point of the interval."
+      },
+      "opposite_signs": {
+        "status": "proved",
+        "basis": "The endpoint values have certified opposite signs."
+      },
+      "monotonicity": {
+        "status": "proved",
+        "basis": "Strictly increasing by the derivative enclosure."
+      },
+      "unique_root": {
+        "status": "proved",
+        "basis": "Exact polynomial root counting finds 1 distinct roots."
+      }
+    },
+    "endpoints": [
+      {
+        "x": "1",
+        "approximate": -1.0,
+        "sign": -1,
+        "enclosure": [
+          "-1",
+          "-1"
+        ]
+      },
+      {
+        "x": "2",
+        "approximate": 2.0,
+        "sign": 1,
+        "enclosure": [
+          "2",
+          "2"
+        ]
+      }
+    ],
+    "lipschitz": {
+      "status": "proved",
+      "interval": [
+        "1",
+        "2"
+      ],
+      "basis": "C^2 on this interval. An exact rational enclosure of f'' gives max(|lower|, |upper|); its float is rounded upwards.",
+      "exact_upper": "2",
+      "value": 2.0
+    },
+    "mode": "auto",
+    "decision": "Derivative separation exceeds the maximum average-slope correction.",
+    "reason": "interval_tolerance",
+    "analysis_ns": 22384300,
+    "runs": [
+      {
+        "algorithm": "qeb",
+        "root": 1.4142135623743752,
+        "interval": [
+          1.414213562373095,
+          1.4142135623756558
+        ],
+        "error_bound": 1.2805312366026556e-12,
+        "certified": false,
+        "converged": true,
+        "reason": "interval_tolerance",
+        "n_f": 9,
+        "n_df": 3,
+        "n_lipschitz": 3,
+        "iterations": 3,
+        "elapsed_ns": 429100,
+        "history": [
+          {
+            "iteration": 0,
+            "estimate": 1.5,
+            "interval": [
+              1.0,
+              2.0
+            ],
+            "residual": 0.25
+          },
+          {
+            "iteration": 1,
+            "estimate": 1.4165373661444527,
+            "interval": [
+              1.414213562373095,
+              1.4188611699158105
+            ],
+            "residual": 0.006578109683463396
+          },
+          {
+            "iteration": 2,
+            "estimate": 1.41421546533278,
+            "interval": [
+              1.414213562373095,
+              1.4142173682924652
+            ],
+            "residual": 5.382386411678652e-06
+          },
+          {
+            "iteration": 3,
+            "estimate": 1.4142135623743752,
+            "interval": [
+              1.414213562373095,
+              1.4142135623756558
+            ],
+            "residual": 3.6211034171174106e-12
+          }
+        ],
+        "detail": ""
+      }
+    ],
+    "envelopes": [
+      {
+        "center": 1.5,
+        "value": 0.25,
+        "derivative": 3.0,
+        "lipschitz": 2.0,
+        "half": [
+          1.0,
+          1.5
+        ],
+        "interval": [
+          1.414213562373095,
+          1.4188611699158105
+        ],
+        "iteration": 1,
+        "algorithm": "qeb"
+      },
+      {
+        "center": 1.4165373661444527,
+        "value": 0.006578109683463396,
+        "derivative": 2.8330747322889054,
+        "lipschitz": 2.0,
+        "half": [
+          1.414213562373095,
+          1.4165373661444527
+        ],
+        "interval": [
+          1.414213562373095,
+          1.4142173682924652
+        ],
+        "iteration": 2,
+        "algorithm": "qeb"
+      },
+      {
+        "center": 1.41421546533278,
+        "value": 5.382386411678652e-06,
+        "derivative": 2.82843093066556,
+        "lipschitz": 2.0,
+        "half": [
+          1.414213562373095,
+          1.41421546533278
+        ],
+        "interval": [
+          1.414213562373095,
+          1.4142135623756558
+        ],
+        "iteration": 3,
+        "algorithm": "qeb"
+      }
+    ],
+    "skipped": [],
+    "case": "sqrt2"
+  },
+  {
+    "source": "exp(x) - 2",
+    "variable": "x",
+    "expression": "exp(x) - 2",
+    "first_derivative": "exp(x)",
+    "second_derivative": "exp(x)",
+    "interval": [
+      "0",
+      "1"
+    ],
+    "tolerance": "1/100000000",
+    "domain_conditions": [
+      "all real inputs"
+    ],
+    "proofs": {
+      "domain": {
+        "status": "proved",
+        "basis": "Every original denominator and logarithm restriction holds on the interval."
+      },
+      "continuity": {
+        "status": "proved",
+        "basis": "Continuous elementary operations with all domain restrictions proved."
+      },
+      "differentiability": {
+        "status": "proved",
+        "basis": "The expression is C^2 near every point of the interval."
+      },
+      "opposite_signs": {
+        "status": "proved",
+        "basis": "The endpoint values have certified opposite signs."
+      },
+      "monotonicity": {
+        "status": "proved",
+        "basis": "Strictly increasing by the derivative enclosure."
+      },
+      "unique_root": {
+        "status": "proved",
+        "basis": "Strict monotonicity together with the certified endpoint signs."
+      }
+    },
+    "endpoints": [
+      {
+        "x": "0",
+        "approximate": -1.0,
+        "sign": -1,
+        "enclosure": [
+          "-1",
+          "-1"
+        ]
+      },
+      {
+        "x": "1",
+        "approximate": 0.7182818284590452,
+        "sign": 1,
+        "enclosure": [
+          "56908149436196174990423447673/79228162514264337593543950336",
+          "56908149436196174990423447681/79228162514264337593543950336"
+        ]
+      }
+    ],
+    "lipschitz": {
+      "status": "proved",
+      "interval": [
+        "0",
+        "1"
+      ],
+      "basis": "C^2 on this interval. An exact rational enclosure of f'' gives max(|lower|, |upper|); its float is rounded upwards.",
+      "exact_upper": "215364474464724850177511348353/79228162514264337593543950336",
+      "value": 2.7182818284590455
+    },
+    "mode": "auto",
+    "decision": "Derivative separation exceeds the maximum average-slope correction.",
+    "reason": "interval_tolerance",
+    "analysis_ns": 1252400,
+    "runs": [
+      {
+        "algorithm": "qeb",
+        "root": 0.6931471805599686,
+        "interval": [
+          0.6931471805599452,
+          0.693147180559992
+        ],
+        "error_bound": 2.3425705819590803e-14,
+        "certified": false,
+        "converged": true,
+        "reason": "interval_tolerance",
+        "n_f": 14,
+        "n_df": 4,
+        "n_lipschitz": 4,
+        "iterations": 4,
+        "elapsed_ns": 2494900,
+        "history": [
+          {
+            "iteration": 0,
+            "estimate": 0.5,
+            "interval": [
+              0.0,
+              1.0
+            ],
+            "residual": 0.3512787292998718
+          },
+          {
+            "iteration": 1,
+            "estimate": 0.7303111919483891,
+            "interval": [
+              0.6848831931051856,
+              0.7757391907915927
+            ],
+            "residual": 0.07572645653776044
+          },
+          {
+            "iteration": 2,
+            "estimate": 0.6938049522529334,
+            "interval": [
+              0.693138377323514,
+              0.6944715271823527
+            ],
+            "residual": 0.0013159761444563323
+          },
+          {
+            "iteration": 3,
+            "estimate": 0.6931473967021642,
+            "interval": [
+              0.6931471805124896,
+              0.6931476128918388
+            ],
+            "residual": 4.3228448465271185e-07
+          },
+          {
+            "iteration": 4,
+            "estimate": 0.6931471805599686,
+            "interval": [
+              0.6931471805599452,
+              0.693147180559992
+            ],
+            "residual": 4.6629367034256575e-14
+          }
+        ],
+        "detail": ""
+      }
+    ],
+    "envelopes": [
+      {
+        "center": 0.5,
+        "value": -0.3512787292998718,
+        "derivative": 1.6487212707001282,
+        "lipschitz": 2.7182818284590455,
+        "half": [
+          0.5,
+          1.0
+        ],
+        "interval": [
+          0.6848831931051856,
+          0.7757391907915927
+        ],
+        "iteration": 1,
+        "algorithm": "qeb"
+      },
+      {
+        "center": 0.7303111919483891,
+        "value": 0.07572645653776044,
+        "derivative": 2.0757264565377604,
+        "lipschitz": 2.0757264565377604,
+        "half": [
+          0.6848831931051856,
+          0.7303111919483891
+        ],
+        "interval": [
+          0.693138377323514,
+          0.6944715271823527
+        ],
+        "iteration": 2,
+        "algorithm": "qeb"
+      },
+      {
+        "center": 0.6938049522529334,
+        "value": 0.0013159761444563323,
+        "derivative": 2.0013159761444563,
+        "lipschitz": 2.0013159761444568,
+        "half": [
+          0.693138377323514,
+          0.6938049522529334
+        ],
+        "interval": [
+          0.6931471805124896,
+          0.6931476128918388
+        ],
+        "iteration": 3,
+        "algorithm": "qeb"
+      },
+      {
+        "center": 0.6931473967021642,
+        "value": 4.3228448465271185e-07,
+        "derivative": 2.0000004322844847,
+        "lipschitz": 2.0000004322844847,
+        "half": [
+          0.6931471805124896,
+          0.6931473967021642
+        ],
+        "interval": [
+          0.6931471805599452,
+          0.693147180559992
+        ],
+        "iteration": 4,
+        "algorithm": "qeb"
+      }
+    ],
+    "skipped": [],
+    "case": "exponential"
+  },
+  {
+    "source": "cos(x) - x",
+    "variable": "x",
+    "expression": "-x + cos(x)",
+    "first_derivative": "-sin(x) - 1",
+    "second_derivative": "-cos(x)",
+    "interval": [
+      "0",
+      "1"
+    ],
+    "tolerance": "1/100000000",
+    "domain_conditions": [
+      "all real inputs"
+    ],
+    "proofs": {
+      "domain": {
+        "status": "proved",
+        "basis": "Every original denominator and logarithm restriction holds on the interval."
+      },
+      "continuity": {
+        "status": "proved",
+        "basis": "Continuous elementary operations with all domain restrictions proved."
+      },
+      "differentiability": {
+        "status": "proved",
+        "basis": "The expression is C^2 near every point of the interval."
+      },
+      "opposite_signs": {
+        "status": "proved",
+        "basis": "The endpoint values have certified opposite signs."
+      },
+      "monotonicity": {
+        "status": "proved",
+        "basis": "Strictly decreasing by the derivative enclosure."
+      },
+      "unique_root": {
+        "status": "proved",
+        "basis": "Strict monotonicity together with the certified endpoint signs."
+      }
+    },
+    "endpoints": [
+      {
+        "x": "0",
+        "approximate": 1.0,
+        "sign": 1,
+        "enclosure": [
+          "1",
+          "1"
+        ]
+      },
+      {
+        "x": "1",
+        "approximate": -0.4596976941318603,
+        "sign": -1,
+        "enclosure": [
+          "-36421003618111605997125079657/79228162514264337593543950336",
+          "-4552625452263950749640634957/9903520314283042199192993792"
+        ]
+      }
+    ],
+    "lipschitz": {
+      "status": "proved",
+      "interval": [
+        "0",
+        "1"
+      ],
+      "basis": "C^2 on this interval. An exact rational enclosure of f'' gives max(|lower|, |upper|); its float is rounded upwards.",
+      "exact_upper": "1",
+      "value": 1.0
+    },
+    "mode": "auto",
+    "decision": "Derivative separation exceeds the maximum average-slope correction.",
+    "reason": "interval_tolerance",
+    "analysis_ns": 3327300,
+    "runs": [
+      {
+        "algorithm": "qeb",
+        "root": 0.7390851345926188,
+        "interval": [
+          0.7390851332150932,
+          0.7390851359701444
+        ],
+        "error_bound": 1.3775256491044274e-09,
+        "certified": false,
+        "converged": true,
+        "reason": "interval_tolerance",
+        "n_f": 11,
+        "n_df": 3,
+        "n_lipschitz": 3,
+        "iterations": 3,
+        "elapsed_ns": 1962400,
+        "history": [
+          {
+            "iteration": 0,
+            "estimate": 0.5,
+            "interval": [
+              0.0,
+              1.0
+            ],
+            "residual": 0.37758256189037276
+          },
+          {
+            "iteration": 1,
+            "estimate": 0.7582714352031852,
+            "interval": [
+              0.7383698003952733,
+              0.7781730700110969
+            ],
+            "residual": 0.03224566257914807
+          },
+          {
+            "iteration": 2,
+            "estimate": 0.7391641210000978,
+            "interval": [
+              0.739084125155151,
+              0.7392441168450445
+            ],
+            "residual": 0.0001321972125759574
+          },
+          {
+            "iteration": 3,
+            "estimate": 0.7390851345926188,
+            "interval": [
+              0.7390851332150932,
+              0.7390851359701444
+            ],
+            "residual": 2.3053305930886836e-09
+          }
+        ],
+        "detail": ""
+      }
+    ],
+    "envelopes": [
+      {
+        "center": 0.5,
+        "value": 0.37758256189037276,
+        "derivative": -1.479425538604203,
+        "lipschitz": 0.8775825618903728,
+        "half": [
+          0.5,
+          1.0
+        ],
+        "interval": [
+          0.7383698003952733,
+          0.7781730700110969
+        ],
+        "iteration": 1,
+        "algorithm": "qeb"
+      },
+      {
+        "center": 0.7582714352031852,
+        "value": -0.03224566257914807,
+        "derivative": -1.6876674904964388,
+        "lipschitz": 0.7395668008711032,
+        "half": [
+          0.7383698003952733,
+          0.7582714352031852
+        ],
+        "interval": [
+          0.739084125155151,
+          0.7392441168450445
+        ],
+        "iteration": 2,
+        "algorithm": "qeb"
+      },
+      {
+        "center": 0.7391641210000978,
+        "value": -0.0001321972125759574,
+        "derivative": -1.6736704057793503,
+        "lipschitz": 0.7390858122561338,
+        "half": [
+          0.739084125155151,
+          0.7391641210000978
+        ],
+        "interval": [
+          0.7390851332150932,
+          0.7390851359701444
+        ],
+        "iteration": 3,
+        "algorithm": "qeb"
+      }
+    ],
+    "skipped": [],
+    "case": "cosine"
+  },
+  {
+    "source": "log(x) - 1",
+    "variable": "x",
+    "expression": "log(x) - 1",
+    "first_derivative": "1/x",
+    "second_derivative": "-1/x**2",
+    "interval": [
+      "1",
+      "4"
+    ],
+    "tolerance": "1/100000000",
+    "domain_conditions": [
+      "x > 0"
+    ],
+    "proofs": {
+      "domain": {
+        "status": "proved",
+        "basis": "Every original denominator and logarithm restriction holds on the interval."
+      },
+      "continuity": {
+        "status": "proved",
+        "basis": "Continuous elementary operations with all domain restrictions proved."
+      },
+      "differentiability": {
+        "status": "proved",
+        "basis": "The expression is C^2 near every point of the interval."
+      },
+      "opposite_signs": {
+        "status": "proved",
+        "basis": "The endpoint values have certified opposite signs."
+      },
+      "monotonicity": {
+        "status": "proved",
+        "basis": "Strictly increasing by the derivative enclosure."
+      },
+      "unique_root": {
+        "status": "proved",
+        "basis": "Strict monotonicity together with the certified endpoint signs."
+      }
+    },
+    "endpoints": [
+      {
+        "x": "1",
+        "approximate": -1.0,
+        "sign": -1,
+        "enclosure": [
+          "-1",
+          "-1"
+        ]
+      },
+      {
+        "x": "4",
+        "approximate": 0.38629436111989063,
+        "sign": 1,
+        "enclosure": [
+          "15302696210575304554369495959/39614081257132168796771975168",
+          "7651348105287652277184747981/19807040628566084398385987584"
+        ]
+      }
+    ],
+    "lipschitz": {
+      "status": "proved",
+      "interval": [
+        "1",
+        "4"
+      ],
+      "basis": "C^2 on this interval. An exact rational enclosure of f'' gives max(|lower|, |upper|); its float is rounded upwards.",
+      "exact_upper": "1",
+      "value": 1.0
+    },
+    "mode": "auto",
+    "decision": "A zero-separated average-slope range was not established by the selection rule. Use the proved continuity and opposite signs for bisection.",
+    "reason": "interval_tolerance",
+    "analysis_ns": 1789500,
+    "runs": [
+      {
+        "algorithm": "bisection",
+        "root": 2.7182818297296762,
+        "interval": [
+          2.718281824141741,
+          2.7182818353176117
+        ],
+        "error_bound": 5.587935447692871e-09,
+        "certified": false,
+        "converged": true,
+        "reason": "interval_tolerance",
+        "n_f": 31,
+        "n_df": 0,
+        "n_lipschitz": 0,
+        "iterations": 29,
+        "elapsed_ns": 4705800,
+        "history": [
+          {
+            "iteration": 1,
+            "estimate": 2.5,
+            "interval": [
+              1.0,
+              4.0
+            ],
+            "residual": 0.0837092681258449
+          },
+          {
+            "iteration": 2,
+            "estimate": 3.25,
+            "interval": [
+              2.5,
+              4.0
+            ],
+            "residual": 0.17865499634164617
+          },
+          {
+            "iteration": 3,
+            "estimate": 2.875,
+            "interval": [
+              2.5,
+              3.25
+            ],
+            "residual": 0.056052674249313705
+          },
+          {
+            "iteration": 4,
+            "estimate": 2.6875,
+            "interval": [
+              2.5,
+              2.875
+            ],
+            "residual": 0.01138860654621876
+          },
+          {
+            "iteration": 5,
+            "estimate": 2.78125,
+            "interval": [
+              2.6875,
+              2.875
+            ],
+            "residual": 0.02290046693241332
+          },
+          {
+            "iteration": 6,
+            "estimate": 2.734375,
+            "interval": [
+              2.6875,
+              2.78125
+            ],
+            "residual": 0.0059028905638423
+          },
+          {
+            "iteration": 7,
+            "estimate": 2.7109375,
+            "interval": [
+              2.6875,
+              2.734375
+            ],
+            "residual": 0.0027054839727579383
+          },
+          {
+            "iteration": 8,
+            "estimate": 2.72265625,
+            "interval": [
+              2.7109375,
+              2.734375
+            ],
+            "residual": 0.0016079662809613815
+          },
+          {
+            "iteration": 9,
+            "estimate": 2.716796875,
+            "interval": [
+              2.7109375,
+              2.72265625
+            ],
+            "residual": 0.0005464331160648372
+          },
+          {
+            "iteration": 10,
+            "estimate": 2.7197265625,
+            "interval": [
+              2.716796875,
+              2.72265625
+            ],
+            "residual": 0.0005313467619312284
+          },
+          {
+            "iteration": 11,
+            "estimate": 2.71826171875,
+            "interval": [
+              2.716796875,
+              2.7197265625
+            ],
+            "residual": 7.397975890666153e-06
+          },
+          {
+            "iteration": 12,
+            "estimate": 2.718994140625,
+            "interval": [
+              2.71826171875,
+              2.7197265625
+            ],
+            "residual": 0.00026201067375652975
+          },
+          {
+            "iteration": 13,
+            "estimate": 2.7186279296875,
+            "interval": [
+              2.71826171875,
+              2.718994140625
+            ],
+            "residual": 0.00012731542156041442
+          },
+          {
+            "iteration": 14,
+            "estimate": 2.71844482421875,
+            "interval": [
+              2.71826171875,
+              2.7186279296875
+            ],
+            "residual": 5.996099129723653e-05
+          },
+          {
+            "iteration": 15,
+            "estimate": 2.718353271484375,
+            "interval": [
+              2.71826171875,
+              2.71844482421875
+            ],
+            "residual": 2.6282074857109095e-05
+          },
+          {
+            "iteration": 16,
+            "estimate": 2.7183074951171875,
+            "interval": [
+              2.71826171875,
+              2.718353271484375
+            ],
+            "residual": 9.442191276409773e-06
+          },
+          {
+            "iteration": 17,
+            "estimate": 2.7182846069335938,
+            "interval": [
+              2.71826171875,
+              2.7183074951171875
+            ],
+            "residual": 1.022143141904408e-06
+          },
+          {
+            "iteration": 18,
+            "estimate": 2.718273162841797,
+            "interval": [
+              2.71826171875,
+              2.7182846069335938
+            ],
+            "residual": 3.1879075120810896e-06
+          },
+          {
+            "iteration": 19,
+            "estimate": 2.7182788848876953,
+            "interval": [
+              2.718273162841797,
+              2.7182846069335938
+            ],
+            "residual": 1.082879969582784e-06
+          },
+          {
+            "iteration": 20,
+            "estimate": 2.7182817459106445,
+            "interval": [
+              2.7182788848876953,
+              2.7182846069335938
+            ],
+            "residual": 3.0367860004432146e-08
+          },
+          {
+            "iteration": 21,
+            "estimate": 2.718283176422119,
+            "interval": [
+              2.7182817459106445,
+              2.7182846069335938
+            ],
+            "residual": 4.958877795058214e-07
+          },
+          {
+            "iteration": 22,
+            "estimate": 2.718282461166382,
+            "interval": [
+              2.7182817459106445,
+              2.718283176422119
+            ],
+            "residual": 2.32759994389653e-07
+          },
+          {
+            "iteration": 23,
+            "estimate": 2.718282103538513,
+            "interval": [
+              2.7182817459106445,
+              2.718282461166382
+            ],
+            "residual": 1.0119607574132772e-07
+          },
+          {
+            "iteration": 24,
+            "estimate": 2.718281924724579,
+            "interval": [
+              2.7182817459106445,
+              2.718282103538513
+            ],
+            "residual": 3.5414110088893835e-08
+          },
+          {
+            "iteration": 25,
+            "estimate": 2.7182818353176117,
+            "interval": [
+              2.7182817459106445,
+              2.718281924724579
+            ],
+            "residual": 2.5231254863200547e-09
+          },
+          {
+            "iteration": 26,
+            "estimate": 2.718281790614128,
+            "interval": [
+              2.7182817459106445,
+              2.7182818353176117
+            ],
+            "residual": 1.392236703701144e-08
+          },
+          {
+            "iteration": 27,
+            "estimate": 2.71828181296587,
+            "interval": [
+              2.718281790614128,
+              2.7182818353176117
+            ],
+            "residual": 5.6996206643233904e-09
+          },
+          {
+            "iteration": 28,
+            "estimate": 2.718281824141741,
+            "interval": [
+              2.71828181296587,
+              2.7182818353176117
+            ],
+            "residual": 1.5882475334905166e-09
+          },
+          {
+            "iteration": 29,
+            "estimate": 2.7182818297296762,
+            "interval": [
+              2.718281824141741,
+              2.7182818353176117
+            ],
+            "residual": 4.674389764147691e-10
+          }
+        ],
+        "detail": ""
+      }
+    ],
+    "envelopes": [],
+    "skipped": [],
+    "case": "logarithm"
+  },
+  {
+    "source": "x**3",
+    "variable": "x",
+    "expression": "x**3",
+    "first_derivative": "3*x**2",
+    "second_derivative": "6*x",
+    "interval": [
+      "-1",
+      "2"
+    ],
+    "tolerance": "1/100000000",
+    "domain_conditions": [
+      "all real inputs"
+    ],
+    "proofs": {
+      "domain": {
+        "status": "proved",
+        "basis": "Every original denominator and logarithm restriction holds on the interval."
+      },
+      "continuity": {
+        "status": "proved",
+        "basis": "Continuous elementary operations with all domain restrictions proved."
+      },
+      "differentiability": {
+        "status": "proved",
+        "basis": "The expression is C^2 near every point of the interval."
+      },
+      "opposite_signs": {
+        "status": "proved",
+        "basis": "The endpoint values have certified opposite signs."
+      },
+      "monotonicity": {
+        "status": "proved",
+        "basis": "Strictly increasing by the derivative enclosure."
+      },
+      "unique_root": {
+        "status": "proved",
+        "basis": "Exact polynomial root counting finds 1 distinct roots."
+      }
+    },
+    "endpoints": [
+      {
+        "x": "-1",
+        "approximate": -1.0,
+        "sign": -1,
+        "enclosure": [
+          "-1",
+          "-1"
+        ]
+      },
+      {
+        "x": "2",
+        "approximate": 8.0,
+        "sign": 1,
+        "enclosure": [
+          "8",
+          "8"
+        ]
+      }
+    ],
+    "lipschitz": {
+      "status": "proved",
+      "interval": [
+        "-1",
+        "2"
+      ],
+      "basis": "C^2 on this interval. An exact rational enclosure of f'' gives max(|lower|, |upper|); its float is rounded upwards.",
+      "exact_upper": "12",
+      "value": 12.0
+    },
+    "mode": "auto",
+    "decision": "A zero-separated average-slope range was not established by the selection rule. Use the proved continuity and opposite signs for bisection.",
+    "reason": "interval_tolerance",
+    "analysis_ns": 2716300,
+    "runs": [
+      {
+        "algorithm": "bisection",
+        "root": 1.862645149230957e-09,
+        "interval": [
+          -3.725290298461914e-09,
+          7.450580596923828e-09
+        ],
+        "error_bound": 5.587935447692871e-09,
+        "certified": false,
+        "converged": true,
+        "reason": "interval_tolerance",
+        "n_f": 31,
+        "n_df": 0,
+        "n_lipschitz": 0,
+        "iterations": 29,
+        "elapsed_ns": 66200,
+        "history": [
+          {
+            "iteration": 1,
+            "estimate": 0.5,
+            "interval": [
+              -1.0,
+              2.0
+            ],
+            "residual": 0.125
+          },
+          {
+            "iteration": 2,
+            "estimate": -0.25,
+            "interval": [
+              -1.0,
+              0.5
+            ],
+            "residual": 0.015625
+          },
+          {
+            "iteration": 3,
+            "estimate": 0.125,
+            "interval": [
+              -0.25,
+              0.5
+            ],
+            "residual": 0.001953125
+          },
+          {
+            "iteration": 4,
+            "estimate": -0.0625,
+            "interval": [
+              -0.25,
+              0.125
+            ],
+            "residual": 0.000244140625
+          },
+          {
+            "iteration": 5,
+            "estimate": 0.03125,
+            "interval": [
+              -0.0625,
+              0.125
+            ],
+            "residual": 3.0517578125e-05
+          },
+          {
+            "iteration": 6,
+            "estimate": -0.015625,
+            "interval": [
+              -0.0625,
+              0.03125
+            ],
+            "residual": 3.814697265625e-06
+          },
+          {
+            "iteration": 7,
+            "estimate": 0.0078125,
+            "interval": [
+              -0.015625,
+              0.03125
+            ],
+            "residual": 4.76837158203125e-07
+          },
+          {
+            "iteration": 8,
+            "estimate": -0.00390625,
+            "interval": [
+              -0.015625,
+              0.0078125
+            ],
+            "residual": 5.960464477539063e-08
+          },
+          {
+            "iteration": 9,
+            "estimate": 0.001953125,
+            "interval": [
+              -0.00390625,
+              0.0078125
+            ],
+            "residual": 7.450580596923828e-09
+          },
+          {
+            "iteration": 10,
+            "estimate": -0.0009765625,
+            "interval": [
+              -0.00390625,
+              0.001953125
+            ],
+            "residual": 9.313225746154785e-10
+          },
+          {
+            "iteration": 11,
+            "estimate": 0.00048828125,
+            "interval": [
+              -0.0009765625,
+              0.001953125
+            ],
+            "residual": 1.1641532182693481e-10
+          },
+          {
+            "iteration": 12,
+            "estimate": -0.000244140625,
+            "interval": [
+              -0.0009765625,
+              0.00048828125
+            ],
+            "residual": 1.4551915228366852e-11
+          },
+          {
+            "iteration": 13,
+            "estimate": 0.0001220703125,
+            "interval": [
+              -0.000244140625,
+              0.00048828125
+            ],
+            "residual": 1.8189894035458565e-12
+          },
+          {
+            "iteration": 14,
+            "estimate": -6.103515625e-05,
+            "interval": [
+              -0.000244140625,
+              0.0001220703125
+            ],
+            "residual": 2.2737367544323206e-13
+          },
+          {
+            "iteration": 15,
+            "estimate": 3.0517578125e-05,
+            "interval": [
+              -6.103515625e-05,
+              0.0001220703125
+            ],
+            "residual": 2.842170943040401e-14
+          },
+          {
+            "iteration": 16,
+            "estimate": -1.52587890625e-05,
+            "interval": [
+              -6.103515625e-05,
+              3.0517578125e-05
+            ],
+            "residual": 3.552713678800501e-15
+          },
+          {
+            "iteration": 17,
+            "estimate": 7.62939453125e-06,
+            "interval": [
+              -1.52587890625e-05,
+              3.0517578125e-05
+            ],
+            "residual": 4.440892098500626e-16
+          },
+          {
+            "iteration": 18,
+            "estimate": -3.814697265625e-06,
+            "interval": [
+              -1.52587890625e-05,
+              7.62939453125e-06
+            ],
+            "residual": 5.551115123125783e-17
+          },
+          {
+            "iteration": 19,
+            "estimate": 1.9073486328125e-06,
+            "interval": [
+              -3.814697265625e-06,
+              7.62939453125e-06
+            ],
+            "residual": 6.938893903907228e-18
+          },
+          {
+            "iteration": 20,
+            "estimate": -9.5367431640625e-07,
+            "interval": [
+              -3.814697265625e-06,
+              1.9073486328125e-06
+            ],
+            "residual": 8.673617379884035e-19
+          },
+          {
+            "iteration": 21,
+            "estimate": 4.76837158203125e-07,
+            "interval": [
+              -9.5367431640625e-07,
+              1.9073486328125e-06
+            ],
+            "residual": 1.0842021724855044e-19
+          },
+          {
+            "iteration": 22,
+            "estimate": -2.384185791015625e-07,
+            "interval": [
+              -9.5367431640625e-07,
+              4.76837158203125e-07
+            ],
+            "residual": 1.3552527156068805e-20
+          },
+          {
+            "iteration": 23,
+            "estimate": 1.1920928955078125e-07,
+            "interval": [
+              -2.384185791015625e-07,
+              4.76837158203125e-07
+            ],
+            "residual": 1.6940658945086007e-21
+          },
+          {
+            "iteration": 24,
+            "estimate": -5.960464477539063e-08,
+            "interval": [
+              -2.384185791015625e-07,
+              1.1920928955078125e-07
+            ],
+            "residual": 2.117582368135751e-22
+          },
+          {
+            "iteration": 25,
+            "estimate": 2.9802322387695312e-08,
+            "interval": [
+              -5.960464477539063e-08,
+              1.1920928955078125e-07
+            ],
+            "residual": 2.6469779601696886e-23
+          },
+          {
+            "iteration": 26,
+            "estimate": -1.4901161193847656e-08,
+            "interval": [
+              -5.960464477539063e-08,
+              2.9802322387695312e-08
+            ],
+            "residual": 3.308722450212111e-24
+          },
+          {
+            "iteration": 27,
+            "estimate": 7.450580596923828e-09,
+            "interval": [
+              -1.4901161193847656e-08,
+              2.9802322387695312e-08
+            ],
+            "residual": 4.1359030627651384e-25
+          },
+          {
+            "iteration": 28,
+            "estimate": -3.725290298461914e-09,
+            "interval": [
+              -1.4901161193847656e-08,
+              7.450580596923828e-09
+            ],
+            "residual": 5.169878828456423e-26
+          },
+          {
+            "iteration": 29,
+            "estimate": 1.862645149230957e-09,
+            "interval": [
+              -3.725290298461914e-09,
+              7.450580596923828e-09
+            ],
+            "residual": 6.462348535570529e-27
+          }
+        ],
+        "detail": ""
+      }
+    ],
+    "envelopes": [],
+    "skipped": [],
+    "case": "odd_multiple"
+  },
+  {
+    "source": "abs(x) - 1",
+    "variable": "x",
+    "expression": "Abs(x) - 1",
+    "first_derivative": "sign(x)",
+    "second_derivative": null,
+    "interval": [
+      "0",
+      "2"
+    ],
+    "tolerance": "1/100000000",
+    "domain_conditions": [
+      "all real inputs"
+    ],
+    "proofs": {
+      "domain": {
+        "status": "proved",
+        "basis": "Every original denominator and logarithm restriction holds on the interval."
+      },
+      "continuity": {
+        "status": "proved",
+        "basis": "Continuous elementary operations with all domain restrictions proved."
+      },
+      "differentiability": {
+        "status": "disproved",
+        "basis": "A verified absolute-value cusp has unequal ambient one-sided derivatives."
+      },
+      "opposite_signs": {
+        "status": "proved",
+        "basis": "The endpoint values have certified opposite signs."
+      },
+      "monotonicity": {
+        "status": "proved",
+        "basis": "Strictly increasing by the derivative enclosure."
+      },
+      "unique_root": {
+        "status": "proved",
+        "basis": "Exact polynomial root counting finds 1 distinct roots."
+      }
+    },
+    "endpoints": [
+      {
+        "x": "0",
+        "approximate": -1.0,
+        "sign": -1,
+        "enclosure": [
+          "-1",
+          "-1"
+        ]
+      },
+      {
+        "x": "2",
+        "approximate": 1.0,
+        "sign": 1,
+        "enclosure": [
+          "1",
+          "1"
+        ]
+      }
+    ],
+    "lipschitz": {
+      "status": "unknown",
+      "interval": [
+        "0",
+        "2"
+      ],
+      "basis": "A C^1 neighborhood could not be established at the cusp.",
+      "exact_upper": null,
+      "value": null
+    },
+    "mode": "auto",
+    "decision": "A C^1 neighborhood could not be established at the cusp. Use the proved continuity and opposite signs for bisection.",
+    "reason": "computed_zero",
+    "analysis_ns": 1835800,
+    "runs": [
+      {
+        "algorithm": "bisection",
+        "root": 1.0,
+        "interval": [
+          0.0,
+          2.0
+        ],
+        "error_bound": null,
+        "certified": false,
+        "converged": true,
+        "reason": "computed_zero",
+        "n_f": 3,
+        "n_df": 0,
+        "n_lipschitz": 0,
+        "iterations": 1,
+        "elapsed_ns": 41100,
+        "history": [
+          {
+            "iteration": 1,
+            "estimate": 1.0,
+            "interval": [
+              0.0,
+              2.0
+            ],
+            "residual": 0.0
+          }
+        ],
+        "detail": ""
+      }
+    ],
+    "envelopes": [],
+    "skipped": [],
+    "case": "absolute"
+  },
+  {
+    "source": "1/x",
+    "variable": "x",
+    "expression": "1/x",
+    "first_derivative": "-1/x**2",
+    "second_derivative": "2/x**3",
+    "interval": [
+      "-1",
+      "1"
+    ],
+    "tolerance": "1/100000000",
+    "domain_conditions": [
+      "x != 0"
+    ],
+    "proofs": {
+      "domain": {
+        "status": "disproved",
+        "basis": "The condition x != 0 fails at a sampled rational witness."
+      },
+      "continuity": {
+        "status": "disproved",
+        "basis": "The function must be defined throughout the interval."
+      },
+      "differentiability": {
+        "status": "disproved",
+        "basis": "The function must be defined throughout the interval."
+      },
+      "opposite_signs": {
+        "status": "proved",
+        "basis": "The endpoint values have certified opposite signs."
+      },
+      "monotonicity": {
+        "status": "unknown",
+        "basis": "Continuity on the entire interval is required for this proof."
+      },
+      "unique_root": {
+        "status": "unknown",
+        "basis": "Continuity on the entire interval is required for this proof."
+      }
+    },
+    "endpoints": [
+      {
+        "x": "-1",
+        "approximate": -1.0,
+        "sign": -1,
+        "enclosure": [
+          "-1",
+          "-1"
+        ]
+      },
+      {
+        "x": "1",
+        "approximate": 1.0,
+        "sign": 1,
+        "enclosure": [
+          "1",
+          "1"
+        ]
+      }
+    ],
+    "lipschitz": {
+      "status": "unknown",
+      "interval": [
+        "-1",
+        "1"
+      ],
+      "basis": "The function must be defined throughout the interval.",
+      "exact_upper": null,
+      "value": null
+    },
+    "mode": "auto",
+    "decision": "The function must be defined throughout the interval.",
+    "reason": "continuity_disproved",
+    "analysis_ns": 1465300,
+    "runs": [],
+    "envelopes": [],
+    "skipped": [],
+    "case": "pole",
+    "plots": []
+  },
+  {
+    "source": "x**2 - 2",
+    "variable": "x",
+    "expression": "x**2 - 2",
+    "first_derivative": "2*x",
+    "second_derivative": "2",
+    "interval": [
+      "1",
+      "2"
+    ],
+    "tolerance": "1/100000000",
+    "domain_conditions": [
+      "all real inputs"
+    ],
+    "proofs": {
+      "domain": {
+        "status": "proved",
+        "basis": "Every original denominator and logarithm restriction holds on the interval."
+      },
+      "continuity": {
+        "status": "proved",
+        "basis": "Continuous elementary operations with all domain restrictions proved."
+      },
+      "differentiability": {
+        "status": "proved",
+        "basis": "The expression is C^2 near every point of the interval."
+      },
+      "opposite_signs": {
+        "status": "proved",
+        "basis": "The endpoint values have certified opposite signs."
+      },
+      "monotonicity": {
+        "status": "proved",
+        "basis": "Strictly increasing by the derivative enclosure."
+      },
+      "unique_root": {
+        "status": "proved",
+        "basis": "Exact polynomial root counting finds 1 distinct roots."
+      }
+    },
+    "endpoints": [
+      {
+        "x": "1",
+        "approximate": -1.0,
+        "sign": -1,
+        "enclosure": [
+          "-1",
+          "-1"
+        ]
+      },
+      {
+        "x": "2",
+        "approximate": 2.0,
+        "sign": 1,
+        "enclosure": [
+          "2",
+          "2"
+        ]
+      }
+    ],
+    "lipschitz": {
+      "status": "proved",
+      "interval": [
+        "1",
+        "2"
+      ],
+      "basis": "C^2 on this interval. An exact rational enclosure of f'' gives max(|lower|, |upper|); its float is rounded upwards.",
+      "exact_upper": "2",
+      "value": 2.0
+    },
+    "mode": "compare",
+    "decision": "Compare eligible methods on the same analyzed interval and absolute tolerance.",
+    "reason": "interval_tolerance",
+    "analysis_ns": 805800,
+    "runs": [
+      {
+        "algorithm": "bisection",
+        "root": 1.4142135605216026,
+        "interval": [
+          1.414213553071022,
+          1.4142135679721832
+        ],
+        "error_bound": 7.450580596923828e-09,
+        "certified": false,
+        "converged": true,
+        "reason": "interval_tolerance",
+        "n_f": 29,
+        "n_df": 0,
+        "n_lipschitz": 0,
+        "iterations": 27,
+        "elapsed_ns": 90700,
+        "history": [
+          {
+            "iteration": 1,
+            "estimate": 1.5,
+            "interval": [
+              1.0,
+              2.0
+            ],
+            "residual": 0.25
+          },
+          {
+            "iteration": 2,
+            "estimate": 1.25,
+            "interval": [
+              1.0,
+              1.5
+            ],
+            "residual": 0.4375
+          },
+          {
+            "iteration": 3,
+            "estimate": 1.375,
+            "interval": [
+              1.25,
+              1.5
+            ],
+            "residual": 0.109375
+          },
+          {
+            "iteration": 4,
+            "estimate": 1.4375,
+            "interval": [
+              1.375,
+              1.5
+            ],
+            "residual": 0.06640625
+          },
+          {
+            "iteration": 5,
+            "estimate": 1.40625,
+            "interval": [
+              1.375,
+              1.4375
+            ],
+            "residual": 0.0224609375
+          },
+          {
+            "iteration": 6,
+            "estimate": 1.421875,
+            "interval": [
+              1.40625,
+              1.4375
+            ],
+            "residual": 0.021728515625
+          },
+          {
+            "iteration": 7,
+            "estimate": 1.4140625,
+            "interval": [
+              1.40625,
+              1.421875
+            ],
+            "residual": 0.00042724609375
+          },
+          {
+            "iteration": 8,
+            "estimate": 1.41796875,
+            "interval": [
+              1.4140625,
+              1.421875
+            ],
+            "residual": 0.0106353759765625
+          },
+          {
+            "iteration": 9,
+            "estimate": 1.416015625,
+            "interval": [
+              1.4140625,
+              1.41796875
+            ],
+            "residual": 0.005100250244140625
+          },
+          {
+            "iteration": 10,
+            "estimate": 1.4150390625,
+            "interval": [
+              1.4140625,
+              1.416015625
+            ],
+            "residual": 0.0023355484008789062
+          },
+          {
+            "iteration": 11,
+            "estimate": 1.41455078125,
+            "interval": [
+              1.4140625,
+              1.4150390625
+            ],
+            "residual": 0.0009539127349853516
+          },
+          {
+            "iteration": 12,
+            "estimate": 1.414306640625,
+            "interval": [
+              1.4140625,
+              1.41455078125
+            ],
+            "residual": 0.0002632737159729004
+          },
+          {
+            "iteration": 13,
+            "estimate": 1.4141845703125,
+            "interval": [
+              1.4140625,
+              1.414306640625
+            ],
+            "residual": 8.200109004974365e-05
+          },
+          {
+            "iteration": 14,
+            "estimate": 1.41424560546875,
+            "interval": [
+              1.4141845703125,
+              1.414306640625
+            ],
+            "residual": 9.063258767127991e-05
+          },
+          {
+            "iteration": 15,
+            "estimate": 1.414215087890625,
+            "interval": [
+              1.4141845703125,
+              1.41424560546875
+            ],
+            "residual": 4.314817488193512e-06
+          },
+          {
+            "iteration": 16,
+            "estimate": 1.4141998291015625,
+            "interval": [
+              1.4141845703125,
+              1.414215087890625
+            ],
+            "residual": 3.8843369111418724e-05
+          },
+          {
+            "iteration": 17,
+            "estimate": 1.4142074584960938,
+            "interval": [
+              1.4141998291015625,
+              1.414215087890625
+            ],
+            "residual": 1.726433401927352e-05
+          },
+          {
+            "iteration": 18,
+            "estimate": 1.4142112731933594,
+            "interval": [
+              1.4142074584960938,
+              1.414215087890625
+            ],
+            "residual": 6.474772817455232e-06
+          },
+          {
+            "iteration": 19,
+            "estimate": 1.4142131805419922,
+            "interval": [
+              1.4142112731933594,
+              1.414215087890625
+            ],
+            "residual": 1.0799813026096672e-06
+          },
+          {
+            "iteration": 20,
+            "estimate": 1.4142141342163086,
+            "interval": [
+              1.4142131805419922,
+              1.414215087890625
+            ],
+            "residual": 1.6174171832972206e-06
+          },
+          {
+            "iteration": 21,
+            "estimate": 1.4142136573791504,
+            "interval": [
+              1.4142131805419922,
+              1.4142141342163086
+            ],
+            "residual": 2.687177129701013e-07
+          },
+          {
+            "iteration": 22,
+            "estimate": 1.4142134189605713,
+            "interval": [
+              1.4142131805419922,
+              1.4142136573791504
+            ],
+            "residual": 4.056318516632018e-07
+          },
+          {
+            "iteration": 23,
+            "estimate": 1.4142135381698608,
+            "interval": [
+              1.4142134189605713,
+              1.4142136573791504
+            ],
+            "residual": 6.845708355740499e-08
+          },
+          {
+            "iteration": 24,
+            "estimate": 1.4142135977745056,
+            "interval": [
+              1.4142135381698608,
+              1.4142136573791504
+            ],
+            "residual": 1.0013031115363447e-07
+          },
+          {
+            "iteration": 25,
+            "estimate": 1.4142135679721832,
+            "interval": [
+              1.4142135381698608,
+              1.4142135977745056
+            ],
+            "residual": 1.583661290993632e-08
+          },
+          {
+            "iteration": 26,
+            "estimate": 1.414213553071022,
+            "interval": [
+              1.4142135381698608,
+              1.4142135679721832
+            ],
+            "residual": 2.6310235545778937e-08
+          },
+          {
+            "iteration": 27,
+            "estimate": 1.4142135605216026,
+            "interval": [
+              1.414213553071022,
+              1.4142135679721832
+            ],
+            "residual": 5.236811428943611e-09
+          }
+        ],
+        "detail": ""
+      },
+      {
+        "algorithm": "newton",
+        "root": 1.4142135623730951,
+        "interval": null,
+        "error_bound": null,
+        "certified": false,
+        "converged": true,
+        "reason": "step_and_residual_tolerance",
+        "n_f": 5,
+        "n_df": 4,
+        "n_lipschitz": 0,
+        "iterations": 4,
+        "elapsed_ns": 20700,
+        "history": [
+          {
+            "iteration": 0,
+            "estimate": 1.5,
+            "interval": null,
+            "residual": 0.25
+          },
+          {
+            "iteration": 1,
+            "estimate": 1.4166666666666667,
+            "interval": null,
+            "residual": 0.006944444444444642
+          },
+          {
+            "iteration": 2,
+            "estimate": 1.4142156862745099,
+            "interval": null,
+            "residual": 6.007304882871267e-06
+          },
+          {
+            "iteration": 3,
+            "estimate": 1.4142135623746899,
+            "interval": null,
+            "residual": 4.510614104447086e-12
+          },
+          {
+            "iteration": 4,
+            "estimate": 1.4142135623730951,
+            "interval": null,
+            "residual": 4.440892098500626e-16
+          }
+        ],
+        "detail": ""
+      },
+      {
+        "algorithm": "qeb",
+        "root": 1.4142135623743752,
+        "interval": [
+          1.414213562373095,
+          1.4142135623756558
+        ],
+        "error_bound": 1.2805312366026556e-12,
+        "certified": false,
+        "converged": true,
+        "reason": "interval_tolerance",
+        "n_f": 9,
+        "n_df": 3,
+        "n_lipschitz": 3,
+        "iterations": 3,
+        "elapsed_ns": 376700,
+        "history": [
+          {
+            "iteration": 0,
+            "estimate": 1.5,
+            "interval": [
+              1.0,
+              2.0
+            ],
+            "residual": 0.25
+          },
+          {
+            "iteration": 1,
+            "estimate": 1.4165373661444527,
+            "interval": [
+              1.414213562373095,
+              1.4188611699158105
+            ],
+            "residual": 0.006578109683463396
+          },
+          {
+            "iteration": 2,
+            "estimate": 1.41421546533278,
+            "interval": [
+              1.414213562373095,
+              1.4142173682924652
+            ],
+            "residual": 5.382386411678652e-06
+          },
+          {
+            "iteration": 3,
+            "estimate": 1.4142135623743752,
+            "interval": [
+              1.414213562373095,
+              1.4142135623756558
+            ],
+            "residual": 3.6211034171174106e-12
+          }
+        ],
+        "detail": ""
+      }
+    ],
+    "envelopes": [
+      {
+        "center": 1.5,
+        "value": 0.25,
+        "derivative": 3.0,
+        "lipschitz": 2.0,
+        "half": [
+          1.0,
+          1.5
+        ],
+        "interval": [
+          1.414213562373095,
+          1.4188611699158105
+        ],
+        "iteration": 1,
+        "algorithm": "qeb"
+      },
+      {
+        "center": 1.4165373661444527,
+        "value": 0.006578109683463396,
+        "derivative": 2.8330747322889054,
+        "lipschitz": 2.0,
+        "half": [
+          1.414213562373095,
+          1.4165373661444527
+        ],
+        "interval": [
+          1.414213562373095,
+          1.4142173682924652
+        ],
+        "iteration": 2,
+        "algorithm": "qeb"
+      },
+      {
+        "center": 1.41421546533278,
+        "value": 5.382386411678652e-06,
+        "derivative": 2.82843093066556,
+        "lipschitz": 2.0,
+        "half": [
+          1.414213562373095,
+          1.41421546533278
+        ],
+        "interval": [
+          1.414213562373095,
+          1.4142135623756558
+        ],
+        "iteration": 3,
+        "algorithm": "qeb"
+      }
+    ],
+    "skipped": [],
+    "case": "sqrt2_compare",
+    "plots": [
+      "figures/sqrt2_compare/function_and_enclosure.pdf",
+      "figures/sqrt2_compare/function_and_enclosure.svg",
+      "figures/sqrt2_compare/function_and_enclosure.png",
+      "figures/sqrt2_compare/convergence_and_cost.pdf",
+      "figures/sqrt2_compare/convergence_and_cost.svg",
+      "figures/sqrt2_compare/convergence_and_cost.png"
+    ]
+  },
+  {
+    "source": "log(x) - 1",
+    "variable": "x",
+    "expression": "log(x) - 1",
+    "first_derivative": "1/x",
+    "second_derivative": "-1/x**2",
+    "interval": [
+      "1",
+      "4"
+    ],
+    "tolerance": "1/100000000",
+    "domain_conditions": [
+      "x > 0"
+    ],
+    "proofs": {
+      "domain": {
+        "status": "proved",
+        "basis": "Every original denominator and logarithm restriction holds on the interval."
+      },
+      "continuity": {
+        "status": "proved",
+        "basis": "Continuous elementary operations with all domain restrictions proved."
+      },
+      "differentiability": {
+        "status": "proved",
+        "basis": "The expression is C^2 near every point of the interval."
+      },
+      "opposite_signs": {
+        "status": "proved",
+        "basis": "The endpoint values have certified opposite signs."
+      },
+      "monotonicity": {
+        "status": "proved",
+        "basis": "Strictly increasing by the derivative enclosure."
+      },
+      "unique_root": {
+        "status": "proved",
+        "basis": "Strict monotonicity together with the certified endpoint signs."
+      }
+    },
+    "endpoints": [
+      {
+        "x": "1",
+        "approximate": -1.0,
+        "sign": -1,
+        "enclosure": [
+          "-1",
+          "-1"
+        ]
+      },
+      {
+        "x": "4",
+        "approximate": 0.38629436111989063,
+        "sign": 1,
+        "enclosure": [
+          "15302696210575304554369495959/39614081257132168796771975168",
+          "7651348105287652277184747981/19807040628566084398385987584"
+        ]
+      }
+    ],
+    "lipschitz": {
+      "status": "proved",
+      "interval": [
+        "1",
+        "4"
+      ],
+      "basis": "C^2 on this interval. An exact rational enclosure of f'' gives max(|lower|, |upper|); its float is rounded upwards.",
+      "exact_upper": "1",
+      "value": 1.0
+    },
+    "mode": "qeb",
+    "decision": "QEB was requested and its analysis prerequisites are proved.",
+    "reason": "computed_zero_unverified",
+    "analysis_ns": 1344200,
+    "runs": [
+      {
+        "algorithm": "qeb",
+        "root": 2.7182818284590455,
+        "interval": [
+          2.7182692850578096,
+          2.7182818541159017
+        ],
+        "error_bound": null,
+        "certified": false,
+        "converged": false,
+        "reason": "computed_zero_unverified",
+        "n_f": 11,
+        "n_df": 3,
+        "n_lipschitz": 3,
+        "iterations": 3,
+        "elapsed_ns": 2759400,
+        "history": [
+          {
+            "iteration": 0,
+            "estimate": 2.5,
+            "interval": [
+              1.0,
+              4.0
+            ],
+            "residual": 0.0837092681258449
+          },
+          {
+            "iteration": 1,
+            "estimate": 2.7100155266904107,
+            "interval": [
+              2.7011786041602397,
+              2.718852449220582
+            ],
+            "residual": 0.00304563571874783
+          },
+          {
+            "iteration": 2,
+            "estimate": 2.7182692850578096,
+            "interval": [
+              2.718256715999718,
+              2.7182818541159017
+            ],
+            "residual": 4.614470083597055e-06
+          },
+          {
+            "iteration": 3,
+            "estimate": 2.7182818284590455,
+            "interval": [
+              2.7182692850578096,
+              2.7182818541159017
+            ],
+            "residual": 0.0
+          }
+        ],
+        "detail": "The enclosed value is nonzero."
+      }
+    ],
+    "envelopes": [
+      {
+        "center": 2.5,
+        "value": -0.0837092681258449,
+        "derivative": 0.4,
+        "lipschitz": 0.16,
+        "half": [
+          2.5,
+          4.0
+        ],
+        "interval": [
+          2.7011786041602397,
+          2.718852449220582
+        ],
+        "iteration": 1,
+        "algorithm": "qeb"
+      },
+      {
+        "center": 2.7100155266904107,
+        "value": -0.00304563571874783,
+        "derivative": 0.369001575877037,
+        "lipschitz": 0.1361621629997367,
+        "half": [
+          2.7100155266904107,
+          2.718852449220582
+        ],
+        "interval": [
+          2.718256715999718,
+          2.7182818541159017
+        ],
+        "iteration": 2,
+        "algorithm": "qeb"
+      }
+    ],
+    "skipped": [],
+    "case": "logarithm_qeb",
+    "plots": [
+      "figures/logarithm_qeb/function_and_enclosure.pdf",
+      "figures/logarithm_qeb/function_and_enclosure.svg",
+      "figures/logarithm_qeb/function_and_enclosure.png",
+      "figures/logarithm_qeb/convergence_and_cost.pdf",
+      "figures/logarithm_qeb/convergence_and_cost.svg",
+      "figures/logarithm_qeb/convergence_and_cost.png"
+    ]
+  },
+  {
+    "source": "x**2 - 2",
+    "variable": "x",
+    "expression": "x**2 - 2",
+    "first_derivative": "2*x",
+    "second_derivative": "2",
+    "interval": [
+      "1",
+      "2"
+    ],
+    "tolerance": "1/1000000000000000000000000",
+    "domain_conditions": [
+      "all real inputs"
+    ],
+    "proofs": {
+      "domain": {
+        "status": "proved",
+        "basis": "Every original denominator and logarithm restriction holds on the interval."
+      },
+      "continuity": {
+        "status": "proved",
+        "basis": "Continuous elementary operations with all domain restrictions proved."
+      },
+      "differentiability": {
+        "status": "proved",
+        "basis": "The expression is C^2 near every point of the interval."
+      },
+      "opposite_signs": {
+        "status": "proved",
+        "basis": "The endpoint values have certified opposite signs."
+      },
+      "monotonicity": {
+        "status": "proved",
+        "basis": "Strictly increasing by the derivative enclosure."
+      },
+      "unique_root": {
+        "status": "proved",
+        "basis": "Exact polynomial root counting finds 1 distinct roots."
+      }
+    },
+    "endpoints": [
+      {
+        "x": "1",
+        "approximate": -1.0,
+        "sign": -1,
+        "enclosure": [
+          "-1",
+          "-1"
+        ]
+      },
+      {
+        "x": "2",
+        "approximate": 2.0,
+        "sign": 1,
+        "enclosure": [
+          "2",
+          "2"
+        ]
+      }
+    ],
+    "lipschitz": {
+      "status": "proved",
+      "interval": [
+        "1",
+        "2"
+      ],
+      "basis": "C^2 on this interval. An exact rational enclosure of f'' gives max(|lower|, |upper|); its float is rounded upwards.",
+      "exact_upper": "2",
+      "value": 2.0
+    },
+    "mode": "certified",
+    "decision": "Use exact polynomial QEB on rational input.",
+    "reason": "width_tolerance",
+    "analysis_ns": 1025900,
+    "runs": [
+      {
+        "algorithm": "qeb_certified",
+        "root": "4133750873887694826665499630015638213130020698465/2923003274661805836407369665432566039311865085952",
+        "interval": [
+          "1033437718471923706666374484006904511231360161699/730750818665451459101842416358141509827966271488",
+          "2066875436943847413332750662001829190667300375067/1461501637330902918203684832716283019655932542976"
+        ],
+        "error_bound": "1693988020168204580051669/2923003274661805836407369665432566039311865085952",
+        "certified": true,
+        "converged": true,
+        "reason": "width_tolerance",
+        "n_f": 14,
+        "n_df": 4,
+        "n_lipschitz": 4,
+        "iterations": 4,
+        "elapsed_ns": 1316400,
+        "history": [
+          {
+            "iteration": 0,
+            "estimate": "3/2",
+            "interval": [
+              "1",
+              "2"
+            ],
+            "residual": null
+          },
+          {
+            "iteration": 1,
+            "estimate": "2070271679960522335153555113732878226540270726383/1461501637330902918203684832716283019655932542976",
+            "interval": [
+              "258359429617980926666593620664583366509225900931/182687704666362864775460604089535377456991567872",
+              "1036833961488598628487180631074544760503367122659/730750818665451459101842416358141509827966271488"
+            ],
+            "residual": null
+          },
+          {
+            "iteration": 2,
+            "estimate": "2066878218122543002839609725723087139050871023003/1461501637330902918203684832716283019655932542976",
+            "interval": [
+              "516718859235961853333187241984648509879622835811/365375409332725729550921208179070754913983135744",
+              "1033440499650619296173235241753790119291625351381/730750818665451459101842416358141509827966271488"
+            ],
+            "residual": null
+          },
+          {
+            "iteration": 3,
+            "estimate": "4133750873891437158681430614580969962543422704875/2923003274661805836407369665432566039311865085952",
+            "interval": [
+              "1033437718471923706666374484006873689247974748697/730750818665451459101842416358141509827966271488",
+              "2066875436947589745348681646567222584047473207481/1461501637330902918203684832716283019655932542976"
+            ],
+            "residual": null
+          },
+          {
+            "iteration": 4,
+            "estimate": "4133750873887694826665499630015638213130020698465/2923003274661805836407369665432566039311865085952",
+            "interval": [
+              "1033437718471923706666374484006904511231360161699/730750818665451459101842416358141509827966271488",
+              "2066875436943847413332750662001829190667300375067/1461501637330902918203684832716283019655932542976"
+            ],
+            "residual": null
+          }
+        ],
+        "detail": ""
+      }
+    ],
+    "envelopes": [],
+    "skipped": [],
+    "case": "sqrt2_certified"
+  }
+]

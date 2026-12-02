@@ -9,6 +9,9 @@ description = "Numerical algorithms and reproducible scientific computing experi
 readme = "README.md"
 requires-python = ">=3.11"
 
+[project.optional-dependencies]
+intelligent = ["sympy==1.14.0"]
+
 [tool.setuptools.packages.find]
 where = ["src"]
 

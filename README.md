@@ -1,40 +1,38 @@
 # Numerical Methods Lab
 
-A growing collection of numerical methods, mathematical notes, and reproducible Python experiments.
+Root-finding algorithms, mathematical notes, and reproducible Python experiments.
 
-## Contents
+**[Try the formula solver](#quick-start)** · **[Explore Chapter 01](chapters/01-root-finding/README.md)** · **[Inspect the results](chapters/01-root-finding/1.5-qeb-intelligent/results/acceptance.json)**
 
-### [Chapter 01 — Root Finding](chapters/01-root-finding/README.md)
+[![For x² − 2, the QEB quadratic envelopes narrow the root bracket after the first bisection.](chapters/01-root-finding/1.5-qeb-intelligent/figures/sqrt2_compare/function_and_enclosure.png)](chapters/01-root-finding/1.5-qeb-intelligent/figures/sqrt2_compare/convergence_and_cost.pdf)
 
-- [1.1 Bisection Method](chapters/01-root-finding/README.md#11-bisection-method)
-- [1.2 Newton's Method](chapters/01-root-finding/README.md#12-newtons-method)
-- [1.3 Convergence Analysis](chapters/01-root-finding/README.md#13-convergence-analysis)
+*On the square-root benchmark, QEB used 9 function calls versus 29 for bisection. It also needed 3 derivative evaluations and took longer in this run. Click the figure for the full comparison.*
 
-[中文学习笔记](chapters/01-root-finding/root_finding_zh.md)
+## Why use the QEB solver?
 
-Chapters are added as new studies take shape. Existing chapters can grow as more results become available.
+- **Start with a formula.** Get symbolic derivatives and checks for continuity, endpoint signs, and uniqueness when provable.
+- **Shrink the bracket.** QEB uses quadratic bounds when the available derivative information supports acceleration. Bisection is available for a proved sign-changing bracket when acceleration is unsuitable.
+- **Check the evidence.** Compare iteration histories and costs, or request exact-rational certification for supported polynomials.
 
-## Getting Started
+## Quick Start
 
-Use Python 3.11 or later and run the commands from the repository root.
-
-**Windows (PowerShell)**
-
-```powershell
-python -m venv .venv
-.\.venv\Scripts\python.exe -m pip install -r requirements.txt -e .
-.\.venv\Scripts\python.exe -m pytest
-```
-
-**macOS and Linux**
+Run from the repository root in a Python 3.11+ environment.
 
 ```bash
-python3 -m venv .venv
-./.venv/bin/python -m pip install -r requirements.txt -e .
-./.venv/bin/python -m pytest
+python -m pip install -e ".[intelligent]"
+python -m root_finding.intelligent "x**2 - 2" 1 2 --tol 1e-8
 ```
 
-The [source code](src/) and [test suite](tests/) sit alongside the
-[chapters](chapters/), where each study keeps its notes, experiment, and figures together.
+[Modes and examples](chapters/01-root-finding/1.5-qeb-intelligent/README.md) · [Supported expressions and numeric limits](chapters/01-root-finding/1.5-qeb-intelligent/technical.md)
 
-[MIT License](LICENSE)
+## Chapter 01 · Root Finding
+
+| Section | Study |
+| :--- | :--- |
+| 1.1 | [Bisection Method](chapters/01-root-finding/README.md#11-bisection-method) |
+| 1.2 | [Newton's Method](chapters/01-root-finding/README.md#12-newtons-method) |
+| 1.3 | [Convergence Analysis](chapters/01-root-finding/README.md#13-convergence-analysis) |
+| 1.4 | [Quadratic Enclosure–Bisection](chapters/01-root-finding/1.4-qeb/README.md) |
+| 1.5 | [QEB Intelligent Solver](chapters/01-root-finding/1.5-qeb-intelligent/README.md) |
+
+[Source](src/) · [Tests](tests/) · [MIT License](LICENSE)
