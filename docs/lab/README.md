@@ -11,7 +11,7 @@ Run these commands in PowerShell from the repository root with Python 3.11 or la
 ```powershell
 python -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -e ".[app]"
-.\.venv\Scripts\python.exe -m streamlit run app/lab.py
+.\.venv\Scripts\python.exe -m streamlit run app/lab.py --server.address 127.0.0.1
 ```
 
 Open the local URL printed by Streamlit, usually `http://127.0.0.1:8501`. To stop the app, press **Ctrl+C** in the launching terminal. Closing the browser tab only closes the interface.

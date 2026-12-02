@@ -13,7 +13,7 @@ From the repository root with Python 3.11 or later.
 ```powershell
 python -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -e ".[app]"
-.\.venv\Scripts\python.exe -m streamlit run app/lab.py
+.\.venv\Scripts\python.exe -m streamlit run app/lab.py --server.address 127.0.0.1
 ```
 
 Open `http://127.0.0.1:8501`. On macOS or Linux use `python3` to create the environment and `./.venv/bin/python` to run it. [App guide](docs/lab/README.md) · [Command-line solver](chapters/01-root-finding/1.5-qeb-intelligent/README.md)

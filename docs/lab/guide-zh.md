@@ -9,7 +9,7 @@
 ```powershell
 python -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -e ".[app]"
-.\.venv\Scripts\python.exe -m streamlit run app/lab.py
+.\.venv\Scripts\python.exe -m streamlit run app/lab.py --server.address 127.0.0.1
 ```
 
 在浏览器中打开终端打印的地址，通常是 `http://127.0.0.1:8501`。关闭应用时，在启动它的终端按 **Ctrl+C**。可以在应用顶部切换中文和英文。要切换浅色或深色，打开 Streamlit 的 **⋮ → 设置 → 主题**。
