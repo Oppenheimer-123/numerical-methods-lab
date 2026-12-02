@@ -1,29 +1,26 @@
 # Numerical Methods Lab
 
-Root-finding algorithms, mathematical notes, and reproducible Python experiments.
+An interactive scientific computing and mathematical research platform. The current lab explores one-variable root finding.
 
-**[Try the formula solver](#quick-start)** · **[Explore Chapter 01](chapters/01-root-finding/README.md)** · **[Inspect the results](chapters/01-root-finding/1.5-qeb-intelligent/results/acceptance.json)**
+**[Run the local app](#quick-start)** · **[Chapter 01](chapters/01-root-finding/README.md)** · **[中文使用指南](docs/lab/guide-zh.md)** · **[Architecture and extension](docs/lab/architecture.md)**
 
-[![For x² − 2, the QEB quadratic envelopes narrow the root bracket after the first bisection.](chapters/01-root-finding/1.5-qeb-intelligent/figures/sqrt2_compare/function_and_enclosure.png)](chapters/01-root-finding/1.5-qeb-intelligent/figures/sqrt2_compare/convergence_and_cost.pdf)
-
-*On the square-root benchmark, QEB used 9 function calls versus 29 for bisection. It also needed 3 derivative evaluations and took longer in this run. Click the figure for the full comparison.*
-
-## Why use the QEB solver?
-
-- **Start with a formula.** Get symbolic derivatives and checks for continuity, endpoint signs, and uniqueness when provable.
-- **Shrink the bracket.** QEB uses quadratic bounds when the available derivative information supports acceleration. Bisection is available for a proved sign-changing bracket when acceleration is unsuitable.
-- **Check the evidence.** Compare iteration histories and costs, or request exact-rational certification for supported polynomials.
+![The local root-finding workspace running the square-root benchmark and showing the calculated bracket.](docs/lab/screenshots/root-finding.png)
 
 ## Quick Start
 
-Run from the repository root in a Python 3.11+ environment.
+From the repository root with Python 3.11 or later.
 
-```bash
-python -m pip install -e ".[intelligent]"
-python -m root_finding.intelligent "x**2 - 2" 1 2 --tol 1e-8
+```powershell
+python -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -e ".[app]"
+.\.venv\Scripts\python.exe -m streamlit run app/lab.py
 ```
 
-[Modes and examples](chapters/01-root-finding/1.5-qeb-intelligent/README.md) · [Supported expressions and numeric limits](chapters/01-root-finding/1.5-qeb-intelligent/technical.md)
+Open `http://127.0.0.1:8501`. On macOS or Linux use `python3` to create the environment and `./.venv/bin/python` to run it. [App guide](docs/lab/README.md) · [Command-line solver](chapters/01-root-finding/1.5-qeb-intelligent/README.md)
+
+- **Analyze a formula.** See symbolic derivatives, domain and continuity checks, and provable Lipschitz bounds.
+- **Replay actual iterations.** Explore the changing bracket, the QEB tangent and quadratic envelopes, and convergence curves.
+- **Compare and reproduce.** Select methods, repeat timings, and download JSON, CSV or static figures. Exact certification is available for supported rational polynomials.
 
 ## Chapter 01 · Root Finding
 
@@ -34,5 +31,9 @@ python -m root_finding.intelligent "x**2 - 2" 1 2 --tol 1e-8
 | 1.3 | [Convergence Analysis](chapters/01-root-finding/README.md#13-convergence-analysis) |
 | 1.4 | [Quadratic Enclosure–Bisection](chapters/01-root-finding/1.4-qeb/README.md) |
 | 1.5 | [QEB Intelligent Solver](chapters/01-root-finding/1.5-qeb-intelligent/README.md) |
+
+On the square-root benchmark, QEB used 9 function evaluations compared with 29 for bisection. It also made 3 derivative and 3 bound queries, and took longer in that run. [Benchmark plot](chapters/01-root-finding/1.5-qeb-intelligent/figures/sqrt2_compare/convergence_and_cost.pdf) · [Raw benchmark data](chapters/01-root-finding/1.5-qeb-intelligent/results/acceptance.json)
+
+The current app cannot prove every formula continuous, and its ordinary floating-point results carry their own verification status. [Mathematical limits](chapters/01-root-finding/1.5-qeb-intelligent/technical.md) · [App validation](docs/lab/validation.md)
 
 [Source](src/) · [Tests](tests/) · [MIT License](LICENSE)

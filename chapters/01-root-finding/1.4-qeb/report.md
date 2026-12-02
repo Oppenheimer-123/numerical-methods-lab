@@ -236,8 +236,7 @@ simple roots and no general speed advantage. The outcome is sensitive to
 bound quality, callback costs, multiplicity and floating-point sign accuracy.
 Prior work already uses quadratic bounding functions, safeguarded interval
 refinement and quadratic-width ideas. This implementation is positioned as
-a reproducible comparative study. The literature reviewed here does not
-establish priority or settle equivalence to every published update.
+a reproducible comparative study.
 [Scope of the literature review](references.md)
 
 ## Validation record

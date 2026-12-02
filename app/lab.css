@@ -1,0 +1,67 @@
+/* Layout for the lab; Streamlit supplies the accessible controls and theme. */
+[data-testid="stMainBlockContainer"] {
+  max-width: 1380px;
+  padding-top: 4.15rem;
+  padding-bottom: 2.4rem;
+}
+
+[data-testid="stAppDeployButton"] {
+  display: none;
+}
+
+.lab-wordmark {
+  display: inline-flex;
+  align-items: center;
+  gap: .65rem;
+  font-size: 1.03rem;
+  font-weight: 750;
+  letter-spacing: -.025em;
+  min-height: 2.5rem;
+}
+.lab-symbol {
+  border: 1px solid currentColor;
+  border-radius: .55rem;
+  font-size: 1.35rem;
+  font-weight: 500;
+  line-height: 1;
+  padding: .28rem .42rem;
+}
+.lab-version {
+  display: inline-block;
+  opacity: .76;
+  font-size: .78rem;
+  font-weight: 550;
+  letter-spacing: .01em;
+  margin-left: .25rem;
+}
+.lab-hero h1 {
+  font-size: clamp(2.6rem, 5vw, 4.8rem);
+  line-height: .98;
+  letter-spacing: -.065em;
+  margin: .3rem 0 1rem;
+}
+.lab-hero p {
+  max-width: 35ch;
+  font-size: 1.06rem;
+  line-height: 1.6;
+  margin-bottom: .7rem;
+}
+.lab-hero {
+  padding: 1rem 0 .3rem;
+}
+.lab-rule {
+  border: 0;
+  border-top: 1px solid currentColor;
+  opacity: .17;
+  margin: .1rem 0 .35rem;
+}
+.st-key-lab_primary_chart, .st-key-lab_demo_chart {
+  min-width: 0;
+}
+.st-key-lab_root_inputs [data-testid="stTextInput"] input {
+  font-family: "Cascadia Code", ui-monospace, monospace;
+}
+[data-testid="stMetricValue"] {
+  font-variant-numeric: tabular-nums;
+  font-size: clamp(1.2rem, 2.1vw, 1.7rem);
+}

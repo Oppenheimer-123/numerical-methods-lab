@@ -1,0 +1,27 @@
+[server]
+address = "127.0.0.1"
+headless = true
+
+[browser]
+gatherUsageStats = false
+
+[theme]
+font = "sans-serif"
+headingFont = "sans-serif"
+codeFont = "monospace"
+baseRadius = "medium"
+showWidgetBorder = true
+
+[theme.light]
+primaryColor = "#006B62"
+backgroundColor = "#F6F8FB"
+secondaryBackgroundColor = "#FFFFFF"
+textColor = "#142333"
+borderColor = "#D7E1E9"
+
+[theme.dark]
+primaryColor = "#66D9C8"
+backgroundColor = "#101922"
+secondaryBackgroundColor = "#172630"
+textColor = "#E3EDF2"
+borderColor = "#344650"

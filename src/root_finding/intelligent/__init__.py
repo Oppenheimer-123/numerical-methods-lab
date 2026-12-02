@@ -19,6 +19,7 @@ __all__ = ["IntelligentResult", "Status", "solve"]
 Number = float | Fraction
 NumericInterval = tuple[Number, Number]
 Scalar = Callable[[float], float]
+COMPARISON_METHODS = ("bisection", "newton", "qeb")
 
 
 @dataclass(frozen=True)
@@ -153,7 +154,7 @@ def _record_qeb(
 def _float_run(
     algorithm: str, f: Scalar, df: Scalar | None, interval: tuple[float, float],
     tolerance: float, max_iter: int, analysis: Analysis, bound_expression: sp.Expr,
-    variable: sp.Symbol,
+    variable: sp.Symbol, initial_guess: float | None = None,
 ) -> tuple[SolverRun, tuple[Envelope, ...]]:
     a, b = interval
     values: dict[float, float] = {}
@@ -213,7 +214,8 @@ def _float_run(
         elif algorithm == "bisection":
             raw = bisection(ff, a, b, atol=tolerance, max_iter=max_iter)
         else:
-            raw = newton(ff, dd, _midpoint(a, b), atol=tolerance, ftol=tolerance, max_iter=max_iter)
+            start_point = _midpoint(a, b) if initial_guess is None else initial_guess
+            raw = newton(ff, dd, start_point, atol=tolerance, ftol=tolerance, max_iter=max_iter)
     except (ValueError, ArithmeticError) as error:
         if isinstance(error, OutsideInterval):
             reason = "newton_left_proved_interval"
@@ -333,20 +335,38 @@ def solve(
     mode: str = "auto",
     *,
     max_iter: int = 100,
+    initial_guess: int | float | str | Fraction | None = None,
+    comparison_methods: tuple[str, ...] | None = None,
 ) -> IntelligentResult:
     """Analyze an elementary expression, select a method, and explain the result.
 
     Invalid syntax or numeric arguments raise ValueError. A failed or unknown
     proof prerequisite returns a result without running a numerical solver.
+    Direct bisection and Newton modes use the same proof gates as comparison.
+    Newton starts at the midpoint unless an in-interval initial guess is supplied.
     """
-    if mode not in ("auto", "qeb", "certified", "compare"):
-        raise ValueError("mode must be auto, qeb, certified, or compare.")
+    if mode not in ("auto", "qeb", "certified", "compare", "bisection", "newton"):
+        raise ValueError("Use auto, qeb, certified, compare, bisection, or newton.")
     if type(max_iter) is not int or not 1 <= max_iter <= 1000:
         raise ValueError("max_iter must be an integer in [1, 1000].")
+    methods = COMPARISON_METHODS if comparison_methods is None else comparison_methods
+    if comparison_methods is not None and (
+        mode != "compare" or not isinstance(methods, tuple) or not methods
+        or any(method not in COMPARISON_METHODS for method in methods)
+        or len(set(methods)) != len(methods)
+    ):
+        raise ValueError("Choose distinct comparison methods from bisection, newton, and qeb.")
     a, b = map(_rational, interval)
     target = _rational(tolerance)
     if a >= b or target <= 0:
         raise ValueError("Supply an ordered interval and a positive tolerance.")
+    guess = None
+    if initial_guess is not None:
+        if mode != "newton" and not (mode == "compare" and "newton" in methods):
+            raise ValueError("An initial guess applies only to Newton's method.")
+        guess = _rational(initial_guess)
+        if not a <= guess <= b:
+            raise ValueError("The Newton initial guess must lie inside the requested interval.")
     start = perf_counter_ns()
     parsed = parse_expression(expression)
     requested = (a, b)
@@ -386,6 +406,8 @@ def solve(
     endpoints = [p for p in analysis.endpoints if p.sign == 0]
     if narrow:
         return result(narrow, "The requested interval or tolerance cannot be used in binary64 mode.")
+    if guess is not None and not endpoints and not domain[0] <= guess <= domain[1]:
+        raise ValueError("The Newton initial guess lies outside the binary64 analysis interval.")
     if mode == "certified":
         poly = rational_polynomial(parsed.expression, parsed.variable)
         if poly is None:
@@ -425,17 +447,27 @@ def solve(
     promising = available and lower_slope > 0 and analysis.lipschitz.exact_upper * radius / 2 < lower_slope
 
     skipped = []
+    newton_note = differentiation_note or "Classical Newton requires a proved differentiable expression here."
     if mode == "compare":
-        algorithms = ["bisection"]
-        if df is not None:
-            algorithms.append("newton")
-        else:
-            skipped.append(differentiation_note or "Classical Newton requires a proved differentiable expression here.")
-        if available:
-            algorithms.append("qeb")
-        else:
-            skipped.append("QEB acceleration requires a verified Lipschitz bound.")
+        algorithms = []
+        for method in methods:
+            if method == "newton" and df is None:
+                skipped.append(newton_note)
+            elif method == "qeb" and not available:
+                skipped.append("QEB acceleration requires a verified Lipschitz bound.")
+            else:
+                algorithms.append(method)
         decision = "Compare eligible methods on the same analyzed interval and absolute tolerance."
+        if not algorithms:
+            return result("no_eligible_methods", decision, skipped=skipped)
+    elif mode == "bisection":
+        algorithms = ["bisection"]
+        decision = "Use bisection on the proved sign-changing and continuous interval."
+    elif mode == "newton":
+        if df is None:
+            return result("newton_unavailable", newton_note)
+        algorithms = ["newton"]
+        decision = "Use classical Newton on the proved differentiable interval."
     elif available and (mode == "qeb" or promising):
         algorithms = ["qeb"]
         decision = ("QEB was requested and its analysis prerequisites are proved." if mode == "qeb"
@@ -447,9 +479,10 @@ def solve(
         decision += " Use the proved continuity and opposite signs for bisection."
 
     runs, envelopes = [], []
+    start_point = float(guess) if guess is not None else None
     for algorithm in algorithms:
         run, pictures = _float_run(algorithm, f, df, (f_a, f_b), numeric_tolerance, max_iter,
-                                   analysis, second, parsed.variable)
+                                   analysis, second, parsed.variable, start_point)
         runs.append(_verify_float_stop(run, parsed))
         envelopes.extend(pictures)
     return result(runs[0].reason, decision, runs, envelopes, skipped)

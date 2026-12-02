@@ -12,7 +12,7 @@ working name for the method studied in this project.
 - [Frozen theory and worked benchmark](theory.md)
 - [中文推导、手算与学习指南](theory_zh.md)
 - [Experimental report and limitations](report.md)
-- [Literature review and originality audit](references.md)
+- [Literature and method comparisons](references.md)
 - [Binary64 solver](../../../src/root_finding/qeb.py) ·
   [Exact-rational polynomial solver](../../../src/root_finding/qeb_certified.py)
 - [QEB tests](../../../tests/test_qeb.py) ·
@@ -22,7 +22,7 @@ working name for the method studied in this project.
 ## Reproduce
 
 Run these commands from the repository root after creating the project
-virtual environment from the [book contents](../../../README.md#getting-started).
+virtual environment from the [quick start guide](../../../README.md#quick-start).
 
 ~~~
 .\.venv\Scripts\python.exe -m pip install -r chapters/01-root-finding/1.4-qeb/requirements.txt -e .
