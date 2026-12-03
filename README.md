@@ -63,4 +63,8 @@ The current app cannot prove every formula continuous, and its ordinary floating
 
 Compare actual iterates and exact trajectories, replay steps on a scalar quadratic, and explore how curvature and step size govern stability.
 
+**[Technical Report TR-001 · English PDF](chapters/02-optimization/2.1-gradient-descent/report/gradient-descent-report.pdf)** · [Report and LaTeX sources](chapters/02-optimization/2.1-gradient-descent/README.md#technical-report-tr-001)
+
+[TR-001 中文版（PDF）](chapters/02-optimization/2.1-gradient-descent/report/gradient-descent-report-zh.pdf)
+
 [Source](src/) · [Tests](tests/) · [MIT License](LICENSE)

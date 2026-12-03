@@ -6,9 +6,17 @@
 
 Study fixed-step gradient descent on $f(x)=\tfrac12ax^2$, with $a>0$, and use each numerical iterate to connect optimization with discrete-time control. The scalar model gives an exact answer against which to check the algorithm.
 
-![Actual gradient descent iterates approaching the same minimizer with monotone and oscillatory motion](figures/gradient_descent.gif)
+## Technical Report TR-001
+
+*Gradient Descent from a Dynamical Systems Perspective: Convergence, Oscillation, and Stability Analysis*
+
+**[Read the English report (PDF)](report/gradient-descent-report.pdf)** · [English LaTeX source](report/main.tex)
+
+[阅读中文报告（PDF）](report/gradient-descent-report-zh.pdf) · [中文 LaTeX 源码](report/main-zh.tex)
 
 ## What determines the motion?
+
+![Actual gradient descent iterates approaching the same minimizer with monotone and oscillatory motion](figures/gradient_descent.gif)
 
 The unique minimizer is $x^*=0$. A fixed step $\eta$ gives
 
@@ -18,7 +26,7 @@ x_{k+1}=x_k-\eta ax_k=(1-\eta a)x_k,
 x_k=(1-\eta a)^k x_0.
 $$
 
-The sign of $r=1-\eta a$ determines whether the state crosses zero, and $q=|r|$ determines how its distance from zero changes. For a nonzero start, the state converges exactly when $0<\eta<2/a$. The step $\eta=1/a$ reaches zero in one update in exact arithmetic. The [full derivations](mathematical-foundations.md) prove the properties of the descent direction, the rates of state error and loss, the minimum iteration count, and the Lyapunov criterion.
+The sign of $r=1-\eta a$ determines whether the state crosses zero, and $q=|r|$ determines how its distance from zero changes. For a nonzero start, the state converges to the minimizer exactly when $0<\eta<2/a$. The step $\eta=1/a$ reaches zero in one update in exact arithmetic. The [full derivations](mathematical-foundations.md) prove the properties of the descent direction, the rates of state error and loss, the minimum iteration count, and the Lyapunov criterion.
 
 ## Reproduced experiments
 
@@ -28,7 +36,7 @@ The sign of $r=1-\eta a$ determines whether the state crosses zero, and $q=|r|$ 
 | 02 · Learning rate and convergence | $a=2$, sweep $\eta$ | The theoretical factor $q=\lvert1-2\eta\rvert$ reaches zero at $\eta=0.5$ and returns to one at $\eta=1$. Measured $\lvert x_1\rvert/\lvert x_0\rvert$ agrees at all 11 sampled rates. |
 | 03 · Curvature and stability | $\eta=0.5$, $a=1,2,3,4,4.4,5$ | Increasing curvature at fixed step moves the iterations through the same five regimes. The transitions occur at $a=2$ and $a=4$. |
 | 04 · Same loss, different dynamics | $a=2$, $x_0=2$, $\alpha=0.5$ | The $\eta=0.25$ run stays positive. The $\eta=0.75$ run alternates signs. Their recorded absolute errors and losses agree at all 11 sampled states (zero maximum difference). |
-| 05 · Theory versus numerical results | $a=1$, $x_0=2$, $\varepsilon=10^{-6}$, $\eta=0.1,0.25,0.5,1,1.5,1.75,1.9$ | The predicted and recorded first-hit counts agree at $132,49,20,1,20,49,132$. |
+| 05 · Theory versus numerical results | $a=1$, $x_0=1$, $\varepsilon=10^{-6}$, $\eta=0.1,0.25,0.5,1,1.5,1.75,1.9$ | The predicted and recorded first-hit counts agree at $132,49,20,1,20,49,132$. |
 
 [Five behaviors](figures/dynamic_behaviors.png) · [Contraction factor](figures/contraction_factor.png) · [Stability map](figures/stability_regions.png) · [Equal losses and state traces](figures/same_loss.png)
 

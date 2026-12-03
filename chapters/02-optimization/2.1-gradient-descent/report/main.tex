@@ -1,0 +1,700 @@
+\documentclass[11pt,a4paper,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{newtxtext}
+\usepackage{aliascnt}
+\usepackage{newtxmath}
+\usepackage[a4paper,margin=29mm,headheight=14pt]{geometry}
+\usepackage{microtype,booktabs,array}
+\usepackage[font=small,labelfont=bf,hypcap=false]{caption}
+\usepackage{xcolor,placeins}
+\usepackage{pgfplots}
+\usetikzlibrary{arrows.meta}
+\usepgfplotslibrary{groupplots,fillbetween}
+\pgfplotsset{compat=1.18}
+\definecolor{ink}{HTML}{172B3E}
+\definecolor{muted}{HTML}{526578}
+\definecolor{mathblue}{HTML}{326A9B}
+\definecolor{tracegold}{HTML}{B78132}
+\definecolor{linegray}{HTML}{D9E1E8}
+\definecolor{bluewash}{HTML}{E9F2F9}
+\definecolor{goldwash}{HTML}{F7EFDF}
+\usepackage{hyperref}
+\usepackage[capitalise,noabbrev]{cleveref}
+\hypersetup{
+  colorlinks,linkcolor=mathblue,citecolor=mathblue,urlcolor=mathblue,
+  pdftitle={Gradient Descent from a Dynamical Systems Perspective: Convergence, Oscillation, and Stability Analysis},
+  pdfauthor={Zifan Liu},
+  pdfsubject={Numerical Methods Lab, Technical Report TR-001}
+}
+\setlength{\emergencystretch}{1.5em}
+\raggedbottom
+\newtheorem{theorem}{Theorem}[section]
+\newaliascnt{proposition}{theorem}
+\newtheorem{proposition}[proposition]{Proposition}
+\aliascntresetthe{proposition}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\crefname{theorem}{theorem}{theorems}
+\crefname{proposition}{proposition}{propositions}
+\crefname{definition}{definition}{definitions}
+\newcommand{\R}{\mathbb R}
+\newcommand{\norm}[1]{\lVert #1\rVert_2}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\code}[1]{\texttt{#1}}
+\newcommand{\repoRoot}{https://github.com/Oppenheimer-123/numerical-methods-lab}
+\newcommand{\dataRoot}{https://github.com/Oppenheimer-123/numerical-methods-lab/tree/f9329994cee70810a039b5589a32e1efdf4565ad/chapters/02-optimization/2.1-gradient-descent}
+\newcommand{\articleurl}{https://oppenheimer-123.github.io/numerical-methods-lab/explorations/gradient-descent/}
+\newcommand{\axislabels}{\sffamily\fontsize{9}{11}\selectfont}
+\newcommand{\plotnotes}{\sffamily\fontsize{8}{10}\selectfont}
+\newcommand{\plotticks}{\sffamily\fontsize{7}{9}\selectfont}
+\pgfplotsset{
+  report axis/.style={
+    axis lines=left, axis line style={muted}, tick align=outside,
+    tick style={muted}, major tick length=2.4pt, ticklabel style={font=\plotticks},
+    label style={font=\axislabels}, title style={font=\axislabels},
+    legend style={font=\plotnotes,draw=none,fill=none,cells={anchor=west}},
+    ymajorgrids, grid style={linegray,line width=.32pt},
+    every axis plot/.append style={line width=.95pt}, enlargelimits=false,
+  },
+  report trace/.style={mathblue,mark=*,mark size=1.55pt},
+  report alternating/.style={tracegold,dashed,mark=square*,mark size=1.7pt,
+    mark options={solid,draw=tracegold,fill=white}},
+}
+\tikzset{report note/.style={font=\plotnotes,text=ink}}
+% Numerical figure coordinates below are verbatim selections from the
+% bundled project data at f932999. Named macros retain the case identity.
+% Each empirical plot contains its iteration-trace or summary values.
+\title[Gradient Descent and Scalar Dynamics]{Gradient Descent from a
+Dynamical Systems Perspective: Convergence, Oscillation, and Stability Analysis}
+\author[Z. Liu]{Zifan Liu}
+\newcommand{\AuthorInstitution}{Anhui Normal University}
+\address{\AuthorInstitution}
+\date{December 3, 2026}
+\subjclass[2020]{Primary 65K10; Secondary 93D05}
+\keywords{Gradient descent, convergence, learning rate, discrete-time systems,
+Lyapunov stability, numerical experiments}
+\thanks{Affiliation: \AuthorInstitution. Numerical Methods Lab, Technical Report
+TR-001, Chapter 02, Section 2.1.}
+
+\begin{document}
+\begin{abstract}
+This report examines how the convergence of fixed-step gradient descent
+can be understood through discrete-time dynamical systems. For the scalar
+positive quadratic \(f(x)=ax^2/2\), the update is multiplication by
+\(r=1-\eta a\). The exact trajectory shows how the sign of \(r\) controls
+alternation and how its magnitude determines error decay, including
+one-step convergence at the reciprocal curvature. Two learning rates
+symmetric about that value yield identical absolute errors and losses,
+although their signed states differ at every odd iteration for a nonzero
+start. Interpreting the update as a state equation gives the exact criteria
+for Lyapunov and global asymptotic stability. The objective itself supplies
+a positive-definite energy with an explicit one-step change. Five numerical
+experiments compare the real-arithmetic analysis with a separately
+evaluated Python recurrence, covering behavior classification, contraction,
+curvature, symmetric steps, and the first iteration at which a tolerance is
+met. A threshold case demonstrates how binary64 rounding changes the
+recorded first hit. The results apply to a scalar quadratic with constant
+positive curvature and a fixed learning rate.
+
+\end{abstract}
+\maketitle
+
+\section{Introduction}\label{sec:introduction}
+Gradient descent is a basic method in numerical optimization, with
+applications ranging from fitting a model to minimizing a loss in machine
+learning. Its local update is simple to compute from a derivative
+\cite[Sec.~9.3]{boyd}. A sequence of loss values describes progress
+toward an objective value. The associated state sequence can also reveal
+whether an iteration crosses a minimizer, settles on one side, or moves
+farther away.
+
+The question here is how the convergence of fixed-step gradient descent
+can be understood as a discrete-time dynamical system. A scalar positive
+quadratic isolates one curvature and has a known minimizer. Its exact
+iterates give a mathematical basis for comparing state motion, loss, and
+finite-precision results. The comparison of symmetric learning rates then
+gives a concrete example where a loss curve alone leaves the direction of
+motion unresolved.
+
+\section{Mathematical Foundations}\label{sec:foundations}
+
+\subsection{Optimization and the Euclidean gradient}
+Consider \(\min_{z\in\R^n}F(z)\), where \(F\) is differentiable at the
+current point \(z\). Its gradient \(g=\nabla F(z)\) is the vector of
+partial derivatives. Differentiability gives
+\(F(z+h)=F(z)+g^{\mathsf T}h+o(\norm h)\). Setting \(h=tv\) for a
+unit vector \(v\), then taking the directional derivative, yields
+\begin{equation}
+  D_vF(z)=g^{\mathsf T}v\ge -\norm g.
+  \label{eq:direction}
+\end{equation}
+The inequality is Cauchy--Schwarz. If \(g\ne0\), equality holds for
+\(v=-g/\norm g\). The equality condition forces a unit equality vector
+to be antiparallel to \(g\), establishing the unique steepest
+first-order descent direction in the Euclidean norm. If \(g=0\), all
+first-order directional derivatives vanish and the argument leaves the
+type of stationary point open.
+
+\subsection{The descent update}
+Absorbing the normalization into a step length \(\eta\), set
+\(h=-\eta g\) and hold \(z\) fixed. For \(\eta\downarrow0\),
+\begin{equation}
+  F(z-\eta g)=F(z)-\eta\norm g^2+o(\eta).
+  \label{eq:taylor}
+\end{equation}
+For \(g\ne0\), the remainder has magnitude at most
+\(\eta\norm g^2/2\) when \(\eta>0\) is sufficiently small. The resulting
+strict decrease concerns this one update. The recurrence
+\(z_{k+1}=z_k-\eta\nabla F(z_k)\) repeats the local update. Its behavior
+with one fixed step requires a separate convergence argument, and the
+identification of a global minimizer requires properties of the objective.
+
+\subsection{Scalar quadratic model}
+Let \(f(x)=ax^2/2\) with \(a>0\). The constant second derivative
+\(f''(x)=a>0\) proves strict convexity. Also \(f(x)\ge0\), with equality
+only at \(x=0\), so \(x^*=0\) is the unique global minimizer and \(f^*=0\).
+With \(\eta\ge0\) fixed,
+\begin{equation}
+  x_{k+1}=x_k-\eta ax_k=r x_k,\qquad
+  r=1-\eta a,\qquad q=\abs r.
+  \label{eq:recurrence}
+\end{equation}
+At \(k=0\) the state is the given \(x_0\), taking \(r^0=1\) by
+convention. If \(x_k=r^kx_0\), then \cref{eq:recurrence} gives
+\(x_{k+1}=r^{k+1}x_0\). Induction gives \(x_k=r^kx_0\) for every
+integer \(k\ge0\), including \(x_k=0\) for \(k\ge1\) when \(r=0\).
+\Cref{fig:geometry} illustrates the geometry of one update.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}
+\begin{axis}[report axis,width=.75\linewidth,height=4.6cm,
+  xmin=-1.65,xmax=2.45,ymin=-.36,ymax=5,
+  xtick={-1,0,1,2},ytick={0,2,4},xlabel={State \(x\)},ylabel={Objective \(f(x)\)}]
+\addplot[mathblue,domain=-1.65:2.23,samples=70,forget plot]{x^2};
+\addplot[muted,dashed,domain=.92:2.2,samples=2,forget plot]{4*x-4};
+\addplot[only marks,tracegold,mark=*,mark size=2pt,forget plot] coordinates {(1,1) (2,4)};
+\draw[tracegold,line width=.95pt,-{Stealth[length=5pt]}] (axis cs:2,.28) -- (axis cs:1,.28);
+\node[report note,anchor=south east] at (axis cs:2,4) {\(x_0\)};
+\node[report note,anchor=south east] at (axis cs:1,1) {\(x_1\)};
+\node[report note,anchor=west] at (axis cs:1.05,3.3) {Tangent at \(x_0\)};
+\end{axis}
+\end{tikzpicture}
+\caption{A geometric update for \(a=2,\ x_0=2,\ \eta=0.25\).
+The dashed tangent has slope \(4\). The horizontal arrow shows the
+model step \(-\eta f'(x_0)=-1\), from \(x_0=2\) to \(x_1=1\).}
+\label{fig:geometry}
+\end{figure}
+
+\section{Convergence and Dynamical Behavior}\label{sec:convergence}
+
+\subsection{A necessary and sufficient condition}
+\begin{theorem}\label{thm:converge}
+For the model in \cref{eq:recurrence}, assume \(a>0,\ \eta\ge0\) and
+\(x_0\ne0\). Then \(x_k\to0\) if and only if \(\abs r<1\), equivalently
+\(0<\eta<2/a\).
+\end{theorem}
+\begin{proof}
+If \(q<1\), the identity \(\abs{x_k}=q^k\abs{x_0}\) shows convergence
+to zero. If \(q=1\), the nonzero magnitude \(\abs{x_0}\) remains
+constant. If \(q>1\), that magnitude grows without bound. These cases
+exhaust \(q\ge0\). Finally, \(-1<1-\eta a<1\) is equivalent to
+\(0<\eta a<2\). Division by \(a>0\) proves the step restriction.
+\end{proof}
+
+\subsection{Five behaviors and the stationary case}
+For a nonzero initial state, a positive \(r\) preserves the sign and a
+negative \(r\) reverses it on every update. The magnitude changes as
+shown in \cref{tab:regimes}. If \(x_0=0\), every iterate equals zero for
+every step. If \(\eta=0\), \(r=1\) and every initial state is stationary.
+
+\begin{table}[htbp]
+\centering
+\caption{Exact dynamics for \(x_0\ne0\) and \(\eta>0\).}
+\label{tab:regimes}
+\small
+\begin{tabular}{@{}lll l@{}}
+\toprule
+Learning rate & Multiplier & Sign pattern & State magnitude \\
+\midrule
+\(0<\eta<1/a\) & \(0<r<1\) & Fixed & Decreases to zero \\
+\(\eta=1/a\) & \(r=0\) & Zero after one step & Reaches zero in one step \\
+\(1/a<\eta<2/a\) & \(-1<r<0\) & Alternates & Decreases to zero \\
+\(\eta=2/a\) & \(r=-1\) & Alternates & Constant \\
+\(\eta>2/a\) & \(r<-1\) & Alternates & Grows without bound \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Rates and the optimal fixed step}
+Set \(e_k=\abs{x_k-x^*}\). Substituting \(x_k=r^kx_0\) gives
+\begin{equation}
+  e_k=q^ke_0,\qquad f(x_k)-f^*=q^{2k}f(x_0).
+  \label{eq:rates}
+\end{equation}
+Thus \(q\) contracts the state error and \(q^2\) contracts the objective
+gap when \(0<q<1\). The function \(q(\eta)=\abs{1-a\eta}\) is
+nonnegative and vanishes only at \(\eta^*=1/a\), its unique minimizing
+step. This choice reaches zero in one exact update for every nonzero
+start on this model.
+
+\subsection{First iteration at a target accuracy}
+For \(0<q<1\) and \(0<\varepsilon<e_0\), the condition \(e_k\le
+\varepsilon\) is equivalent to \(q^k\le\varepsilon/e_0\). Taking
+natural logarithms and dividing by \(\ln q<0\) reverses the
+inequality. The first admissible integer is
+\begin{equation}
+  N=\left\lceil\frac{\ln(\varepsilon/e_0)}{\ln q}\right\rceil .
+  \label{eq:count}
+\end{equation}
+If \(e_0\le\varepsilon\), then \(N=0\). Otherwise \(q=0\) gives
+\(N=1\), and \(q\ge1\) gives no finite exact hit. A finite numerical
+run can end before an existing first hit. Rounding can also move a
+recorded iterate across the tolerance boundary, as in
+\cref{sec:exp5}.
+
+\section{Same Loss, Different Dynamics}\label{sec:same}
+
+\subsection{Symmetric learning rates}
+The two branches of \(q(\eta)=\abs{1-a\eta}\) have the same values
+at equal distances from the optimum \(\eta^*=1/a\). The sign of
+\(r\) distinguishes the branches and determines which side of zero
+each iterate occupies.
+
+\begin{proposition}\label{prop:symmetric}
+Let \(a>0,\ 0<\alpha<1\), and let both runs start at the same \(x_0\).
+The steps
+\begin{equation}
+  \eta_1=\frac{1-\alpha}{a},\qquad
+  \eta_2=\frac{1+\alpha}{a}
+  \label{eq:symsteps}
+\end{equation}
+produce identical absolute errors and objective values at every
+iteration. For \(x_0\ne0\), the first run approaches zero from one
+side, and the second changes side at every update.
+\end{proposition}
+\begin{proof}
+Substitution into \cref{eq:recurrence} gives \(r_1=\alpha\) and
+\(r_2=-\alpha\). The trajectories satisfy
+\begin{equation}
+  x_k^{(1)}=\alpha^kx_0,\qquad
+  x_k^{(2)}=(-\alpha)^kx_0=(-1)^kx_k^{(1)} .
+  \label{eq:symstates}
+\end{equation}
+Taking absolute values gives \(e_k^{(1)}=e_k^{(2)}=\alpha^k\abs{x_0}\).
+Squaring gives
+\(f(x_k^{(1)})=f(x_k^{(2)})=\alpha^{2k}f(x_0)\).
+For nonzero \(x_0\), the signs coincide at even \(k\) and are
+opposite at odd \(k\). Since \(0<\alpha<1\), each magnitude
+strictly decreases to zero.
+\end{proof}
+
+\subsection{Interpretation and numerical illustration}
+The objective is even, so it encodes distance to the minimum and
+discards the side from which the iterate approaches. For the
+dynamical system, the sign of the multiplier retains precisely
+that information. The observation helps explain what a loss plot
+can reveal about motion. Selecting a preferred trajectory for an
+engineering application would require a model and performance criteria
+for that application.
+
+\begin{remark}
+Rounded step sizes can produce slightly different multiplier magnitudes
+and losses in binary64. Equality in the proposition is exact in real arithmetic.
+\end{remark}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}
+\begin{groupplot}[report axis,group style={group size=3 by 1,horizontal sep=1.05cm},
+width=.319\linewidth,height=5.4cm,
+xmin=-.38,xmax=10.38,xtick={0,2,4,6,8,10},xlabel={Iteration \(k\)}]
+\nextgroupplot[title={\textbf{A}\quad Signed state \(x_k\)},ymin=-1.30,ymax=2.35,ytick={-1,0,1,2}]
+\addplot[muted,densely dotted,forget plot] coordinates {(-.38,0) (10.38,0)};
+\addplot[report trace] coordinates { (0,2.0) (1,1.0) (2,0.5) (3,0.25) (4,0.125) (5,0.0625) (6,0.03125) (7,0.015625) (8,0.0078125) (9,0.00390625) (10,0.001953125) };
+\addplot[report alternating] coordinates { (0,2.0) (1,-1.0) (2,0.5) (3,-0.25) (4,0.125) (5,-0.0625) (6,0.03125) (7,-0.015625) (8,0.0078125) (9,-0.00390625) (10,0.001953125) };
+\nextgroupplot[title={\textbf{B}\quad Absolute error \(e_k\)},ymode=log,ymin=.001,ymax=3.8,
+  ytick={.001,.01,.1,1}]
+\addplot[report trace,mark repeat=2] coordinates { (0,2.0) (1,1.0) (2,0.5) (3,0.25) (4,0.125) (5,0.0625) (6,0.03125) (7,0.015625) (8,0.0078125) (9,0.00390625) (10,0.001953125) };
+\addplot[report alternating,mark repeat=2,mark phase=2] coordinates { (0,2.0) (1,1.0) (2,0.5) (3,0.25) (4,0.125) (5,0.0625) (6,0.03125) (7,0.015625) (8,0.0078125) (9,0.00390625) (10,0.001953125) };
+\nextgroupplot[title={\textbf{C}\quad Objective \(f(x_k)\)},ymode=log,ymin=1e-6,ymax=8,
+  ytick={1e-6,1e-4,.01,1}]
+\addplot[report trace,mark repeat=2] coordinates { (0,4.0) (1,1.0) (2,0.25) (3,0.0625) (4,0.015625) (5,0.00390625) (6,0.0009765625) (7,0.000244140625) (8,6.103515625e-05) (9,1.52587890625e-05) (10,3.814697265625e-06) };
+\addplot[report alternating,mark repeat=2,mark phase=2] coordinates { (0,4.0) (1,1.0) (2,0.25) (3,0.0625) (4,0.015625) (5,0.00390625) (6,0.0009765625) (7,0.000244140625) (8,6.103515625e-05) (9,1.52587890625e-05) (10,3.814697265625e-06) };
+\end{groupplot}
+\end{tikzpicture}
+
+{\small\textcolor{mathblue}{\(\bullet\)}\ \(\eta_1=0.25\), one-sided
+\qquad\textcolor{tracegold}{\(\square\)}\ \(\eta_2=0.75\), alternating}
+\caption{Recorded Python trajectories with \(a=2,\ x_0=2\),
+and \(\alpha=0.5\). The two losses and absolute errors are equal across
+all 11 recorded states. Alternating marker positions keep both
+runs visible in panels B and C, which use logarithmic vertical axes.}
+\label{fig:symmetric}
+\end{figure}
+
+
+\FloatBarrier
+\section{A Dynamical Systems Interpretation}\label{sec:stability}
+
+\subsection{State equation and equilibrium}
+In \(x_{k+1}=rx_k\), \(x_k\) is the state and the real scalar \(r\) is
+the state-transition coefficient. An equilibrium \(\bar x\) satisfies
+\(\bar x=r\bar x\). Zero is always an equilibrium. When \(r\ne1\)
+it is the only equilibrium, and when \(r=1\) every point is an
+equilibrium.
+
+\begin{definition}
+The zero equilibrium is \emph{Lyapunov stable} if, for every
+\(\epsilon>0\), some \(\delta>0\) satisfies
+\(\abs{x_0}<\delta\ \Longrightarrow\ \abs{x_k}<\epsilon\)
+for every integer \(k\ge0\). It is \emph{globally asymptotically
+stable} if it is Lyapunov stable and \(x_k\to0\) for every
+\(x_0\in\R\).
+\end{definition}
+
+\begin{theorem}\label{thm:stability}
+For the scalar state equation with \(r\in\R\), zero is Lyapunov
+stable exactly when \(\abs r\le1\) and globally asymptotically
+stable exactly when \(\abs r<1\).
+\end{theorem}
+\begin{proof}
+If \(q\le1\), choose \(\delta=\epsilon\). Then
+\(\abs{x_k}=q^k\abs{x_0}\le\abs{x_0}<\epsilon\) for every \(k\).
+If \(q>1\), fix \(\epsilon=1\). For each proposed \(\delta>0\),
+choose \(0<\abs{x_0}<\min(\delta,1)\). The factor \(q^k\) eventually
+makes \(\abs{x_k}>1\), so stability fails. Global attraction
+holds for \(q<1\) by the same power law. When \(q=1\), every
+nonzero start retains its magnitude, so the stable equilibrium
+is not attractive.
+\end{proof}
+
+At \(r=-1\), a nonzero trajectory alternates between \(x_0\) and
+\(-x_0\). At \(r=1\), every trajectory is constant. For \(q>1\),
+an exact zero start still remains at zero. Instability concerns
+the response to arbitrarily small nonzero perturbations. \Cref{fig:circle}
+shows the stability regions on the real axis.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=1.30cm,y=1.30cm]
+\draw[linegray,line width=.7pt] (0,0) circle[radius=1.30cm];
+\draw[muted,-{Stealth[length=4pt]}] (-1.60,0) -- (1.72,0)
+  node[anchor=west,font=\plotnotes] {\(\operatorname{Re}r\)};
+\draw[muted,-{Stealth[length=4pt]}] (0,-1.17) -- (0,1.29)
+  node[anchor=south,font=\plotnotes] {\(\operatorname{Im}r\)};
+\draw[mathblue,line width=1.5pt] (-.98,0) -- (.98,0);
+\filldraw[draw=tracegold,fill=white,line width=.9pt] (-1,0) circle[radius=1.9pt];
+\filldraw[draw=tracegold,fill=white,line width=.9pt] (1,0) circle[radius=1.9pt];
+\node[font=\plotticks,anchor=north] at (-1,-.08) {\(-1\)};
+\node[font=\plotticks,anchor=north west] at (0,-.04) {\(0\)};
+\node[font=\plotticks,anchor=north] at (1,-.08) {\(1\)};
+\node[font=\plotnotes,text=mathblue,anchor=west] at (2.35,.53) {\((-1,1)\) \quad asymptotically stable};
+\node[font=\plotnotes,text=ink,anchor=west] at (2.35,.00) {\(r=\pm1\) \quad Lyapunov stable};
+\node[font=\plotnotes,text=ink,anchor=west] at (2.35,-.53) {\(\abs r>1\) \quad unstable};
+\end{tikzpicture}
+\caption{Unit-circle schematic for the scalar criterion.
+The allowed multiplier \(r\) lies on the real axis. The blue segment
+denotes the open interval of global asymptotic stability, and the
+open markers denote its two boundary points.}
+\label{fig:circle}
+\end{figure}
+
+\subsection{The objective as a Lyapunov function}
+The function \(V(x)=ax^2/2\) is positive definite, because \(V(0)=0\)
+and \(V(x)>0\) for \(x\ne0\), and radially unbounded, because
+\(V(x)\to\infty\) as \(\abs x\to\infty\). Along a trajectory,
+\begin{equation}
+  \Delta V_k
+  = \frac a2\bigl[(1-\eta a)^2-1\bigr]x_k^2
+  =-\frac12\eta a^2(2-\eta a)x_k^2 .
+  \label{eq:lyap}
+\end{equation}
+For \(x_k\ne0\), the difference is negative in \(0<\eta<2/a\), zero
+at \(\eta=0,2/a\), and positive when \(\eta>2/a\). In the decreasing
+regime, \(V(x_k)=q^{2k}V(x_0)\to0\), and
+\(\abs{x_k}=\sqrt{2V(x_k)/a}\to0\) for every initial state.
+Together with the small-perturbation estimate in
+\cref{thm:stability}, this proves global asymptotic stability.
+
+The comparison with a discrete-time linear model gives a direct
+example of a state variable, a multiplier, a unit-circle stability
+criterion and a quadratic Lyapunov function
+\cite[Chaps.~10, 13--14]{mit}. The connection concerns the mathematical
+structure of the recurrence. Designing and validating a physical
+controller lies outside the study.
+
+\FloatBarrier
+\section{Numerical Experiments}\label{sec:experiments}
+
+\subsection{Protocol and recorded quantities}
+The Python implementation evaluates the gradient, update, and new state
+in that order in binary64. With \(\operatorname{fl}\) denoting a rounded
+operation, the three quantities are
+\begin{equation}
+  g_k=\operatorname{fl}(a x_k),\quad
+  d_k=\operatorname{fl}(-\eta g_k),\quad
+  x_{k+1}=\operatorname{fl}(x_k+d_k).
+  \label{eq:floatsteps}
+\end{equation}
+The closed-form reference uses the exact rational multiplier of the
+stored inputs and evaluates its power independently with 64-digit
+decimal arithmetic before returning a rounded state. The first-hit
+reference uses the analytic count with high-precision logarithms and
+checks the threshold with rational powers when tractable. The observed
+first hit is the smallest recorded \(k\) with \(\abs{x_k}\le\varepsilon\),
+including \(k=0\). Recording continues through the experiment horizon
+\(K\) unless a nonfinite diagnostic or update stops the run.
+
+The archived results were reproduced with Windows 11 x64, CPython 3.13.0
+and Matplotlib 3.11.2 at revision \texttt{f932999}. The three data files
+and nine figure or animation files matched the archived outputs
+byte-for-byte. Plot points in this report are selections from those data.
+The source links and reproduction command appear at the end of the report.
+
+\subsection{Experiment 1. Dynamic behavior classification}
+With \(a=2,\ x_0=2,\ K=10,\ \varepsilon=0.01\), five step sizes
+sample the five categories in \cref{tab:regimes}. For steps
+\(0.25,0.5,0.75,1,1.1\), the first observed states rounded for display
+are \(1,0,-1,-2,-2.4\). The three convergent runs first reach the
+target at steps \(8,1,8\), respectively. Both remaining runs stay outside
+the target through \(k=10\). \Cref{fig:behaviors} shows the five trajectories.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}
+\begin{groupplot}[report axis,group style={group size=2 by 1,horizontal sep=1.15cm},
+width=.475\linewidth,height=6.65cm,xmin=-.5,xmax=10.5,
+xtick={0,2,4,6,8,10},xlabel={Iteration \(k\)},ylabel={State \(x_k\)}]
+\nextgroupplot[title={\textbf{A}\quad Three ways to converge},
+  ymin=-1.28,ymax=2.75,ytick={-1,0,1,2},legend pos=north east]
+\addplot[muted,densely dotted,forget plot] coordinates {(-.5,0) (10.5,0)};
+\addplot[report trace,mark repeat=2] coordinates { (0,2.0) (1,1.0) (2,0.5) (3,0.25) (4,0.125) (5,0.0625) (6,0.03125) (7,0.015625) (8,0.0078125) (9,0.00390625) (10,0.001953125) };
+\addlegendentry{\(\eta=0.25\) monotone}
+\addplot[ink,dashdotted,mark=triangle*,mark size=1.45pt,mark repeat=2,mark phase=2]
+  coordinates { (0,2.0) (1,0.0) (2,0.0) (3,0.0) (4,0.0) (5,0.0) (6,0.0) (7,0.0) (8,0.0) (9,0.0) (10,0.0) };
+\addlegendentry{\(\eta=0.5\) one step}
+\addplot[report alternating,mark repeat=2,mark phase=2] coordinates { (0,2.0) (1,-1.0) (2,0.5) (3,-0.25) (4,0.125) (5,-0.0625) (6,0.03125) (7,-0.015625) (8,0.0078125) (9,-0.00390625) (10,0.001953125) };
+\addlegendentry{\(\eta=0.75\) oscillating}
+\nextgroupplot[title={\textbf{B}\quad At and beyond the boundary},
+  ymin=-13,ymax=15.6,ytick={-10,-5,0,5,10,15},legend pos=north west]
+\addplot[muted,densely dotted,forget plot] coordinates {(-.5,0) (10.5,0)};
+\addplot[muted,densely dashed,mark=diamond*,mark size=1.8pt] coordinates { (0,2.0) (1,-2.0) (2,2.0) (3,-2.0) (4,2.0) (5,-2.0) (6,2.0) (7,-2.0) (8,2.0) (9,-2.0) (10,2.0) };
+\addlegendentry{\(\eta=1\) persistent}
+\addplot[tracegold,mark=square*,mark size=1.75pt] coordinates { (0,2.0) (1,-2.4000000000000004) (2,2.880000000000001) (3,-3.4560000000000013) (4,4.147200000000002) (5,-4.976640000000004) (6,5.971968000000007) (7,-7.166361600000008) (8,8.59963392000001) (9,-10.319560704000011) (10,12.383472844800014) };
+\addlegendentry{\(\eta=1.1\) divergent}
+\end{groupplot}
+\end{tikzpicture}
+\caption{Five recorded state sequences on the same quadratic.
+The panels have different vertical scales so that the convergent states
+remain readable alongside the growing oscillations.}
+\label{fig:behaviors}
+\end{figure}
+
+\subsection{Experiment 2. Learning rate and contraction}
+With \(a=2\) and \(x_0=2\), the first-step ratio \(\abs{x_1}/\abs{x_0}\)
+was measured at \(\eta=j/8\), \(j=0,\ldots,10\). All 11 recorded
+ratios matched \(q(\eta)=\abs{1-2\eta}\), with maximum absolute difference
+zero. The minimum at \(\eta=0.5\) marks the one-step case.
+The value \(q=1\) occurs at the stationary step \(\eta=0\) and at
+the persistent-oscillation step \(\eta=1\). \Cref{fig:contraction} compares
+the observations with the analytic curve.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}
+\begin{axis}[report axis,width=.85\linewidth,height=5.9cm,legend pos=north west,
+ xmin=-.04,xmax=1.29,ymin=-.06,ymax=1.70,
+ xtick={0,.25,.5,.75,1,1.25},ytick={0,.5,1,1.5},
+ xlabel={Learning rate \(\eta\)},ylabel={Error ratio}]
+\addplot[mathblue,domain=0:1.25,samples=101] {abs(1-2*x)};
+\addlegendentry{Theory \(q=\abs{1-2\eta}\)}
+\addplot[only marks,tracegold,mark=o,mark size=2pt] coordinates { (0.0,1.0) (0.125,0.75) (0.25,0.5) (0.375,0.25) (0.5,0.0) (0.625,0.25) (0.75,0.5) (0.875,0.75) (1.0,1.0) (1.125,1.25) (1.25,1.5) };
+\addlegendentry{Measured \(\abs{x_1}/\abs{x_0}\)}
+\addplot[muted,densely dotted,forget plot] coordinates {(0,1) (1.25,1)};
+\end{axis}
+\end{tikzpicture}
+\caption{First-step error ratio for \(a=2,\ x_0=2\).
+The line gives the analytic prediction and the open circles show
+the observed ratios. The dotted horizontal guide marks \(q=1\).}
+\label{fig:contraction}
+\end{figure}
+
+\subsection{Experiment 3. Curvature and stability}
+At \(\eta=0.5,\ x_0=2,\ K=10,\ \varepsilon=0.01\), the recorded
+curvatures were \(1,2,3,4,4.4,5\), with corresponding multipliers
+\(0.5,0,-0.5,-1,-1.2,-1.5\) after display rounding. The first four
+curvatures pass through monotone, one-step, oscillatory convergent,
+and persistent behavior. The last two give oscillatory divergence.
+The curves \(\eta=1/a\) and \(\eta=2/a\) in \cref{fig:phase} show
+where these transitions occur as the curvature changes.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}
+\begin{axis}[report axis,width=.85\linewidth,height=6.4cm,
+  xmin=.86,xmax=5.22,ymin=0,ymax=2.24,
+  xtick={1,2,3,4,5},ytick={0,.5,1,1.5,2},
+  xlabel={Curvature \(a\)},ylabel={Learning rate \(\eta\)},grid=none,
+  set layers=standard]
+\addplot[name path=base,draw=none,domain=.86:5.22,samples=2,forget plot]{0};
+\addplot[name path=one,draw=none,domain=.86:5.22,samples=130,forget plot]{1/x};
+\addplot[name path=boundary,draw=none,domain=.86:5.22,samples=130,forget plot]{2/x};
+\addplot[fill=bluewash,draw=none,forget plot] fill between[of=base and one];
+\addplot[fill=goldwash,draw=none,forget plot] fill between[of=one and boundary];
+\addplot[mathblue,domain=.86:5.22,samples=130,forget plot]{1/x};
+\addplot[tracegold,dashed,domain=.86:5.22,samples=130,forget plot]{2/x};
+\addplot[muted,densely dotted,forget plot] coordinates {(.86,.5) (5.22,.5)};
+\addplot[only marks,ink,mark=o,mark size=1.9pt,forget plot] coordinates { (1.0,0.5) (2.0,0.5) (3.0,0.5) (4.0,0.5) (4.4,0.5) (5.0,0.5) };
+\node[report note,anchor=west] at (axis cs:2.80,1.22) {Divergent oscillation};
+\node[report note,anchor=west] at (axis cs:1.28,.86) {Damped oscillation};
+\node[report note,anchor=west] at (axis cs:1.15,.19) {Monotone convergence};
+\node[report note,anchor=west] at (axis cs:1.32,1.70) {\(\eta=2/a\)};
+\node[report note,anchor=west,text=mathblue] at (axis cs:1.03,1.08) {\(\eta=1/a\)};
+\end{axis}
+\end{tikzpicture}
+\caption{Analytic phase boundaries and the six observed
+curvature settings, shown as open circles on the \(\eta=0.5\) guide.
+The horizontal axis \(\eta=0\) is stationary.}
+\label{fig:phase}
+\end{figure}
+
+
+\subsection{Experiment 4. Same loss, different dynamics}
+The recorded runs in \cref{fig:symmetric} share \(a=2,\ x_0=2\),
+\(K=10\), and \(\varepsilon=0.01\). Their steps are \(0.25\) and
+\(0.75\), with multipliers \(+0.5\) and \(-0.5\). Their first states
+are \(1\) and \(-1\), and both hit the tolerance at \(k=8\). The
+reported maximum difference is zero for both error and objective
+value across the 11 recorded states, in agreement with
+\cref{prop:symmetric}.
+
+\subsection{Experiment 5. Theory and observed first hits}\label{sec:exp5}
+The main sweep uses \(a=1,\ x_0=1,\ \varepsilon=10^{-6}\), and
+\(K=150\). \Cref{tab:thresholds} compares the independently predicted
+count with the first observed index that satisfies the tolerance.
+The outer steps \(0.1\) and \(1.9\) have nearly equal stored values
+of \(\abs r\), and their counts agree at this tolerance. A short-budget
+check elsewhere in this experiment uses \(a=2,\ x_0=2,\ \eta=0.25\),
+and \(\varepsilon=0.01\). It predicts eight steps, while a run with
+\(K=3\) has no recorded hit.
+
+\begin{table}[htbp]
+\centering
+\caption{First hits for the seven learning rates in the main sweep.}
+\label{tab:thresholds}
+\small
+\begin{tabular}{@{}r r r r@{}}
+\toprule
+\(\eta\) & \(q\) (shown rounded) & Predicted \(N\) & Observed index \\
+\midrule
+0.1 & 0.9 & 132 & 132 \\
+0.25 & 0.75 & 49 & 49 \\
+0.5 & 0.5 & 20 & 20 \\
+1 & 0 & 1 & 1 \\
+1.5 & 0.5 & 20 & 20 \\
+1.75 & 0.75 & 49 & 49 \\
+1.9 & 0.9 & 132 & 132 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{A half-ULP threshold.}
+A separate run uses \(a=1,\ x_0=2,\ \eta=0.3\), and
+\(\varepsilon=1.4\). Write \(\widehat\eta\) and \(\widehat\varepsilon\)
+for the exact rationals represented by those binary64 inputs.
+Python's \code{Fraction.from\_float} gives
+\begin{equation}
+  \widehat{\eta}=\frac{5404319552844595}{2^{54}},\qquad
+  \widehat{\varepsilon}=\frac{6305039478318694}{2^{52}} .
+  \label{eq:dyadics}
+\end{equation}
+The exact first state for these stored inputs is
+\[
+  2(1-\widehat{\eta})
+    =\frac{12610078956637389}{2^{53}}
+    =\widehat{\varepsilon}+2^{-53}.
+\]
+It is strictly above the stored threshold, and the next exact
+state, about \(0.98\), is below it. The two multiplications at
+\(k=0\) in \cref{eq:floatsteps} are exact here. The final addition
+rounds a midpoint between \(\widehat{\varepsilon}\) and the
+next binary64 number, which is \(2^{-52}\) larger. Round-to-nearest,
+ties-to-even selects \(\widehat{\varepsilon}\) because its significand
+is even. Consequently the predicted first hit is 2 and the observed
+first hit is 1. Moving the threshold one float down gives 2 and 2.
+Moving it one float up gives 1 and 1. The exact theorem and the
+floating-point record describe different arithmetic.
+
+\FloatBarrier
+\section{Discussion and Limitations}\label{sec:discussion}
+The scalar quadratic makes it possible to distinguish three properties
+that a loss plot can obscure. The sign of \(r\) determines side changes,
+\(\abs r\) controls the error, and \(r^2\) controls the objective.
+At the boundary \(\eta=2/a\), the objective remains constant while
+the state alternates. At \(\eta=0\), the same objective behavior
+corresponds to a stationary state. The stability definition gives a
+common language for comparing both cases with decay and growth.
+
+The exact trajectory and stability conclusions use one positive and constant
+curvature and one fixed learning rate. The reciprocal-curvature step
+cancels the multiplier for this objective. Symmetric learning rates
+lead to equal losses because the scalar objective is even about the
+minimum and the multipliers have equal magnitude. Objectives with
+varying curvature and multivariate problems with different curvatures
+along different directions remain outside this study. The control
+interpretation concerns a scalar state equation whose multiplier is
+known. It supplies a learning example for control theory, independent
+of any physical plant or controller design.
+
+Finite numerical runs provide evidence for the listed parameter
+settings. Their empirical classification, tolerance checks, and
+matching traces complement the proofs in real arithmetic.
+Near a threshold, and near parameter values that round close to a
+regime boundary, the real model of the stored inputs and the recorded
+iteration require separate interpretation. \Cref{sec:exp5} gives a
+case where the first-hit counts differ by one.
+
+\section{Conclusion}
+The state multiplier is enough to predict both convergence and signed
+motion in this model. Its reciprocal-curvature step sends the state
+to the minimum in a single exact update. The condition \(\abs r<1\) gives
+global asymptotic stability, while the boundary shows why Lyapunov
+stability alone permits persistent motion. The five experiments make
+these conclusions observable, including two different trajectories
+with the same loss and the effect of rounding on a recorded
+first hit. The resulting link between optimization and discrete-time
+stability is the main learning outcome of the scalar study.
+
+\subsection*{Data and Code Availability}
+The \href{\repoRoot}{Numerical Methods Lab repository} includes the \href{\dataRoot}{revision-pinned experiment directory} at \texttt{f932999}.
+The directory contains the Python runner and its outputs in \code{results/}.
+The output files are \code{iteration\_trace.csv}, \code{summary.json},
+and \code{thresholds.csv}.
+With the project environment active, run the runner from the
+\code{2.1-gradient-descent} folder with \code{python run\_experiments.py --output-dir <directory>}.
+The \href{\articleurl}{companion article} provides interactive demonstrations.
+The source of this manuscript contains the reference list and vector graphics.
+Run \mbox{\code{latexmk -pdf main.tex}} with TeX Live and PGFPlots to compile it.
+
+\subsection*{Acknowledgments}
+This manuscript was prepared with AI assistance as part of an undergraduate
+mathematics and scientific computing study.
+
+\begin{thebibliography}{9}
+\bibitem{boyd}
+Stephen Boyd and Lieven Vandenberghe.
+\textit{Convex Optimization}. Cambridge University Press, 2004.
+Sections 9.3 and 9.4.1.
+\href{https://web.stanford.edu/~boyd/cvxbook/}{Author-hosted text}.
+\href{https://doi.org/10.1017/CBO9780511804441}{Publisher record}.
+
+\bibitem{mit}
+Mohammed Dahleh, Munther A. Dahleh, and George Verghese.
+\textit{Lectures on Dynamic Systems and Control}.
+MIT OpenCourseWare, 6.241J, Spring 2011. Chapters 10, 13, and 14.
+\href{https://ocw.mit.edu/courses/6-241j-dynamic-systems-and-control-spring-2011/pages/readings/}{Course readings}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,494 @@
+\documentclass[11pt,a4paper,reqno]{amsart}
+\usepackage[UTF8,scheme=plain,fontset=fandol]{ctex}
+\setmainfont{TeX Gyre Termes}
+\setsansfont{TeX Gyre Heros}
+\setmonofont{Latin Modern Mono}
+\usepackage{aliascnt}
+\usepackage{unicode-math}
+\setmathfont{TeX Gyre Termes Math}
+\usepackage[a4paper,margin=29mm,headheight=14pt]{geometry}
+\usepackage[protrusion=false]{microtype}
+\usepackage{booktabs,array}
+\usepackage[font=small,labelfont=bf,hypcap=false]{caption}
+\usepackage{xcolor,placeins,needspace}
+\usepackage{pgfplots}
+\usetikzlibrary{arrows.meta}
+\usepgfplotslibrary{groupplots,fillbetween}
+\pgfplotsset{compat=1.18}
+\definecolor{ink}{HTML}{172B3E}
+\definecolor{muted}{HTML}{526578}
+\definecolor{mathblue}{HTML}{326A9B}
+\definecolor{tracegold}{HTML}{B78132}
+\definecolor{linegray}{HTML}{D9E1E8}
+\definecolor{bluewash}{HTML}{E9F2F9}
+\definecolor{goldwash}{HTML}{F7EFDF}
+\usepackage{hyperref}
+\usepackage[capitalise,noabbrev]{cleveref}
+\hypersetup{
+  colorlinks,linkcolor=mathblue,citecolor=mathblue,urlcolor=mathblue,
+  pdftitle={动力系统视角下的梯度下降法：收敛性、振荡与稳定性分析},
+  pdfauthor={柳梓帆},
+  pdfsubject={Numerical Methods Lab 技术报告 TR-001}
+}
+\setlength{\emergencystretch}{1.5em}
+\raggedbottom
+\linespread{1.10}
+\setlength{\parindent}{2em}
+\renewcommand{\abstractname}{摘要}
+\renewcommand{\refname}{参考文献}
+\renewcommand{\proofname}{证明}
+\renewcommand{\figurename}{图}
+\renewcommand{\tablename}{表}
+\renewcommand{\datename}{日期}
+\renewcommand{\keywordsname}{关键词}
+\newtheorem{theorem}{定理}[section]
+\newaliascnt{proposition}{theorem}
+\newtheorem{proposition}[proposition]{命题}
+\aliascntresetthe{proposition}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{定义}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{注}
+\crefname{theorem}{定理}{定理}
+\crefname{proposition}{命题}{命题}
+\crefname{definition}{定义}{定义}
+\newcommand{\R}{\mathbb R}
+\newcommand{\norm}[1]{\lVert #1\rVert_2}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\code}[1]{\texttt{#1}}
+\newcommand{\repoRoot}{https://github.com/Oppenheimer-123/numerical-methods-lab}
+\newcommand{\dataRoot}{https://github.com/Oppenheimer-123/numerical-methods-lab/tree/f9329994cee70810a039b5589a32e1efdf4565ad/chapters/02-optimization/2.1-gradient-descent}
+\newcommand{\articleurl}{https://oppenheimer-123.github.io/numerical-methods-lab/explorations/gradient-descent/}
+\newcommand{\axislabels}{\sffamily\fontsize{9}{11}\selectfont}
+\newcommand{\plotnotes}{\sffamily\fontsize{8}{10}\selectfont}
+\newcommand{\plotticks}{\sffamily\fontsize{7}{9}\selectfont}
+\pgfplotsset{
+  report axis/.style={
+    axis lines=left, axis line style={muted}, tick align=outside,
+    tick style={muted}, major tick length=2.4pt, ticklabel style={font=\plotticks},
+    label style={font=\axislabels}, title style={font=\axislabels},
+    legend style={font=\plotnotes,draw=none,fill=none,cells={anchor=west}},
+    ymajorgrids, grid style={linegray,line width=.32pt},
+    every axis plot/.append style={line width=.95pt}, enlargelimits=false,
+  },
+  report trace/.style={mathblue,mark=*,mark size=1.55pt},
+  report alternating/.style={tracegold,dashed,mark=square*,mark size=1.7pt,
+    mark options={solid,draw=tracegold,fill=white}},
+}
+\tikzset{report note/.style={font=\plotnotes,text=ink}}
+\crefformat{equation}{式~#2(#1)#3}
+\Crefformat{equation}{式~#2(#1)#3}
+\crefformat{section}{第~#2#1#3~节}
+\Crefformat{section}{第~#2#1#3~节}
+\crefformat{figure}{图~#2#1#3}
+\Crefformat{figure}{图~#2#1#3}
+\crefformat{table}{表~#2#1#3}
+\Crefformat{table}{表~#2#1#3}
+\crefformat{theorem}{定理~#2#1#3}
+\Crefformat{theorem}{定理~#2#1#3}
+\crefformat{proposition}{命题~#2#1#3}
+\Crefformat{proposition}{命题~#2#1#3}
+
+\title[梯度下降的离散动力学]{动力系统视角下的梯度下降法：收敛性、振荡与稳定性分析}
+\author[柳梓帆]{柳梓帆}
+\newcommand{\AuthorInstitution}{安徽师范大学}
+\address{\AuthorInstitution}
+\date{2026年12月3日}
+\subjclass[2020]{主要分类 65K10，次要分类 93D05}
+\renewcommand{\subjclassname}{2020 年数学主题分类}
+\keywords{梯度下降，收敛性，学习率，离散时间系统，Lyapunov 稳定性，数值实验}
+\thanks{作者单位为\AuthorInstitution。Numerical Methods Lab 技术报告 TR-001，第 02 章第 2.1 节}
+
+\begin{document}
+% The AMS abstract uses small caps. Fandol Song uses its normal
+% glyphs for that shape, while Latin fonts retain small caps.
+\DeclareFontShape{TU}{FandolSong-Regular(0)}{m}{sc}
+  {<->ssub*FandolSong-Regular(0)/m/n}{}
+\begin{abstract}
+本文从离散时间动力系统的角度分析固定步长梯度下降法的收敛行为。对一元正定二次函数 \(f(x)=ax^2/2\)，每次迭代都将当前状态乘以同一个系数 \(r=1-\eta a\)。由精确通项可知，\(r\) 的符号决定状态是否交替，\(\lvert r\rvert\) 决定误差的衰减速度。当步长取曲率的倒数时，非零初值经过一步即可到达最小点。两个关于该步长对称的学习率产生相同的绝对误差和损失序列，但对于非零初值，奇数步的状态符号相反。将迭代式视为状态方程，可以得到 Lyapunov 稳定和全局渐近稳定的充要条件。目标函数本身可作为正定的 Lyapunov 函数，其单步变化量具有显式表达式。五组数值实验将实数算术下的结论与独立运行的 Python 递推比较，考察动态行为、收缩因子、曲率、对称步长和首次达到误差阈值的迭代步数。一个阈值算例说明了 binary64 舍入如何改变实测的首次达标步数。本文结论适用于曲率为正常数且学习率固定的一元二次模型。
+\end{abstract}
+\maketitle
+
+\section{引言}\label{sec:introduction}
+梯度下降法是数值优化中的基本方法，常用于参数拟合和机器学习中的损失最小化问题。它只需计算当前位置的梯度，即可确定一次局部更新 \cite[第~9.3 节]{boyd}。损失序列可以衡量目标函数值的变化。状态序列还能显示迭代点是否越过最小点、从一侧逐渐逼近，或离最小点越来越远。
+
+本文考察如何用离散时间动力系统理解固定步长梯度下降法的收敛行为。一元正定二次函数只有一个曲率，且其最小点已知，可以精确求出逐步迭代的轨迹，并据此比较状态变化、损失与有限精度结果。对称步长的算例还将说明，仅凭一条损失曲线，无法判断状态是从同一侧逼近最小点，还是在最小点两侧交替。
+
+\section{数学基础}\label{sec:foundations}
+
+\subsection{优化问题与欧氏梯度}
+考虑无约束优化问题 \(\min_{z\in\R^n}F(z)\)，设 \(F\) 在当前点 \(z\) 可微。梯度 \(g=\nabla F(z)\) 是各偏导数组成的向量。由可微性，
+\(F(z+h)=F(z)+g^{\mathsf T}h+o(\norm h)\)。对单位向量 \(v\)，令 \(h=tv\) 并取方向导数，得到
+\begin{equation}
+  D_vF(z)=g^{\mathsf T}v\ge -\norm g.
+  \label{eq:direction}
+\end{equation}
+不等式由 Cauchy--Schwarz 不等式得到。当 \(g\ne0\) 时，取 \(v=-g/\norm g\) 可达到等号。等号条件要求该单位向量与 \(g\) 方向相反，因此它是欧氏范数下唯一的一阶最陡下降方向。当 \(g=0\) 时，各方向的一阶方向导数均为零，仅凭这一信息无法判定驻点的类型。
+
+\subsection{下降迭代}
+把方向向量的归一化因子吸收到步长 \(\eta\) 中，固定 \(z\)，令 \(h=-\eta g\)。当 \(\eta\downarrow0\) 时，
+\begin{equation}
+  F(z-\eta g)=F(z)-\eta\norm g^2+o(\eta).
+  \label{eq:taylor}
+\end{equation}
+若 \(g\ne0\)，则当 \(\eta>0\) 充分小时，余项的绝对值至多为 \(\eta\norm g^2/2\)，因此本次更新使目标函数值严格下降。递推式 \(z_{k+1}=z_k-\eta\nabla F(z_k)\) 重复执行这一局部更新。固定步长能否使整个序列收敛，还需要单独证明。极限是否为全局最小点，则取决于目标函数的性质。
+
+\subsection{一元二次模型}
+取 \(f(x)=ax^2/2\)，其中 \(a>0\)。由于二阶导数 \(f''(x)=a>0\)，函数严格凸。又因为 \(f(x)\ge0\) 且仅在 \(x=0\) 时取等号，故唯一全局最小点为 \(x^*=0\)，最小值为 \(f^*=0\)。固定步长 \(\eta\ge0\)，有
+\begin{equation}
+  x_{k+1}=x_k-\eta ax_k=r x_k,\qquad
+  r=1-\eta a,\qquad q=\abs r.
+  \label{eq:recurrence}
+\end{equation}
+当 \(k=0\) 时，状态为给定的 \(x_0\)，并约定 \(r^0=1\)。若 \(x_k=r^kx_0\)，则由\cref{eq:recurrence}，\(x_{k+1}=r^{k+1}x_0\)。由数学归纳法，对每个整数 \(k\ge0\)，均有 \(x_k=r^kx_0\)。特别地，当 \(r=0\) 时，所有 \(k\ge1\) 都有 \(x_k=0\)。\Cref{fig:geometry}给出了单步更新的几何解释。
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}
+\begin{axis}[report axis,width=.75\linewidth,height=4.6cm,
+  xmin=-1.65,xmax=2.45,ymin=-.36,ymax=5,
+  xtick={-1,0,1,2},ytick={0,2,4},xlabel={状态 \(x\)},ylabel={目标函数 \(f(x)\)}]
+\addplot[mathblue,domain=-1.65:2.23,samples=70,forget plot]{x^2};
+\addplot[muted,dashed,domain=.92:2.2,samples=2,forget plot]{4*x-4};
+\addplot[only marks,tracegold,mark=*,mark size=2pt,forget plot] coordinates {(1,1) (2,4)};
+\draw[tracegold,line width=.95pt,-{Stealth[length=5pt]}] (axis cs:2,.28) -- (axis cs:1,.28);
+\node[report note,anchor=south east] at (axis cs:2,4) {\(x_0\)};
+\node[report note,anchor=south east] at (axis cs:1,1) {\(x_1\)};
+\node[report note,anchor=west] at (axis cs:.91,3.38) {\(x_0\) 处的切线};
+\end{axis}
+\end{tikzpicture}
+\caption{取 \(a=2\)、\(x_0=2\)、\(\eta=0.25\) 时的单步更新。虚线是斜率为 \(4\) 的切线。水平箭头表示更新量 \(-\eta f'(x_0)=-1\)，状态由 \(x_0=2\) 移至 \(x_1=1\)。}
+\label{fig:geometry}
+\end{figure}
+
+\section{收敛性与动态行为}\label{sec:convergence}
+
+\subsection{收敛的充要条件}
+\begin{theorem}\label{thm:converge}
+对\cref{eq:recurrence}中的模型，设 \(a>0\)、\(\eta\ge0\) 且 \(x_0\ne0\)。则 \(x_k\to0\) 当且仅当 \(\abs r<1\)，等价地，\(0<\eta<2/a\)。
+\end{theorem}
+\begin{proof}
+当 \(q<1\) 时，由 \(\abs{x_k}=q^k\abs{x_0}\) 可知 \(x_k\to0\)。当 \(q=1\) 时，状态的绝对值保持为非零常数 \(\abs{x_0}\)。当 \(q>1\) 时，状态的绝对值无界增长。三种情况涵盖了所有 \(q\ge0\)。最后，\(-1<1-\eta a<1\) 等价于 \(0<\eta a<2\)，两边除以 \(a>0\)，即得步长限制。
+\end{proof}
+
+\subsection{五种动态行为与静止情形}
+对于非零初值，\(r>0\) 时状态保持初始符号，\(r<0\) 时每次更新都使符号反转。状态绝对值的变化见\cref{tab:regimes}。若 \(x_0=0\)，任意允许的步长都使各步状态等于零。若 \(\eta=0\)，则 \(r=1\)，任意初值都保持不动。
+
+\begin{table}[htbp]
+\centering
+\caption{\(x_0\ne0\)、\(\eta>0\) 时的精确动态行为。}
+\label{tab:regimes}
+\small
+\begin{tabular}{@{}lll l@{}}
+\toprule
+学习率 & 乘子 & 符号变化 & 状态绝对值 \\
+\midrule
+\(0<\eta<1/a\) & \(0<r<1\) & 不变 & 逐渐减小至零 \\
+\(\eta=1/a\) & \(r=0\) & 一步后为零 & 一步达到零 \\
+\(1/a<\eta<2/a\) & \(-1<r<0\) & 交替 & 逐渐减小至零 \\
+\(\eta=2/a\) & \(r=-1\) & 交替 & 保持不变 \\
+\(\eta>2/a\) & \(r<-1\) & 交替 & 无界增长 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{收敛速率与最优固定步长}
+记 \(e_k=\abs{x_k-x^*}\)。代入 \(x_k=r^kx_0\)，得到
+\begin{equation}
+  e_k=q^ke_0,\qquad f(x_k)-f^*=q^{2k}f(x_0).
+  \label{eq:rates}
+\end{equation}
+因此，当 \(0<q<1\) 时，每一步的状态误差乘以 \(q\)，目标函数值与最小值之差乘以 \(q^2\)。\(q(\eta)=\abs{1-a\eta}\) 非负，且仅在 \(\eta^*=1/a\) 时等于零，故该步长唯一地使收缩因子最小。在这一模型中，取此步长后，任意非零初值均可在精确算术下经过一次更新到达零点。
+
+\subsection{首次达到目标精度的步数}
+若 \(0<q<1\) 且 \(0<\varepsilon<e_0\)，则 \(e_k\le\varepsilon\) 等价于 \(q^k\le\varepsilon/e_0\)。两边取自然对数后，由于 \(\ln q<0\)，除以 \(\ln q\) 时不等号反向。因此满足误差要求的最小整数步数为
+\begin{equation}
+  N=\left\lceil\frac{\ln(\varepsilon/e_0)}{\ln q}\right\rceil .
+  \label{eq:count}
+\end{equation}
+若 \(e_0\le\varepsilon\)，则 \(N=0\)。否则，\(q=0\) 时 \(N=1\)，而 \(q\ge1\) 时，在精确算术下无法在有限步内达标。数值实验的迭代预算有限，即使理论上能够达标，实测也可能在达标前结束。浮点舍入还可能改变记录的状态落在阈值哪一侧，见\cref{sec:exp5}。
+
+\section{损失相同，动态行为不同}\label{sec:same}
+
+\subsection{对称学习率}
+到最优步长 \(\eta^*=1/a\) 距离相等的两个学习率，对应的收缩因子 \(q(\eta)=\abs{1-a\eta}\) 相同。此时乘子 \(r\) 的符号不同，迭代轨迹相对于零点的运动方式也不同。
+
+\begin{proposition}\label{prop:symmetric}
+设 \(a>0\)、\(0<\alpha<1\)，两组迭代采用同一个初值 \(x_0\)。取步长
+\begin{equation}
+  \eta_1=\frac{1-\alpha}{a},\qquad
+  \eta_2=\frac{1+\alpha}{a}
+  \label{eq:symsteps}
+\end{equation}
+则两组迭代在每一步的绝对误差和目标函数值都相同。若 \(x_0\ne0\)，第一组始终从同一侧趋近零点，第二组每次更新后都换到零点的另一侧。
+\end{proposition}
+\begin{proof}
+代入\cref{eq:recurrence}得 \(r_1=\alpha\)、\(r_2=-\alpha\)。两组轨迹为
+\begin{equation}
+  x_k^{(1)}=\alpha^kx_0,\qquad
+  x_k^{(2)}=(-\alpha)^kx_0=(-1)^kx_k^{(1)} .
+  \label{eq:symstates}
+\end{equation}
+取绝对值得 \(e_k^{(1)}=e_k^{(2)}=\alpha^k\abs{x_0}\)。平方后得 \(f(x_k^{(1)})=f(x_k^{(2)})=\alpha^{2k}f(x_0)\)。当 \(x_0\ne0\) 时，两组状态在偶数步同号，奇数步异号。由 \(0<\alpha<1\)，两组状态的绝对值都严格递减至零。
+\end{proof}
+
+\subsection{结果解释与数值示例}
+目标函数是偶函数，其值反映状态与最小点的距离，却无法表明状态从哪一侧逼近。在这个动力系统中，乘子的符号保留了这一信息。这说明仅观察损失曲线，不能完整描述状态的运动方式。若要在具体工程问题中判断哪一种轨迹更合适，还需要该应用的系统模型和性能指标。
+
+\begin{remark}
+在 binary64 运算中，步长舍入可能使两个乘子的绝对值略有差异，进而导致损失出现微小差别。命题中的相等关系在实数算术下精确成立。
+\end{remark}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}
+\begin{groupplot}[report axis,group style={group size=3 by 1,horizontal sep=1.05cm},
+width=.319\linewidth,height=5.4cm,
+xmin=-.38,xmax=10.38,xtick={0,2,4,6,8,10},xlabel={迭代步数 \(k\)}]
+\nextgroupplot[title={\textbf{A}\quad 带符号的状态 \(x_k\)},ymin=-1.30,ymax=2.35,ytick={-1,0,1,2}]
+\addplot[muted,densely dotted,forget plot] coordinates {(-.38,0) (10.38,0)};
+\addplot[report trace] coordinates { (0,2.0) (1,1.0) (2,0.5) (3,0.25) (4,0.125) (5,0.0625) (6,0.03125) (7,0.015625) (8,0.0078125) (9,0.00390625) (10,0.001953125) };
+\addplot[report alternating] coordinates { (0,2.0) (1,-1.0) (2,0.5) (3,-0.25) (4,0.125) (5,-0.0625) (6,0.03125) (7,-0.015625) (8,0.0078125) (9,-0.00390625) (10,0.001953125) };
+\nextgroupplot[title={\textbf{B}\quad 绝对误差 \(e_k\)},ymode=log,ymin=.001,ymax=3.8,
+  ytick={.001,.01,.1,1}]
+\addplot[report trace,mark repeat=2] coordinates { (0,2.0) (1,1.0) (2,0.5) (3,0.25) (4,0.125) (5,0.0625) (6,0.03125) (7,0.015625) (8,0.0078125) (9,0.00390625) (10,0.001953125) };
+\addplot[report alternating,mark repeat=2,mark phase=2] coordinates { (0,2.0) (1,1.0) (2,0.5) (3,0.25) (4,0.125) (5,0.0625) (6,0.03125) (7,0.015625) (8,0.0078125) (9,0.00390625) (10,0.001953125) };
+\nextgroupplot[title={\textbf{C}\quad 目标函数 \(f(x_k)\)},ymode=log,ymin=1e-6,ymax=8,
+  ytick={1e-6,1e-4,.01,1}]
+\addplot[report trace,mark repeat=2] coordinates { (0,4.0) (1,1.0) (2,0.25) (3,0.0625) (4,0.015625) (5,0.00390625) (6,0.0009765625) (7,0.000244140625) (8,6.103515625e-05) (9,1.52587890625e-05) (10,3.814697265625e-06) };
+\addplot[report alternating,mark repeat=2,mark phase=2] coordinates { (0,4.0) (1,1.0) (2,0.25) (3,0.0625) (4,0.015625) (5,0.00390625) (6,0.0009765625) (7,0.000244140625) (8,6.103515625e-05) (9,1.52587890625e-05) (10,3.814697265625e-06) };
+\end{groupplot}
+\end{tikzpicture}
+
+{\small\textcolor{mathblue}{\(\bullet\)}\ \(\eta_1=0.25\)，单侧趋近
+\qquad\textcolor{tracegold}{\(\square\)}\ \(\eta_2=0.75\)，交替趋近}
+\caption{取 \(a=2\)、\(x_0=2\)、\(\alpha=0.5\) 时由 Python 记录的轨迹。两组迭代在全部 11 个记录状态上的绝对误差和损失均相同。图 B、C 的纵轴为对数坐标，交错绘制的标记使两组重合曲线仍可区分。}
+\label{fig:symmetric}
+\end{figure}
+
+\FloatBarrier
+\section{动力系统解释}\label{sec:stability}
+
+\subsection{状态方程与平衡点}
+在 \(x_{k+1}=rx_k\) 中，\(x_k\) 是状态，实数 \(r\) 是状态转移系数。平衡点 \(\bar x\) 满足 \(\bar x=r\bar x\)。零点始终是一个平衡点。当 \(r\ne1\) 时，零点是唯一的平衡点。当 \(r=1\) 时，每个点都是平衡点。
+
+\begin{definition}
+若对任意 \(\epsilon>0\)，都存在 \(\delta>0\)，使得对每个整数 \(k\ge0\) 均有
+\(\abs{x_0}<\delta\ \Longrightarrow\ \abs{x_k}<\epsilon\)，则称零平衡点是 \emph{Lyapunov 稳定}的。若零平衡点 Lyapunov 稳定，且对所有 \(x_0\in\R\) 均有 \(x_k\to0\)，则称零平衡点是\emph{全局渐近稳定}的。
+\end{definition}
+
+\begin{theorem}\label{thm:stability}
+对 \(r\in\R\) 的一元状态方程，零平衡点 Lyapunov 稳定当且仅当 \(\abs r\le1\)，全局渐近稳定当且仅当 \(\abs r<1\)。
+\end{theorem}
+\begin{proof}
+若 \(q\le1\)，取 \(\delta=\epsilon\)，则对所有 \(k\) 均有 \(\abs{x_k}=q^k\abs{x_0}\le\abs{x_0}<\epsilon\)。若 \(q>1\)，固定 \(\epsilon=1\)。对任意给定的 \(\delta>0\)，总能选取 \(0<\abs{x_0}<\min(\delta,1)\)。由于 \(q^k\) 无界增长，最终会有 \(\abs{x_k}>1\)，故稳定性条件不成立。同一通项还表明，当 \(q<1\) 时，任意初值均趋向零点。当 \(q=1\) 时，任意非零初值的绝对值不变，零平衡点虽稳定，但不具吸引性。
+\end{proof}
+
+当 \(r=-1\) 时，非零轨迹在 \(x_0\) 与 \(-x_0\) 间交替。当 \(r=1\) 时，所有轨迹都保持不变。即使 \(q>1\)，精确的零初值也会一直保持在零点。不稳定性描述的是对任意小的非零扰动的响应。\Cref{fig:circle}给出了实轴上的稳定性区间。
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=1.30cm,y=1.30cm]
+\draw[linegray,line width=.7pt] (0,0) circle[radius=1.30cm];
+\draw[muted,-{Stealth[length=4pt]}] (-1.60,0) -- (1.72,0)
+  node[anchor=west,font=\plotnotes] {\(\operatorname{Re}r\)};
+\draw[muted,-{Stealth[length=4pt]}] (0,-1.17) -- (0,1.29)
+  node[anchor=south,font=\plotnotes] {\(\operatorname{Im}r\)};
+\draw[mathblue,line width=1.5pt] (-.98,0) -- (.98,0);
+\filldraw[draw=tracegold,fill=white,line width=.9pt] (-1,0) circle[radius=1.9pt];
+\filldraw[draw=tracegold,fill=white,line width=.9pt] (1,0) circle[radius=1.9pt];
+\node[font=\plotticks,anchor=north] at (-1,-.08) {\(-1\)};
+\node[font=\plotticks,anchor=north west] at (0,-.04) {\(0\)};
+\node[font=\plotticks,anchor=north] at (1,-.08) {\(1\)};
+\node[font=\plotnotes,text=mathblue,anchor=west] at (2.35,.53) {\((-1,1)\) \quad 全局渐近稳定};
+\node[font=\plotnotes,text=ink,anchor=west] at (2.35,.00) {\(r=\pm1\) \quad Lyapunov 稳定};
+\node[font=\plotnotes,text=ink,anchor=west] at (2.35,-.53) {\(\abs r>1\) \quad 不稳定};
+\end{tikzpicture}
+\caption{一元稳定性判据的单位圆示意图。乘子 \(r\) 在实轴上。蓝色线段表示全局渐近稳定的开区间，空心圆标出两个边界点。}
+\label{fig:circle}
+\end{figure}
+
+\subsection{以目标函数作为 Lyapunov 函数}
+取 \(V(x)=ax^2/2\)。因为 \(V(0)=0\) 且在 \(x\ne0\) 时 \(V(x)>0\)，故 \(V\) 正定。又因为 \(\abs x\to\infty\) 时 \(V(x)\to\infty\)，故 \(V\) 径向无界。沿迭代轨迹，
+\begin{equation}
+  \Delta V_k
+  = \frac a2\bigl[(1-\eta a)^2-1\bigr]x_k^2
+  =-\frac12\eta a^2(2-\eta a)x_k^2 .
+  \label{eq:lyap}
+\end{equation}
+在 \(x_k\ne0\) 时，若 \(0<\eta<2/a\)，则差分为负。若 \(\eta=0\) 或 \(\eta=2/a\)，则差分为零。若 \(\eta>2/a\)，则差分为正。在严格下降的步长范围内，对任意初值均有 \(V(x_k)=q^{2k}V(x_0)\to0\)，从而 \(\abs{x_k}=\sqrt{2V(x_k)/a}\to0\)。结合\cref{thm:stability}中对小扰动的估计，即可证明全局渐近稳定性。
+
+将迭代写成离散时间线性系统，可以用同一个例子理解状态变量、状态转移系数、单位圆稳定性判据与二次 Lyapunov 函数 \cite[第~10、13--14 章]{mit}。这种联系来自迭代的数学结构。实际控制器的设计与验证属于本文范围之外。
+
+\FloatBarrier
+\section{数值实验}\label{sec:experiments}
+
+\subsection{实验流程与记录量}
+Python 实现采用 binary64 浮点数，依次计算梯度、更新量和新状态。用 \(\operatorname{fl}\) 表示经过舍入的运算，则
+\begin{equation}
+  g_k=\operatorname{fl}(a x_k),\quad
+  d_k=\operatorname{fl}(-\eta g_k),\quad
+  x_{k+1}=\operatorname{fl}(x_k+d_k).
+  \label{eq:floatsteps}
+\end{equation}
+用于比较的解析通项先由已存储的输入求出精确有理数乘子，再用 64 个十进制有效数字独立计算其幂，最后将所得状态舍入为 binary64。理论首次达标步数由解析公式和高精度对数计算，在合理的计算规模内还用有理数幂核对阈值。实测首次达标步数是记录中满足 \(\abs{x_k}\le\varepsilon\) 的最小 \(k\)，其中包括 \(k=0\)。除非诊断量或更新量出现非有限值，实验会一直记录到给定的迭代上限 \(K\)。
+
+归档结果以提交 \texttt{f932999} 为依据，在 Windows 11 x64、CPython 3.13.0 和 Matplotlib 3.11.2 环境中重现。重新生成的三个数据文件和九个图形或动画文件均与归档版本逐字节一致。本文图中的实验点取自这些记录。源文件链接和复现实验命令见文末。
+
+\subsection{实验一：五种动态行为}
+取 \(a=2\)、\(x_0=2\)、\(K=10\)、\(\varepsilon=0.01\)。五个步长分别对应\cref{tab:regimes}中的五种行为。当步长依次取 \(0.25,0.5,0.75,1,1.1\) 时，第一步实测状态为 \(1,0,-1,-2,-2.4\)，末项按显示精度舍入。三组收敛轨迹分别在第 \(8,1,8\) 步首次达标，其余两组截至 \(k=10\) 均未达标。\Cref{fig:behaviors}展示了五组轨迹。
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}
+\begin{groupplot}[report axis,group style={group size=2 by 1,horizontal sep=1.15cm},
+width=.475\linewidth,height=6.65cm,xmin=-.5,xmax=10.5,
+xtick={0,2,4,6,8,10},xlabel={迭代步数 \(k\)},ylabel={状态 \(x_k\)}]
+\nextgroupplot[title={\textbf{A}\quad 三种收敛方式},
+  ymin=-1.28,ymax=2.75,ytick={-1,0,1,2},legend pos=north east]
+\addplot[muted,densely dotted,forget plot] coordinates {(-.5,0) (10.5,0)};
+\addplot[report trace,mark repeat=2] coordinates { (0,2.0) (1,1.0) (2,0.5) (3,0.25) (4,0.125) (5,0.0625) (6,0.03125) (7,0.015625) (8,0.0078125) (9,0.00390625) (10,0.001953125) };
+\addlegendentry{\(\eta=0.25\) 单调收敛}
+\addplot[ink,dashdotted,mark=triangle*,mark size=1.45pt,mark repeat=2,mark phase=2]
+  coordinates { (0,2.0) (1,0.0) (2,0.0) (3,0.0) (4,0.0) (5,0.0) (6,0.0) (7,0.0) (8,0.0) (9,0.0) (10,0.0) };
+\addlegendentry{\(\eta=0.5\) 一步收敛}
+\addplot[report alternating,mark repeat=2,mark phase=2] coordinates { (0,2.0) (1,-1.0) (2,0.5) (3,-0.25) (4,0.125) (5,-0.0625) (6,0.03125) (7,-0.015625) (8,0.0078125) (9,-0.00390625) (10,0.001953125) };
+\addlegendentry{\(\eta=0.75\) 振荡收敛}
+\nextgroupplot[title={\textbf{B}\quad 边界及边界之外},
+  ymin=-13,ymax=15.6,ytick={-10,-5,0,5,10,15},legend pos=north west]
+\addplot[muted,densely dotted,forget plot] coordinates {(-.5,0) (10.5,0)};
+\addplot[muted,densely dashed,mark=diamond*,mark size=1.8pt] coordinates { (0,2.0) (1,-2.0) (2,2.0) (3,-2.0) (4,2.0) (5,-2.0) (6,2.0) (7,-2.0) (8,2.0) (9,-2.0) (10,2.0) };
+\addlegendentry{\(\eta=1\) 持续振荡}
+\addplot[tracegold,mark=square*,mark size=1.75pt] coordinates { (0,2.0) (1,-2.4000000000000004) (2,2.880000000000001) (3,-3.4560000000000013) (4,4.147200000000002) (5,-4.976640000000004) (6,5.971968000000007) (7,-7.166361600000008) (8,8.59963392000001) (9,-10.319560704000011) (10,12.383472844800014) };
+\addlegendentry{\(\eta=1.1\) 振荡发散}
+\end{groupplot}
+\end{tikzpicture}
+\caption{同一二次函数上实测的五组状态序列。两幅图使用不同的纵轴刻度，便于同时观察收敛的轨迹和振幅不断扩大的轨迹。}
+\label{fig:behaviors}
+\end{figure}
+
+\subsection{实验二：学习率与收缩因子}
+取 \(a=2\)、\(x_0=2\)，在 \(\eta=j/8\)（\(j=0,\ldots,10\)）处测量第一步误差与初始误差之比 \(\abs{x_1}/\abs{x_0}\)。全部 11 个实测比值均与 \(q(\eta)=\abs{1-2\eta}\) 一致，最大绝对差为零。收缩因子在 \(\eta=0.5\) 处最小，对应一步收敛。在 \(\eta=0\) 和 \(\eta=1\) 时，均有 \(q=1\)，分别对应状态静止和持续振荡。\Cref{fig:contraction}将实测值与解析曲线作了比较。
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}
+\begin{axis}[report axis,width=.85\linewidth,height=5.9cm,legend pos=north west,
+ xmin=-.04,xmax=1.29,ymin=-.06,ymax=1.70,
+ xtick={0,.25,.5,.75,1,1.25},ytick={0,.5,1,1.5},
+ xlabel={学习率 \(\eta\)},ylabel={误差比}]
+\addplot[mathblue,domain=0:1.25,samples=101] {abs(1-2*x)};
+\addlegendentry{理论值 \(q=\abs{1-2\eta}\)}
+\addplot[only marks,tracegold,mark=o,mark size=2pt] coordinates { (0.0,1.0) (0.125,0.75) (0.25,0.5) (0.375,0.25) (0.5,0.0) (0.625,0.25) (0.75,0.5) (0.875,0.75) (1.0,1.0) (1.125,1.25) (1.25,1.5) };
+\addlegendentry{实测值 \(\abs{x_1}/\abs{x_0}\)}
+\addplot[muted,densely dotted,forget plot] coordinates {(0,1) (1.25,1)};
+\end{axis}
+\end{tikzpicture}
+\caption{取 \(a=2\)、\(x_0=2\) 时的第一步误差比。实线为解析预测，空心圆为实测比值。水平点线标出 \(q=1\)。}
+\label{fig:contraction}
+\end{figure}
+
+\subsection{实验三：曲率与稳定性}
+固定 \(\eta=0.5\)，取 \(x_0=2\)、\(K=10\)、\(\varepsilon=0.01\)。所测曲率为 \(1,2,3,4,4.4,5\)，相应乘子为 \(0.5,0,-0.5,-1,-1.2,-1.5\)（按显示精度舍入）。前四个曲率分别对应单调收敛、一步收敛、振荡收敛和持续振荡。最后两个曲率均导致振荡发散。\Cref{fig:phase}中的曲线 \(\eta=1/a\) 和 \(\eta=2/a\) 标出了曲率变化时发生转换的边界。
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}
+\begin{axis}[report axis,width=.85\linewidth,height=6.4cm,
+  xmin=.86,xmax=5.22,ymin=0,ymax=2.24,
+  xtick={1,2,3,4,5},ytick={0,.5,1,1.5,2},
+  xlabel={曲率 \(a\)},ylabel={学习率 \(\eta\)},grid=none,
+  set layers=standard]
+\addplot[name path=base,draw=none,domain=.86:5.22,samples=2,forget plot]{0};
+\addplot[name path=one,draw=none,domain=.86:5.22,samples=130,forget plot]{1/x};
+\addplot[name path=boundary,draw=none,domain=.86:5.22,samples=130,forget plot]{2/x};
+\addplot[fill=bluewash,draw=none,forget plot] fill between[of=base and one];
+\addplot[fill=goldwash,draw=none,forget plot] fill between[of=one and boundary];
+\addplot[mathblue,domain=.86:5.22,samples=130,forget plot]{1/x};
+\addplot[tracegold,dashed,domain=.86:5.22,samples=130,forget plot]{2/x};
+\addplot[muted,densely dotted,forget plot] coordinates {(.86,.5) (5.22,.5)};
+\addplot[only marks,ink,mark=o,mark size=1.9pt,forget plot] coordinates { (1.0,0.5) (2.0,0.5) (3.0,0.5) (4.0,0.5) (4.4,0.5) (5.0,0.5) };
+\node[report note,anchor=west] at (axis cs:2.80,1.22) {振荡发散};
+\node[report note,anchor=west] at (axis cs:1.28,.86) {振荡收敛};
+\node[report note,anchor=west] at (axis cs:1.15,.19) {单调收敛};
+\node[report note,anchor=west] at (axis cs:1.32,1.70) {\(\eta=2/a\)};
+\node[report note,anchor=west,text=mathblue] at (axis cs:1.03,1.08) {\(\eta=1/a\)};
+\end{axis}
+\end{tikzpicture}
+\caption{由解析公式确定的稳定性区域边界。沿 \(\eta=0.5\) 的点线上的六个空心圆为实测曲率设置。横轴 \(\eta=0\) 上的状态保持不变。}
+\label{fig:phase}
+\end{figure}
+
+\subsection{实验四：损失相同，动态行为不同}
+\Cref{fig:symmetric}中的两组实验均取 \(a=2\)、\(x_0=2\)、\(K=10\)、\(\varepsilon=0.01\)。步长分别为 \(0.25\) 和 \(0.75\)，对应乘子 \(+0.5\) 和 \(-0.5\)。第一步状态分别为 \(1\) 和 \(-1\)，两组均在 \(k=8\) 时首次达标。对 11 个记录状态，绝对误差和目标函数值的两组最大差均为零，与\cref{prop:symmetric}一致。
+
+\subsection{实验五：理论与实测的首次达标步数}\label{sec:exp5}
+主实验取 \(a=1\)、\(x_0=1\)、\(\varepsilon=10^{-6}\)、\(K=150\)。\Cref{tab:thresholds}给出了独立预测的步数及实测中首次达到精度的步数。最外侧两种步长 \(0.1\) 和 \(1.9\) 对应的 \(\abs r\) 存储值非常接近，在此精度下所得步数一致。本实验另设一组迭代预算较短的对照，取 \(a=2\)、\(x_0=2\)、\(\eta=0.25\)、\(\varepsilon=0.01\)。理论上需要 8 步，而 \(K=3\) 的运行中没有记录到达标状态。
+
+\begin{table}[htbp]
+\centering
+\caption{主实验中七种学习率的首次达标步数。}
+\label{tab:thresholds}
+\small
+\begin{tabular}{@{}r r r r@{}}
+\toprule
+\(\eta\) & \(q\) （舍入显示） & 理论步数 \(N\) & 实测步数 \\
+\midrule
+0.1 & 0.9 & 132 & 132 \\
+0.25 & 0.75 & 49 & 49 \\
+0.5 & 0.5 & 20 & 20 \\
+1 & 0 & 1 & 1 \\
+1.5 & 0.5 & 20 & 20 \\
+1.75 & 0.75 & 49 & 49 \\
+1.9 & 0.9 & 132 & 132 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{相差半个 ULP 的阈值算例}
+另取 \(a=1\)、\(x_0=2\)、\(\eta=0.3\)、\(\varepsilon=1.4\)。用 \(\widehat\eta\) 和 \(\widehat\varepsilon\) 表示这两个 binary64 输入所代表的精确有理数。用 Python 的 \code{Fraction.from\_float} 可得
+\begin{equation}
+  \widehat{\eta}=\frac{5404319552844595}{2^{54}},\qquad
+  \widehat{\varepsilon}=\frac{6305039478318694}{2^{52}} .
+  \label{eq:dyadics}
+\end{equation}
+对于这些已存储的输入，第一步的精确状态为
+\[
+  2(1-\widehat{\eta})
+    =\frac{12610078956637389}{2^{53}}
+    =\widehat{\varepsilon}+2^{-53}.
+\]
+它严格大于存储的阈值，而第二步精确状态约为 \(0.98\)，低于该阈值。\Cref{eq:floatsteps}在 \(k=0\) 处的两次乘法在此算例中均可精确完成。最后一次加法的精确结果，恰好处在 \(\widehat{\varepsilon}\) 与下一个 binary64 浮点数的中点。相邻浮点数之间相差 \(2^{-52}\)，即一个 ULP（最低有效位单位）。由于 \(\widehat{\varepsilon}\) 的有效数为偶数，按就近舍入、遇中点取偶数的规则，结果舍入为 \(\widehat{\varepsilon}\)。因此，理论上第 2 步首次达标，实测第 1 步就达到阈值。将阈值下移到相邻浮点数，理论与实测均为 2 步。将阈值上移到相邻浮点数，两者均为 1 步。上述差异来自实数运算模型与浮点递推采用的算术不同。
+
+\FloatBarrier
+\section{讨论与局限性}\label{sec:discussion}
+一元二次模型让我们区分了损失曲线有时无法反映的三种性质。\(r\) 的符号决定状态是否换边，\(\abs r\) 控制误差变化，\(r^2\) 控制目标函数值的变化。在边界 \(\eta=2/a\) 上，目标函数值保持不变，但状态不断交替。当 \(\eta=0\) 时，目标函数值也保持不变，状态却始终静止。稳定性的定义为比较这两种情形与衰减、增长情形提供了统一标准。
+
+关于精确轨迹和稳定性的结论建立在单一正曲率恒定、学习率固定的前提上。步长取曲率倒数时，此目标函数对应的乘子恰好为零。对称学习率产生相同的损失，是因为乘子的绝对值相等，且该目标函数关于最小点对称。本文没有考察曲率会随位置变化的目标函数，也没有考察沿不同方向曲率不一的多元问题。控制工程方面的解释基于乘子已知的一元状态方程，可以用来理解稳定性的基本概念。实际被控对象和控制器设计属于另一个建模问题。
+
+有限次数值实验为文中所列的参数设置提供实证依据。动态分类、精度检查和轨迹比较补充了实数算术下的证明。在精度阈值附近，或参数舍入后接近行为边界时，需要分别解释已存储输入所对应的实数模型与实际记录的迭代。\Cref{sec:exp5}给出了一个首次达标步数相差一步的例子。
+
+\Needspace{.45\textheight}
+\section{结论}
+本模型的状态乘子足以判断迭代是否收敛，以及状态符号如何变化。在精确算术下，取曲率的倒数作为步长，一步即可到达最小点。条件 \(\abs r<1\) 对应全局渐近稳定，而边界情形说明 Lyapunov 稳定也允许状态持续振荡。五组实验展示了这些结论，尤其是两条不同轨迹可以具有相同损失，以及舍入会影响首次达标步数。这个一元模型将数值优化的收敛问题与离散系统的稳定性联系起来。
+
+\subsection*{数据与代码可用性}
+\href{\repoRoot}{Numerical Methods Lab 项目仓库}的 \texttt{f932999} 版本包含\href{\dataRoot}{实验目录}。该目录含有 Python 实验脚本，输出保存在 \code{results/}，包括 \code{iteration\_trace.csv}、\code{summary.json} 和 \code{thresholds.csv}。激活项目的 Python 环境后，在 \code{2.1-gradient-descent} 目录运行 \code{python run\_experiments.py --output-dir <directory>} 即可复现。\href{https://oppenheimer-123.github.io/numerical-methods-lab/zh/explorations/gradient-descent/}{配套中文文章}提供交互演示。本稿源码已包含参考文献和矢量图。可在装有相关宏包的 TeX Live 环境中运行 \mbox{\code{latexmk -xelatex main-zh.tex}} 编译。
+
+\subsection*{致谢}
+本文是本科阶段数学与科学计算学习的一部分，写作过程使用了 AI 辅助。
+
+\begin{thebibliography}{9}
+\bibitem{boyd}
+Stephen Boyd 和 Lieven Vandenberghe。
+\textit{Convex Optimization}。Cambridge University Press，2004 年，第 9.3 节和第 9.4.1 节。
+\href{https://web.stanford.edu/~boyd/cvxbook/}{作者公开版}。
+\href{https://doi.org/10.1017/CBO9780511804441}{出版社记录}。
+
+\bibitem{mit}
+Mohammed Dahleh、Munther A. Dahleh 和 George Verghese。
+\textit{Lectures on Dynamic Systems and Control}。
+MIT OpenCourseWare，课程 6.241J，2011 年春季，第 10、13、14 章。
+\href{https://ocw.mit.edu/courses/6-241j-dynamic-systems-and-control-spring-2011/pages/readings/}{课程阅读材料}。
+\end{thebibliography}
+\end{document}
