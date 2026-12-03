@@ -1,12 +1,31 @@
 # Numerical Methods Lab
 
-An interactive scientific computing and mathematical research platform. The current lab explores one-variable root finding.
+**From mathematical ideas to engineering systems.**
 
-**[Open the app](https://oppenheimer-numerical-lab.streamlit.app/)** · **[Run the local app](#quick-start)** · **[Chapter 01](chapters/01-root-finding/README.md)** · **[中文使用指南](docs/lab/guide-zh.md)** · **[Architecture and extension](docs/lab/architecture.md)**
+A personal scientific computing portfolio for mathematical explorations, numerical algorithms, and reproducible engineering experiments.
+
+**[Preview the portfolio](#portfolio-website)** · **[Open the root-finding lab](https://oppenheimer-numerical-lab.streamlit.app/)** · **[Chapter 01](chapters/01-root-finding/README.md)** · **[Chapter 02](chapters/02-optimization/README.md)** · **[中文使用指南](docs/lab/guide-zh.md)**
+
+## Portfolio Website
+
+The Astro site collects the research projects and publishes the bilingual **Understanding Gradient Descent** article. Its seven browser demonstrations run on a scalar quadratic. The Streamlit workspace offers longer runs and CSV export.
+
+With Node.js 24 and pnpm 11, run these commands from the repository root.
+
+~~~powershell
+pnpm --dir website install --frozen-lockfile
+pnpm --dir website dev --host 127.0.0.1
+~~~
+
+Open `http://127.0.0.1:4321/numerical-methods-lab/`. See the [website guide](website/README.md) for the production build, cross-language tests, and manual GitHub Pages deployment.
 
 ![The local root-finding workspace running the square-root benchmark and showing the calculated bracket.](docs/lab/screenshots/root-finding.png)
 
+The public Streamlit app currently serves Chapter 01. Section 2.1 can be exercised in the local checkout.
+
 ## Quick Start
+
+Launch the full Streamlit workspace.
 
 From the repository root with Python 3.11 or later.
 
@@ -35,5 +54,13 @@ Open `http://127.0.0.1:8501`. On macOS or Linux use `python3` to create the envi
 On the square-root benchmark, QEB used 9 function evaluations compared with 29 for bisection. It also made 3 derivative and 3 bound queries, and took longer in that run. [Benchmark plot](chapters/01-root-finding/1.5-qeb-intelligent/figures/sqrt2_compare/convergence_and_cost.pdf) · [Raw benchmark data](chapters/01-root-finding/1.5-qeb-intelligent/results/acceptance.json)
 
 The current app cannot prove every formula continuous, and its ordinary floating-point results carry their own verification status. [Mathematical limits](chapters/01-root-finding/1.5-qeb-intelligent/technical.md) · [App validation](docs/lab/validation.md)
+
+## Chapter 02 · Optimization
+
+| Section | Study |
+| :--- | :--- |
+| 2.1 | [Gradient Descent Lab](chapters/02-optimization/2.1-gradient-descent/README.md) |
+
+Compare actual iterates and exact trajectories, replay steps on a scalar quadratic, and explore how curvature and step size govern stability.
 
 [Source](src/) · [Tests](tests/) · [MIT License](LICENSE)

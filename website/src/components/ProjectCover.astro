@@ -1,0 +1,37 @@
+---
+import { simulate } from '../lib/gradient.mjs';
+
+const { kind, lang = 'en' } = Astro.props;
+const roots = kind === 'roots';
+const zh = lang === 'zh';
+const map = (x: number, y: number) =>
+  roots ? [42 + 326*x, 153 - 71*(y+0.47)] : [41 + (x+2.25)*72, 149 - y*25];
+const line = (points: number[][]) => points.map(([x,y])=>map(x,y).map(v=>v.toFixed(1)).join(',')).join(' ');
+const f = (x: number) => roots ? Math.cos(x) - x : x*x;
+const xlim = roots ? [0,1] : [-2.25,2.25];
+const curve = line(Array.from({length:65}, (_,i) => {
+  const x = xlim[0]+(xlim[1]-xlim[0])*i/64;
+  return [x, f(x)];
+}));
+const xc = 0.5;
+const slope = -Math.sin(xc) - 1;
+const tangent = (x: number) => f(xc) + slope*(x-xc);
+const rows = roots ? [] : simulate(2,.75,2,4).records;
+const points = roots ? [[xc,f(xc)], [xc-f(xc)/slope,0]] : rows.map(row=>[row.x,row.loss]);
+const gridXs = roots ? [0,.25,.5,.75,1] : [-2,-1,0,1,2];
+const gridYs = roots ? [-.4,0,.4,.8] : [0,1,2,3,4];
+---
+<svg class="cover" aria-label={roots ? (zh ? '余弦方程曲线与实际牛顿切线' : 'Cosine root-finding curve and Newton tangent') : (zh ? '二次函数上的振荡收敛轨迹' : 'Oscillatory convergence on a scalar quadratic')} role="img" viewBox="0 0 410 174">
+  <g stroke="#36465b" stroke-width=".6" opacity=".8">
+    {gridXs.map(x => <line x1={map(x,0)[0]} x2={map(x,0)[0]} y1="19" y2="153"/>)}
+    {gridYs.map(y => <line x1="42" x2="368" y1={map(0,y)[1]} y2={map(0,y)[1]}/>)}
+  </g>
+  <polyline points={line([[xlim[0],0],[xlim[1],0]])} stroke="#637994" stroke-width=".9"/>
+  <polyline points={curve} fill="none" stroke="var(--blue)" stroke-width="2"/>
+  <polyline points={roots ? line([[.25,tangent(.25)],[.94,tangent(.94)]]) : line(points)} fill="none" stroke="var(--gold)" stroke-width="1.45" stroke-dasharray="4 4"/>
+  {points.map(([x,y]) => <circle cx={map(x,y)[0]} cy={map(x,y)[1]} r="3.7" fill="#17202d" stroke="var(--gold)" stroke-width="1.55"/>)}
+  <text x="47" y="30" fill="#aebdce" font-family="var(--mono)" font-size="10">{roots ? 'cos(x) − x' : 'x² · η = 0.75'}</text>
+</svg>
+<style>
+  .cover { width: 100%; height: auto; display: block; }
+</style>

@@ -1,0 +1,46 @@
+---
+import { sitePath } from "../lib/site.mjs";
+const implementationUrl = sitePath("en", "data/gradient_descent.py");
+const experimentUrl = sitePath("en", "data/run_experiments.py");
+const notesUrl = sitePath("en", "data/study-notes-zh.md");
+const figureUrl = sitePath("en", "data/same_loss.svg");
+
+interface Props { lang: "en" | "zh" }
+const { lang } = Astro.props;
+const zh = lang === "zh";
+const hostedLab = import.meta.env.PUBLIC_GRADIENT_LAB_URL?.trim();
+const labUrl = hostedLab || "http://127.0.0.1:8501/?lab=gradient";
+---
+
+<section class="article-resources" aria-label={zh ? "实验室与项目文件" : "Laboratory and project files"} id="laboratory">
+  <div>
+    <h3>{zh ? "在完整实验室中继续" : "Continue in the full laboratory"}</h3>
+    <p>
+      {hostedLab
+        ? (zh ? "调节参数、逐步回放并下载完整的迭代记录。" : "Change parameters, step through the run, and export its full trace.")
+        : (zh ? "先在本机启动 Streamlit，即可逐步回放并导出完整的迭代记录。" : "Start Streamlit locally to step through the run and export its full trace.")}
+    </p>
+    <a class="article-lab-button" href={labUrl}>
+      {hostedLab ? (zh ? "打开梯度下降实验室" : "Open Gradient Descent Lab") : (zh ? "打开本地梯度下降实验室" : "Open local Gradient Descent Lab")}
+      <span aria-hidden="true"> ↗</span>
+    </a>
+  </div>
+  <ul>
+    <li><a href={implementationUrl} download="gradient_descent.py">{zh ? "Python 算法源码" : "Python implementation"}</a></li>
+    <li><a href={experimentUrl} download="run_experiments.py">{zh ? "实验复现脚本" : "Experiment runner"}</a></li>
+    <li><a href={figureUrl} download="same_loss.svg">{zh ? "对称步长图 · SVG" : "Symmetric-step plot · SVG"}</a></li>
+    <li><a href={notesUrl} download="study-notes-zh.md">中文学习整理 · Markdown</a></li>
+    <li><a href="https://github.com/Oppenheimer-123/numerical-methods-lab">{zh ? "GitHub 项目" : "Project on GitHub"}</a></li>
+  </ul>
+</section>
+
+<style>
+  .article-resources { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(9rem, .8fr); gap: 1.25rem 2rem; padding: clamp(1rem, 3vw, 1.7rem); margin: 2rem 0 1.2rem; border: 1px solid var(--line); border-radius: .75rem; background: var(--panel); font: 400 .93rem/1.65 var(--sans, sans-serif); }
+  .article-resources h3 { font: 600 1.25rem/1.3 var(--serif, Georgia, serif); margin: 0 0 .35rem; }
+  .article-resources p { color: var(--muted); margin: 0 0 .9rem; }
+  .article-resources ul { margin: 0; align-self: center; padding: 0 0 0 1.1rem; }
+  .article-resources li { margin-block: .13rem; }
+  .article-lab-button { display: inline-flex; gap: .5rem; align-items: center; border-radius: .4rem; background: var(--gold); color: var(--bg); padding: .48rem .72rem; text-decoration: none; font-weight: 600; }
+  .article-lab-button:hover { filter: brightness(1.12); }
+  @media (max-width: 590px) { .article-resources { grid-template-columns: minmax(0, 1fr); } }
+</style>

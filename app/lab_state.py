@@ -17,6 +17,7 @@ EXAMPLES = {
 PAGES = {
     "overview": ("Overview", "首页"),
     "solve": ("Root Finding", "求根"),
+    "gradient": ("Gradient Descent", "梯度下降"),
     "analysis": ("Analysis", "数学分析"),
     "experiments": ("Experiments", "数值实验"),
     "theory": ("Theory", "理论研究"),

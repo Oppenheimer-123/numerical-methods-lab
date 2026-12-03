@@ -1,0 +1,52 @@
+---
+import PageLayout from '../layouts/PageLayout.astro';
+import ProjectCover from './ProjectCover.astro';
+import { REPO, ROOT_LAB, ROOT_ROUTE, sitePath } from '../lib/site.mjs';
+
+const { lang = 'en' } = Astro.props;
+const zh = lang === 'zh';
+const title = zh ? '非线性方程求根' : 'Root Finding';
+const abstract = zh ? '求根实验把数学假设、数值误差和实际计算成本放在一起。' : 'Explore root-finding algorithms through assumptions, error estimates, and measured computational cost.';
+const chapter = `${REPO}/blob/main/chapters/01-root-finding`;
+const sections = [
+  ['1.1', 'Bisection Method', '二分法', 'README.md#11-bisection-method', 'Bracket a root using opposite signs.', '利用两端异号保留根区间。'],
+  ['1.2', 'Newton’s Method', '牛顿法', 'README.md#12-newtons-method', 'Use a tangent for local refinement.', '用切线迭代逐步逼近根。'],
+  ['1.3', 'Convergence Analysis', '收敛性分析', 'README.md#13-convergence-analysis', 'Compare rates and stopping rules.', '比较收敛速度与终止条件。'],
+  ['1.4', 'Quadratic Enclosure–Bisection', '二次包围—二分法', '1.4-qeb/README.md', 'Use quadratic envelopes to narrow a bracket.', '用二次包围进一步缩小区间。'],
+  ['1.5', 'Intelligent Solver', '智能求解器', '1.5-qeb-intelligent/README.md', 'Analyze a formula and select a method.', '分析输入公式并选择求解方法。'],
+];
+---
+<PageLayout lang={lang} title={title} description={abstract} route={ROOT_ROUTE}>
+  <div class="shell shelf">
+    <a class="back" href={sitePath(lang)+'#projects'}>← {zh ? '精选项目' : 'Selected Projects'}</a>
+    <header class="shelf-head">
+      <div><p class="kicker">{zh ? '第 01 章' : 'CHAPTER 01'}</p><h1>{title}</h1><p>{abstract}</p>
+        <div class="actions"><a class="cta cta-primary" href={ROOT_LAB}>{zh ? '打开实验室' : 'Open Lab'} ↗</a>
+          <a class="cta" href={`${chapter}/README.md`}>{zh ? '阅读完整章节' : 'View chapter'} ↗</a></div>
+      </div>
+      <div class="shelf-cover"><ProjectCover kind="roots" lang={lang}/></div>
+    </header>
+    <section aria-label={zh ? '小节' : 'Sections'}>
+      {sections.map(([id,en,zhTitle,path,enSummary,zhSummary]) => (
+        <a class="study" href={`${chapter}/${path}`}>
+          <span>{id}</span><div><strong>{zh ? zhTitle : en}</strong><p>{zh ? zhSummary : enSummary}</p></div><span aria-hidden="true">↗</span>
+        </a>
+      ))}
+    </section>
+  </div>
+</PageLayout>
+
+<style>
+  .shelf { padding-block: 3rem 5rem; max-width: 1040px; }
+  .back { text-decoration: none; color: var(--muted); font-size: .87rem; }
+  .shelf-head { padding-block: 2.2rem 3rem; display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 1.8rem; }
+  h1 { font-size: clamp(2.3rem, 6vw, 4rem); margin: .6rem 0; letter-spacing: -.055em; line-height: 1.06; }
+  .shelf-head p:not(.kicker), .study p { color: var(--muted); line-height: 1.55; }
+  .shelf-cover { border: 1px solid var(--line); border-radius: 5px; background: var(--panel); }
+  .actions { display:flex; align-items:center; flex-wrap:wrap; gap:.7rem; }
+  .study { text-decoration: none; border-top: 1px solid var(--line); display: grid; grid-template-columns: 52px 1fr 18px; align-items: center; gap: 1rem; padding: 1rem .3rem; }
+  .study:last-child { border-bottom: 1px solid var(--line); }
+  .study span { font-family: var(--mono); color: var(--blue); }
+  .study p { margin: .26rem 0 0; font-size: .88rem; }
+  @media(max-width: 720px) { .shelf-head { grid-template-columns: 1fr; } }
+</style>

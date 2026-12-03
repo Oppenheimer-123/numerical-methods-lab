@@ -1,0 +1,9 @@
+---
+import PageLayout from '../../../../layouts/PageLayout.astro';
+import ArticleLayout from '../../../../components/ArticleLayout.astro';
+import Article from '../../../../content/gradient-zh.mdx';
+import { ARTICLE_ROUTE } from '../../../../lib/site.mjs';
+---
+<PageLayout lang="zh" route={ARTICLE_ROUTE} title="理解梯度下降" description="用交互图形探索固定步长梯度下降的收敛、振荡与动力系统稳定性。">
+  <ArticleLayout lang="zh"><Article /></ArticleLayout>
+</PageLayout>

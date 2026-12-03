@@ -1,0 +1,130 @@
+---
+import QuadraticHero from './QuadraticHero.astro';
+import ProjectCover from './ProjectCover.astro';
+import PageLayout from '../layouts/PageLayout.astro';
+import { projects } from '../data/projects.mjs';
+import { ARTICLE_ROUTE, sitePath } from '../lib/site.mjs';
+
+const { lang = 'en' } = Astro.props;
+const zh = lang === 'zh';
+const local = (values: string[]) => values[zh ? 1 : 0];
+const deck = zh
+  ? '持续记录数学探索、数值算法与工程实验，理解公式如何在计算中变成可以观察的行为。'
+  : 'An evolving collection of mathematical explorations, numerical algorithms, and engineering experiments.';
+const stages = [
+  [zh ? '数值方法' : 'Numerical Methods', zh ? '从求根理解精度与收敛。' : 'Study accuracy and convergence through root finding.', '#projects'],
+  [zh ? '数值优化' : 'Numerical Optimization', zh ? '用梯度下降观察离散迭代。' : 'Use gradient descent to study discrete iteration.', sitePath(lang, ARTICLE_ROUTE)],
+  [zh ? '系统建模' : 'System Modeling', zh ? '用状态和反馈解释系统行为。' : 'Describe behavior in terms of states and feedback.'],
+  [zh ? '控制工程' : 'Control Engineering', zh ? '将稳定性分析带入工程问题。' : 'Carry stability analysis into engineering problems.'],
+];
+---
+<PageLayout lang={lang} description={deck}>
+  <section class="shell hero" aria-labelledby="hero-heading">
+    <div class="hero-copy">
+      <p class="kicker">{zh ? '数学 / 科学计算 / 工程控制' : 'MATHEMATICS / COMPUTATION / CONTROL'}</p>
+      <h1 id="hero-heading">{zh ? '从数学思想走向' : 'From mathematical ideas to'} <span>{zh ? '工程系统。' : 'engineering systems.'}</span></h1>
+      <p class="deck">{deck}</p>
+      <div class="actions">
+        <a class="cta cta-primary" href="#projects">{zh ? '探索项目' : 'Explore projects'} <span aria-hidden="true">↓</span></a>
+        <a class="cta" href={sitePath(lang, ARTICLE_ROUTE)}>{zh ? '阅读梯度下降文章' : 'Read the gradient descent article'} <span aria-hidden="true">↗</span></a>
+      </div>
+    </div>
+    <QuadraticHero lang={lang} />
+  </section>
+
+  <section id="projects" class="shell site-section" aria-labelledby="projects-heading">
+    <div class="section-heading">
+      <h2 id="projects-heading">{zh ? '精选项目' : 'Selected Projects'}</h2>
+      <p>{zh ? '从数学原理到可复现实验。' : 'From mathematical principles to reproducible experiments.'}</p>
+    </div>
+    <div class="project-grid">
+      {projects.map(project => (
+        <article class="project">
+          <a class="cover-link" href={sitePath(lang, project.route)} aria-label={local(project.title)}>
+            <ProjectCover kind={project.id} lang={lang}/>
+          </a>
+          <div class="project-body">
+            <p class="project-meta"><span>{zh ? '第 ' + project.chapter + ' 章' : 'Chapter ' + project.chapter}</span><span>{local(project.tags)}</span></p>
+            <h3><a href={sitePath(lang, project.route)}>{local(project.title)}</a></h3>
+            <p>{local(project.summary)}</p>
+            <div class="project-links">
+              <a class="first-link" href={sitePath(lang, project.route)}>{local(project.primary)} <span aria-hidden="true">↗</span></a>
+              <a href={project.id === 'gradient' ? sitePath('en','data/gradient_descent.py') : project.source}>{zh ? '查看源码' : 'View Source'}</a>
+              <a href={project.lab ?? sitePath(lang, project.labRoute)}>{project.lab ? (zh ? '打开实验室' : 'Open Lab') : (zh ? '实验室说明' : 'Lab setup')}</a>
+            </div>
+          </div>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <section id="learning-path" class="shell site-section path-section" aria-labelledby="path-heading">
+    <div class="section-heading">
+      <h2 id="path-heading">{zh ? '学习路径' : 'Learning Path'}</h2>
+      <p>{zh ? '求根与优化是当前章节，建模与控制是接下来的学习方向。' : 'Root finding and optimization are the current chapters. Modeling and control are study directions.'}</p>
+    </div>
+    <ol class="roadmap">
+      {stages.map(([name, summary, href]) => <li class:list={{available: href}}>
+        <h3>{href ? <a href={href}>{name}</a> : name}</h3><p>{summary}</p>
+      </li>)}
+    </ol>
+  </section>
+
+  <section id="about" class="shell site-section about-section" aria-labelledby="about-heading">
+    <h2 id="about-heading">{zh ? '关于' : 'About'}</h2>
+    <p>{zh
+      ? '我是一名数学与应用数学专业的本科生，希望继续学习控制工程。这个作品集记录我对数值计算、数学优化和机器学习的独立探索。我通过推导、实现和复现实验，把数学结论与实际计算联系起来。'
+      : 'I study mathematics and applied mathematics and plan to pursue control engineering. This portfolio follows my independent study of numerical computing, optimization, and machine learning. I use derivations, implementations, and reproducible experiments to connect mathematical claims with observed behavior.'}</p>
+  </section>
+</PageLayout>
+
+<style>
+  .hero { min-height: 605px; padding-block: clamp(3.4rem, 7vw, 6.05rem); display: grid; grid-template-columns: .97fr 1.03fr; align-items: center; column-gap: clamp(2rem, 4vw, 4.4rem); }
+  .hero-copy { min-width: 0; }
+  h1 { margin: 1.05rem 0 1.25rem; font-size: clamp(2.7rem, 4.25vw, 4.25rem); line-height: 1.02; letter-spacing: -.065em; text-wrap: balance; font-weight: 690; }
+  h1 span { display: block; color: var(--blue); }
+  h1:lang(zh) { line-height: 1.08; letter-spacing: -.045em; }
+  .deck { margin: 0; max-width: 42ch; color: var(--muted); font-size: clamp(.98rem, 1.4vw, 1.1rem); line-height: 1.68; }
+  .actions { margin-top: 1.55rem; display: flex; gap: .65rem; flex-wrap: wrap; }
+  .site-section { padding-block: 3.5rem 4.1rem; border-top: 1px solid var(--line); }
+  .section-heading { margin-bottom: 1.4rem; display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; }
+  .site-section h2 { margin: 0; letter-spacing: -.042em; font-size: clamp(1.75rem, 3vw, 2.66rem); font-weight: 660; }
+  .section-heading p { color: var(--muted); margin: 0; font-size: .92rem; line-height: 1.5; }
+  .project-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.3rem; }
+  .project { overflow: hidden; border: 1px solid var(--line); border-radius: 7px; background: var(--panel); display: flex; flex-direction: column; }
+  .cover-link { display: block; border-bottom: 1px solid var(--line); background: #141e2a; transition: background-color .16s; }
+  .cover-link:hover { background: #1a2a3a; }
+  .cover-link :global(svg) { display: block; max-width: 520px; margin-inline: auto; }
+  .project-body { padding: 1.15rem 1.35rem 1.3rem; display: flex; flex: 1; flex-direction: column; }
+  .project-meta { font: .72rem var(--mono); display: flex; align-items: center; gap: .65rem; justify-content: space-between; margin: 0; color: var(--muted); }
+  .project-meta span:first-child { color: var(--blue); }
+  .project h3 { margin: .65rem 0 .42rem; font-size: 1.55rem; font-weight: 650; letter-spacing: -.035em; }
+  .project h3 a, .project-links a { text-decoration: none; }
+  .project-body > p:not(.project-meta) { max-width: 52ch; margin: 0 0 1rem; color: var(--muted); font-size: .91rem; line-height: 1.6; }
+  .project-links { margin-top: auto; display: flex; align-items: baseline; gap: .55rem 1.05rem; flex-wrap: wrap; font-size: .81rem; font-weight: 575; }
+  .project-links a { color: var(--muted); }
+  .project-links a:hover { color: var(--text); }
+  .project-links .first-link { color: var(--gold); }
+  .roadmap { padding: 0; margin: 2.15rem 0 0; list-style: none; display: grid; grid-template-columns: repeat(4, 1fr); }
+  .roadmap li { position: relative; border-top: 1px solid var(--line); padding: 1.2rem 1rem 0 0; }
+  .roadmap li::before { position: absolute; top: -.275rem; left: 0; content: ""; display: block; width: .5rem; height: .5rem; border-radius: 50%; background: var(--bg); border: 1px solid #8698ad; }
+  .roadmap li.available::before { background: var(--gold); border-color: var(--gold); }
+  .roadmap h3 { margin: 0 0 .35rem; font-size: .98rem; font-weight: 650; }
+  .roadmap a { color: var(--blue); }
+  .roadmap p { margin: 0; color: var(--muted); font-size: .84rem; line-height: 1.55; }
+  .about-section { display: grid; grid-template-columns: 1fr 2fr; gap: 1rem; }
+  .about-section p { max-width: 63ch; margin: 0; color: var(--muted); font: clamp(1.04rem, 1.8vw, 1.25rem)/1.67 var(--serif); }
+  @media(max-width: 900px) {
+    .hero { min-height: auto; grid-template-columns: 1fr; row-gap: 2.05rem; }
+    .hero-copy { max-width: 650px; }
+    .hero :global(figure) { max-width: 680px; width: 100%; }
+    .section-heading { display: block; }
+    .section-heading p { margin-top: .45rem; }
+  }
+  @media(max-width: 620px) {
+    .site-section { padding-block: 2.4rem 2.65rem; }
+    .project-grid, .about-section { grid-template-columns: 1fr; }
+    .roadmap { grid-template-columns: 1fr 1fr; gap: 1.3rem .6rem; }
+    .project-body { padding: .95rem; }
+  }
+</style>

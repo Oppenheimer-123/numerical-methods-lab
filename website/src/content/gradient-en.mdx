@@ -1,0 +1,149 @@
+import GradientDemo from "../components/math/GradientDemo.astro";
+import ExperimentResults from "../components/ExperimentResults.astro";
+import ArticleResources from "../components/ArticleResources.astro";
+
+<h2 id="why-gradient-descent">Why gradient descent?</h2>
+
+Suppose you can measure the slope where you are, but you have no formula for the location of the minimum. On a parabola, the slope tells you which way to move. How far can you move before the local information stops being useful?
+
+<p className="lesson-prompt"><strong>Try it.</strong> Move the point across zero. Compare the tangent on the graph with the negative-gradient arrow on the state axis.</p>
+
+<div className="demo-spacing"><GradientDemo kind="gradient" lang="en" /></div>
+
+For a differentiable function $F:\mathbb R^n\to\mathbb R$, the gradient is the vector of partial derivatives at the current point. In a unit direction $v$, the first-order rate of change is $D_v F(x)=\nabla F(x)^{\mathsf T}v$. Put $g=\nabla F(x)$. Cauchy–Schwarz gives
+
+$$
+-\lVert g\rVert_2\le D_vF(x)\le \lVert g\rVert_2,\qquad \lVert v\rVert_2=1.
+$$
+
+If $g\ne0$, the lower bound is attained by $v=-g/\lVert g\rVert_2$. This is the locally steepest descent direction among Euclidean unit directions. When $g=0$, every directional derivative is zero. A stationary point needs further analysis to establish whether it is a minimum.
+
+Absorb the normalization into a step size $\eta$ and expand at the current point:
+
+$$
+F(x-\eta g)=F(x)-\eta\lVert g\rVert_2^2+o(\eta),\qquad\eta\downarrow0.
+$$
+
+For a nonstationary point the negative first-order term dominates for sufficiently small positive steps. This argument is local. It supplies neither the direction to a global minimum nor a guarantee that any positive step decreases the loss. The update studied here is $x_{k+1}=x_k-\eta\nabla F(x_k)$.
+
+<h2 id="five-behaviors">One equation, five behaviors</h2>
+
+Now specialize to $f(x)=\tfrac12 ax^2$ on the real line, where $a>0$ and the step $\eta\ge0$ is fixed. The second derivative is constant, $f''(x)=a>0$, so $f$ is strictly convex. Also $f(x)\ge0$ with equality exactly at $x=0$, giving the unique minimizer $x^*=0$ and value $f^*=0$.
+
+With $f'(x)=ax$, each step multiplies the state by the same number:
+
+$$
+x_{k+1}=x_k-\eta ax_k=r x_k,\qquad r=1-\eta a,\qquad q=\lvert r\rvert.
+$$
+
+Start with $x_0$. The first update gives $x_1=rx_0$. If $x_k=r^kx_0$ for $k\ge1$, the recurrence gives $x_{k+1}=r^{k+1}x_0$. The formula holds at every positive step, including when $r=0$.
+
+<p className="lesson-prompt"><strong>Try it.</strong> At $a=2$ and $x_0=2$, play with $\eta=0.25$, then try $0.75$ and $1.10$. Track both the sign of the state and the change in its magnitude.</p>
+
+<div className="demo-spacing"><GradientDemo kind="replay" lang="en" /></div>
+
+For $x_0\ne0$, the condition $q<1$ is sufficient because $q^k\lvert x_0\rvert\to0$. It is necessary because $q=1$ preserves the nonzero magnitude and $q>1$ makes that magnitude unbounded. Solving $-1<1-\eta a<1$ gives $0<\eta<2/a$.
+
+| Step size | Multiplier | Motion from a nonzero start |
+| :--- | :--- | :--- |
+| $0<\eta<1/a$ | $0<r<1$ | Monotone convergence |
+| $\eta=1/a$ | $r=0$ | One-step convergence |
+| $1/a<\eta<2/a$ | $-1<r<0$ | Oscillatory convergence |
+| $\eta=2/a$ | $r=-1$ | Sustained oscillation |
+| $\eta>2/a$ | $r<-1$ | Oscillatory divergence |
+
+<div className="demo-spacing"><GradientDemo kind="behaviors" lang="en" /></div>
+
+When $\eta=0$, every state remains at its initial value. When $x_0=0$, the trajectory stays at zero for every allowed step, even when small nonzero perturbations would grow.
+
+<h2 id="learning-rate">The role of learning rate</h2>
+
+Distance to the minimizer and objective value decay at different rates. The closed form gives
+
+$$
+e_k=\lvert x_k-x^*\rvert=q^k e_0,\qquad f(x_k)=q^{2k}f(x_0).
+$$
+
+In a convergent run with $0<q<1$, one update multiplies the error by $q$ and the loss by $q^2$. Minimizing $q(\eta)=\lvert1-\eta a\rvert$ gives its unique zero at $\eta^*=1/a$. For this scalar quadratic, that step reaches the minimizer in one exact update.
+
+<p className="lesson-prompt"><strong>Try it.</strong> Increase $a$ and follow the minimum of the V and its crossing of $q=1$. Then hold $\eta$ fixed as you move across the same boundaries on the phase map.</p>
+
+<div className="demo-spacing"><GradientDemo kind="landscape" lang="en" /></div>
+
+<div className="demo-spacing"><GradientDemo kind="phase" lang="en" /></div>
+
+For $0<q<1$ and $0<\varepsilon< e_0$, the target is $q^k\le\varepsilon/e_0$. Taking logarithms gives $k\log q\le\log(\varepsilon/e_0)$. Dividing by the negative $\log q$ reverses the inequality. The least qualifying integer is
+
+$$
+N=\left\lceil\frac{\log(\varepsilon/e_0)}{\log q}\right\rceil.
+$$
+
+If the initial error is already within tolerance, $N=0$. Otherwise $q=0$ gives $N=1$, and $q\ge1$ gives no finite hit. In numerical work, a value very close to an integer in the log formula can round to either side of that integer. A check of the threshold before and at the candidate step helps distinguish the two.
+
+<h2 id="same-loss">Same loss, different dynamics</h2>
+
+Use the same starting point for both runs below. Watch which side of zero each state visits before comparing the error and loss graphs.
+
+<p className="lesson-prompt"><strong>Try it.</strong> Play the paths together, pause after an odd step, and compare the signs and the two objective values. Change $\alpha$ and repeat.</p>
+
+<div className="demo-spacing"><GradientDemo kind="pair" lang="en" /></div>
+
+For $0<\alpha<1$, choose $\eta_1=(1-\alpha)/a$ and $\eta_2=(1+\alpha)/a$. Their multipliers are $\alpha$ and $-\alpha$, respectively. Thus $x_k^{(1)}=\alpha^kx_0$ and $x_k^{(2)}=(-\alpha)^kx_0$. For a nonzero start their signs differ at odd steps, while
+
+$$
+\begin{aligned}
+\lvert x_k^{(1)}\rvert &= \lvert x_k^{(2)}\rvert=\alpha^k\lvert x_0\rvert,\\
+f(x_k^{(1)})&= f(x_k^{(2)})=\alpha^{2k} f(x_0).
+\end{aligned}
+$$
+
+The objective sees distance from zero and does not retain the side of zero. The equality is exact in real arithmetic. Rounding either step or update can produce small differences in the measured histories.
+
+<h2 id="optimization-to-control">From optimization to control</h2>
+
+Treat $x_{k+1}=r x_k$ as a discrete-time state equation. The origin is an equilibrium. Here, Lyapunov stability means that for every allowed deviation $\varepsilon>0$, there is a starting bound $\delta>0$ such that $\lvert x_0\rvert<\delta$ implies $\lvert x_k\rvert<\varepsilon$ for every $k\ge0$.
+
+When $q\le1$, take $\delta=\varepsilon$ and use $\lvert x_k\rvert\le\lvert x_0\rvert$. If $q>1$, choose any arbitrarily small nonzero start. Its magnitude eventually exceeds 1, so the stability condition fails for $\varepsilon=1$. Thus Lyapunov stability holds exactly for $\lvert r\rvert\le1$.
+
+Global asymptotic stability also requires that every initial state converge to the origin. This holds when $\lvert r\rvert<1$. At $r=-1$ the states alternate with unchanged magnitude, so the equilibrium is stable without being attractive. At $r=1$, states simply stay where they start.
+
+<p className="lesson-prompt"><strong>Try it.</strong> Move the real multiplier through $r=-1$. Watch its position on the unit circle, the sign of the state, and what happens to its energy.</p>
+
+<div className="demo-spacing"><GradientDemo kind="control" lang="en" /></div>
+
+The objective itself gives a positive-definite Lyapunov function, $V(0)=0$ and $V(x)>0$ for $x\ne0$. Along the trajectory,
+
+$$
+\begin{aligned}
+\Delta V
+&=V(x_{k+1})-V(x_k)\\
+&=\tfrac12a\big[(1-\eta a)^2-1\big]x_k^2\\
+&=-\tfrac12\eta a^2(2-\eta a)x_k^2.
+\end{aligned}
+$$
+
+For $0<\eta<2/a$ and $x_k\ne0$ this is strictly negative. The identity $V(x_k)=q^{2k}V(x_0)$ shows that energy tends to zero. Since $a>0$, the state then tends to zero as well. This is the mathematical connection to discrete-time stability.
+
+<h2 id="theory-meets-computation">Theory meets computation</h2>
+
+Python runs the update by evaluating the gradient, computing the signed change, and adding it to the current state. A separate calculation uses the closed form. The two paths make it possible to check each recorded step and to examine disagreements at the stopping threshold.
+
+<ExperimentResults lang="en" />
+
+The five Python experiments cover the five motions at one fixed curvature, the measured contraction factor across step sizes, the regime changes with curvature at a fixed step, the symmetric pair, and the predicted versus observed first hit. With $a=2$ and $x_0=2$, the three convergent runs first reached $0.01$ in 8, 1 and 8 steps. The other two ran for 10 steps without reaching it. At the same curvature, all 11 measured contraction factors agree with the V-shaped formula. At $\eta=0.5$, raising $a$ through $1,2,3,4,5$ reproduces all five regimes. With $a=2$ and the pair $(0.25,0.75)$, the measured error and loss differences were zero across all 11 recorded states.
+
+The table uses an absolute error target of $10^{-6}$. At a different threshold, with $a=1$, $\eta=0.3$, $x_0=2$ and $\varepsilon=1.4$, the exact calculation for the stored binary64 inputs predicts 2 steps. The recorded floating-point update reaches the stored threshold in 1 step. This is a threshold-rounding effect. A nonfinite update and a run that exhausts its budget are recorded as separate outcomes.
+
+<h2 id="summary">Summary and reflections</h2>
+
+The sign of $r=1-\eta a$ tells you whether the iterate crosses the minimizer. Its magnitude controls error decay, and its square controls loss decay. This is why identical loss records can describe different motions. The same multiplier determines whether a discrete-time equilibrium keeps small perturbations small and whether it attracts them back to zero.
+
+The conclusions about the optimal step, exact contraction and global stability use one positive, constant curvature. General objectives may change curvature along their trajectory. Here the control connection concerns the scalar state equation derived from an optimization update.
+
+<ArticleResources lang="en" />
+
+### References
+
+- Stephen Boyd and Lieven Vandenberghe. *Convex Optimization*, §§9.3–9.4. [Author-hosted text](https://web.stanford.edu/~boyd/cvxbook/)
+- MIT OpenCourseWare. *Dynamic Systems and Control*, §§13–14 on Lyapunov and LTI stability. [Course readings](https://ocw.mit.edu/courses/6-241j-dynamic-systems-and-control-spring-2011/pages/readings/)
+- Gabriel Goh. *Why Momentum Really Works*. The interactive presentation inspired this exploration. [Distill article](https://distill.pub/2017/momentum/)

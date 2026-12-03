@@ -7,6 +7,7 @@ import streamlit as st
 from numerical_lab import APP_VERSION
 
 from lab_content import overview_page, settings_page, theory_page
+from lab_gradient import gradient_page
 from lab_state import PAGES, from_labels, init_state, text
 from lab_workspace import analysis_page, experiments_page, root_page
 
@@ -18,6 +19,10 @@ st.set_page_config(
 )
 
 init_state()
+if "lab_entry_initialized" not in st.session_state:
+    if st.query_params.get("lab") == "gradient":
+        st.session_state.lab_page = "gradient"
+    st.session_state.lab_entry_initialized = True
 HERE = Path(__file__).resolve().parent
 st.html(HERE / "lab.css")
 brand, language_box = st.columns([5, 1], vertical_alignment="center")
@@ -51,6 +56,7 @@ if dark:
 handlers = {
     "overview": overview_page,
     "solve": root_page,
+    "gradient": gradient_page,
     "analysis": analysis_page,
     "experiments": experiments_page,
     "theory": theory_page,

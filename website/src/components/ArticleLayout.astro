@@ -1,0 +1,136 @@
+---
+interface Props {
+  lang?: "en" | "zh";
+}
+const { lang = "en" } = Astro.props;
+const zh = lang === "zh";
+const title = zh ? "理解梯度下降" : "Understanding Gradient Descent";
+const description = zh ? "收敛、振荡与动力系统稳定性" : "Convergence, Oscillation, and Dynamical Stability";
+const sections = [
+  ["why-gradient-descent", "Why gradient descent?", "为什么使用梯度下降？"],
+  ["five-behaviors", "One equation, five behaviors", "一个方程，五种行为"],
+  ["learning-rate", "The role of learning rate", "步长为什么重要？"],
+  ["same-loss", "Same loss, different dynamics", "相同损失，不同动态"],
+  ["optimization-to-control", "From optimization to control", "从优化到控制"],
+  ["theory-meets-computation", "Theory meets computation", "理论与实测"],
+  ["summary", "Summary and reflections", "总结与思考"],
+];
+---
+
+<article class="exploration">
+  <header class="article-head">
+    <div>
+      <p class="article-kicker">{zh ? "第 02 章 / 第 2.1 节" : "Chapter 02 / Section 2.1"}</p>
+      <h1>{title}</h1>
+      <p class="article-deck">{description}</p>
+      <p class="article-intro">
+        {zh
+          ? "调节步长，看看同一个更新为什么会稳步靠近零点、来回穿过零点，或越走越远。"
+          : "Change the step size and watch the same update approach zero, cross it repeatedly, or move farther away."}
+      </p>
+    </div>
+    <div class="article-equation" aria-label={zh ? "x 的下一步等于 r 乘以当前状态" : "The next state is r times the current state"}>
+      <span class="article-equation-label">{zh ? "状态转移" : "The state update"}</span>
+      <span>x<sub>k+1</sub> = r · x<sub>k</sub></span>
+      <small>r = 1 − ηa</small>
+    </div>
+  </header>
+
+  <div class="article-body">
+    <aside class="article-sidebar">
+      <nav aria-label={zh ? "文章目录" : "Article contents"}>
+        <h2>{zh ? "文章目录" : "On this page"}</h2>
+        <ol>
+          {sections.map(([id, en, cn]) => <li><a href={`#${id}`}>{zh ? cn : en}</a></li>)}
+        </ol>
+      </nav>
+    </aside>
+    <div class="article-flow"><slot /></div>
+  </div>
+</article>
+
+<style>
+  .exploration { width: min(100% - 3rem, 75rem); margin-inline: auto; padding-bottom: clamp(4rem, 9vw, 8rem); }
+  .article-head {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(14rem, .38fr);
+    gap: clamp(2rem, 6vw, 6rem);
+    align-items: end;
+    padding: clamp(3rem, 6vw, 5.5rem) 0 clamp(2.25rem, 5vw, 4rem);
+    border-bottom: 1px solid var(--line, #354153);
+  }
+  .article-kicker, .article-equation-label {
+    color: var(--gold, #e4b66f);
+    margin: 0 0 .9rem;
+    font: 600 .73rem/1.4 var(--mono, monospace);
+    letter-spacing: .105em;
+    text-transform: uppercase;
+  }
+  .article-head h1 {
+    margin: 0;
+    color: var(--text, #f0f4f8);
+    font: 500 clamp(3rem, 6.6vw, 6.2rem)/.98 var(--serif, Georgia, serif);
+    letter-spacing: -.052em;
+    text-wrap: balance;
+  }
+  .article-head h1:lang(zh), .article-head h1:lang(zh-CN) { letter-spacing: -.02em; }
+  .article-deck { color: var(--blue, #79b8ff); font-size: clamp(1rem, 2vw, 1.375rem); margin: 1.2rem 0 .6rem; }
+  .article-intro { color: var(--muted, #aebdce); font: 400 1rem/1.65 var(--sans, sans-serif); max-width: 52ch; margin: 0; }
+  .article-equation { display: grid; align-content: center; gap: .2rem; min-height: 8rem; padding: 1.2rem 1.3rem; border-left: 1px solid var(--line, #354153); }
+  .article-equation-label { color: var(--muted, #aebdce); margin: 0 0 .3rem; }
+  .article-equation > span:nth-of-type(2) { color: var(--blue, #79b8ff); font: 500 clamp(1.45rem, 3vw, 2.35rem)/1.15 var(--serif, Georgia, serif); white-space: nowrap; }
+  .article-equation small { color: var(--gold, #e4b66f); font-family: var(--mono, monospace); margin-top: .4rem; }
+
+  .article-body { display: grid; grid-template-columns: minmax(9rem, .21fr) minmax(0, 1fr); gap: clamp(2rem, 5vw, 5rem); padding-top: clamp(2rem, 4vw, 3.5rem); }
+  .article-sidebar nav { position: sticky; top: 7rem; }
+  .article-sidebar h2 { margin: 0 0 .9rem; color: var(--muted, #aebdce); font: 500 .75rem/1.35 var(--mono, monospace); letter-spacing: .06em; text-transform: uppercase; }
+  .article-sidebar ol { display: grid; gap: .15rem; margin: 0; padding-left: 1.35rem; color: var(--muted, #aebdce); }
+  .article-sidebar li { padding-left: .15rem; font: 400 .86rem/1.4 var(--sans, sans-serif); }
+  .article-sidebar li::marker { color: var(--gold, #e4b66f); font-size: .72rem; }
+  .article-sidebar a { display: block; padding-block: .35rem; color: inherit; text-decoration: none; }
+  .article-sidebar a:hover { color: var(--text, #f0f4f8); text-decoration: underline; text-underline-offset: .2em; }
+
+  .article-flow { min-width: 0; color: var(--text, #f0f4f8); font: 400 clamp(1.02rem, 1.55vw, 1.18rem)/1.78 var(--serif, Georgia, serif); }
+  .article-flow > :global(p),
+  .article-flow > :global(ul),
+  .article-flow > :global(ol) { max-width: 64ch; margin-block: .85rem 1.2rem; }
+  .article-flow > :global(h2) {
+    color: var(--text, #f0f4f8); font: 500 clamp(2rem, 4vw, 3.2rem)/1.11 var(--serif, Georgia, serif);
+    letter-spacing: -.037em; margin: 3.95rem 0 1rem; scroll-margin-top: 6.25rem;
+  }
+  .article-flow > :global(h2:first-child) { margin-top: 0; }
+  .article-flow > :global(h3) { color: var(--text, #f0f4f8); font: 600 clamp(1.25rem, 2vw, 1.55rem)/1.28 var(--serif, Georgia, serif); margin: 1.85rem 0 .5rem; }
+  .article-flow :global(a) { text-underline-offset: .2em; }
+  .article-flow > :global(.katex-display) {
+    overflow-x: auto; overflow-y: hidden; max-width: 100%; margin-inline: 0; margin-block: 1.1rem 1.35rem; padding: .3em .2em;
+  }
+  .article-flow > :global(.katex-display > .katex) { text-align: left; }
+  .article-flow :global(.lesson-prompt) {
+    border-inline-start: 2px solid var(--gold, #e4b66f);
+    padding-inline-start: 1rem;
+    color: var(--muted, #aebdce);
+    font: 400 .92rem/1.6 var(--sans, sans-serif);
+    margin: 1.4rem 0 .7rem;
+  }
+  .article-flow :global(.lesson-prompt strong) { color: var(--gold, #e4b66f); }
+  .article-flow :global(.demo-spacing) { margin-block: 1.15rem 1.75rem; }
+  .article-flow > :global(table) { width: 100%; border-collapse: collapse; margin: 1.25rem 0 1.75rem; font: 400 .89rem/1.45 var(--sans, sans-serif); }
+  .article-flow > :global(table th),
+  .article-flow > :global(table td) { text-align: left; border-bottom: 1px solid var(--line, #354153); padding: .62rem .55rem; }
+  .article-flow > :global(table th) { color: var(--muted, #aebdce); font-weight: 600; }
+  .article-flow :global(.sources) { margin-top: 1.9rem; color: var(--muted, #aebdce); font: 400 .92rem/1.6 var(--sans, sans-serif); }
+
+  @media (max-width: 860px) {
+    .article-head { grid-template-columns: minmax(0, 1fr); gap: 1.3rem; }
+    .article-equation { min-height: 0; padding-block: .35rem; }
+    .article-body { grid-template-columns: minmax(0, 1fr); gap: 1.9rem; }
+    .article-sidebar nav { position: static; }
+    .article-sidebar ol { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 1.4rem; }
+  }
+  @media (max-width: 490px) {
+    .exploration { width: calc(100% - 1.6rem); }
+    .article-head { padding-top: 2.75rem; }
+    .article-flow > :global(table th),
+    .article-flow > :global(table td) { padding-inline: .25rem; }
+  }
+</style>

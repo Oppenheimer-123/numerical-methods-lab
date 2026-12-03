@@ -1,0 +1,78 @@
+---
+import './gradient-demo.css';
+
+interface Props {
+  kind: 'gradient' | 'replay' | 'behaviors' | 'landscape' | 'phase' | 'pair' | 'control';
+  lang: 'en' | 'zh';
+}
+
+const { kind, lang } = Astro.props;
+const zh = lang === 'zh';
+const text = (en: string, cn: string) => zh ? cn : en;
+const labels = {
+  gradient: text('Move along the curve', '沿曲线移动'),
+  replay: text('Watch a single run', '逐步观察一次运行'),
+  behaviors: text('Compare five step sizes', '比较五种步长'),
+  landscape: text('The learning-rate landscape', '观察学习率曲线'),
+  phase: text('Explore the stability regions', '探索稳定性区域'),
+  pair: text('Run the symmetric pair', '同步运行对称步长'),
+  control: text('Track the real multiplier', '观察实数迭代系数'),
+};
+
+const curvature = { id:'a', label:text('Curvature a','曲率 a'), min:.5, max:4, step:.05, value:2 };
+const stepSize = { id:'eta', label:text('Learning rate η','学习率 η'), min:0, max:1.5, step:.01, value:.25 };
+const initial = { id:'x0', label:text('Initial state x₀','初始状态 x₀'), min:-3, max:3, step:.1, value:2 };
+const experiment = {
+  gradient: [{ id:'x', label:text('Current point x','当前点 x'), min:-2.8, max:2.8, step:.05, value:1.65 }],
+  replay: [curvature,stepSize,initial],
+  behaviors: [{ id:'k', label:text('Recorded steps','已显示的步数'), min:1, max:8, step:1, value:8 }],
+  landscape: [curvature,{...stepSize,max:4}],
+  phase: [curvature,{...stepSize,max:4,value:.75}],
+  pair: [curvature,initial,{ id:'alpha', label:text('Symmetry α','对称参数 α'), min:.05,max:.95,step:.05,value:.5 }],
+  control: [stepSize,{ id:'k', label:text('Current iteration','当前迭代步'), min:0,max:8,step:1,value:4 }],
+};
+const animated = kind === 'replay' || kind === 'pair';
+const actions = [
+  { id:'play', label:text('Play','播放'), symbol:'▶' },
+  { id:'pause', label:text('Pause','暂停'), symbol:'Ⅱ' },
+  { id:'previous', label:text('Previous','上一步'), symbol:'←' },
+  { id:'next', label:text('Next','下一步'), symbol:'→' },
+  { id:'reset', label:text('Reset','重置'), symbol:'↶' },
+];
+---
+<gradient-demo class="gd-demo" data-kind={kind} data-lang={lang} aria-label={labels[kind]}>
+  <div class="gd-header">
+    <h3>{labels[kind]}</h3>
+    <div class="gd-sliders">
+      {experiment[kind].map((parameter) => (
+        <label class="gd-input">
+          <span><span>{parameter.label}</span><output data-value={parameter.id} aria-hidden="true">{parameter.value}</output></span>
+          <input data-param={parameter.id} type="range" min={parameter.min} max={parameter.max}
+                 step={parameter.step} value={parameter.value} aria-label={parameter.label} />
+        </label>
+      ))}
+    </div>
+  </div>
+  {animated && (
+    <div class="gd-playback">
+      <div class="gd-actions" aria-label={text('Playback','播放控制')}>
+        {actions.map((action) => (
+          <button type="button" data-action={action.id}><span aria-hidden="true">{action.symbol}</span> {action.label}</button>
+        ))}
+      </div>
+      <label class="gd-speed">{text('Animation speed','播放速度')}
+        <select data-param="speed" aria-label={text('Animation speed','播放速度')}>
+          <option value="600">1×</option>
+          <option value="1100">0.5×</option>
+          <option value="280">2×</option>
+        </select>
+      </label>
+    </div>
+  )}
+  <div data-figures class:list={['gd-figures', { 'gd-small-multiples': ['behaviors','pair','control'].includes(kind) }]}></div>
+  <div data-readout class="gd-readout"></div>
+  <noscript><p>{text('Enable JavaScript to operate this diagram. The derivation remains below.', '打开 JavaScript 后可以操作图形。下方推导仍可阅读。')}</p></noscript>
+</gradient-demo>
+<script>
+  import './gradient-demo.mjs';
+</script>

@@ -1,0 +1,63 @@
+---
+import data from "../data/gradient-benchmarks.json";
+import { sitePath } from "../lib/site.mjs";
+const traceUrl = sitePath("en", "data/iteration_trace.csv");
+const summaryUrl = sitePath("en", "data/summary.json");
+const thresholdsUrl = sitePath("en", "data/thresholds.csv");
+
+interface Props { lang: "en" | "zh" }
+const { lang } = Astro.props;
+const zh = lang === "zh";
+const trials = data.experiments.recommended_thresholds;
+const first = trials[0];
+---
+
+<figure class="run-record">
+  <figcaption>
+    <strong>{zh ? "Python 实验记录" : "Python run record"}</strong>
+    <span>
+      a = {first.a} · x<sub>0</sub> = {first.x0} · ε = {first.tolerance.toExponential()} ·
+      {zh ? `最多 ${first.horizon} 步` : `${first.horizon}-step budget`}
+    </span>
+  </figcaption>
+  <div class="record-table">
+    <table>
+      <thead>
+        <tr>
+          <th scope="col">{zh ? "步长 η" : "Step size η"}</th>
+          <th scope="col">{zh ? "理论步数" : "Predicted steps"}</th>
+          <th scope="col">{zh ? "实测步数" : "Observed steps"}</th>
+        </tr>
+      </thead>
+      <tbody>
+        {trials.map((trial) => <tr>
+          <th scope="row">{trial.eta}</th>
+          <td>{trial.theoretical_first_hit ?? "—"}</td>
+          <td>{trial.actual_first_hit ?? "—"}</td>
+        </tr>)}
+      </tbody>
+    </table>
+  </div>
+  <ul class="run-downloads" aria-label={zh ? "下载实验数据" : "Download experimental data"}>
+    <li><a href={summaryUrl} download="summary.json">{zh ? "实验摘要 · JSON" : "Experiment summary · JSON"}</a></li>
+    <li><a href={traceUrl} download="iteration_trace.csv">{zh ? "迭代轨迹 · CSV" : "Iteration trace · CSV"}</a></li>
+    <li><a href={thresholdsUrl} download="thresholds.csv">{zh ? "阈值对照 · CSV" : "Tolerance comparison · CSV"}</a></li>
+  </ul>
+</figure>
+
+<style>
+  .run-record { margin: 1.4rem 0 1.8rem; padding: clamp(1rem, 3vw, 1.7rem); border: 1px solid var(--line); border-radius: .75rem; background: var(--panel); font: 400 .9rem/1.55 var(--sans, sans-serif); }
+  .run-record figcaption { display: flex; align-items: baseline; justify-content: space-between; gap: .85rem; flex-wrap: wrap; margin-bottom: .9rem; }
+  .run-record figcaption strong { font: 600 1.08rem/1.25 var(--sans, sans-serif); color: var(--text); }
+  .run-record figcaption span { color: var(--muted); font: 400 .77rem/1.4 var(--mono, monospace); }
+  .record-table { width: 100%; }
+  .record-table table { width: 100%; border-collapse: collapse; }
+  .record-table :is(th, td) { text-align: right; padding: .48rem .6rem; border-bottom: 1px solid var(--line); }
+  .record-table :is(th:first-child, td:first-child) { text-align: left; }
+  .record-table thead th { color: var(--muted); font-weight: 500; }
+  .record-table tbody { font-family: var(--mono, monospace); font-variant-numeric: tabular-nums; }
+  .record-table tbody th { font-weight: 500; }
+  .record-table tbody td:last-child { color: var(--gold); }
+  .run-downloads { display: flex; flex-wrap: wrap; gap: .35rem 1.55rem; list-style: none; margin: 1rem 0 0; padding: 0; font-size: .84rem; }
+  @media (max-width: 480px) { .record-table :is(th, td) { padding-inline: .1rem; } }
+</style>

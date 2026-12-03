@@ -1,0 +1,1961 @@
+{
+  "schema_version": 1,
+  "experiments": {
+    "dynamic_behaviors": [
+      {
+        "case": "eta_0.25",
+        "a": 2.0,
+        "eta": 0.25,
+        "x0": 2.0,
+        "horizon": 10,
+        "tolerance": 0.01,
+        "r": 0.5,
+        "q": 0.5,
+        "regime": "monotone",
+        "stability": "asymptotically_stable",
+        "theoretical_first_hit": 8,
+        "actual_first_hit": 8,
+        "stop_reason": "iteration_limit"
+      },
+      {
+        "case": "eta_0.5",
+        "a": 2.0,
+        "eta": 0.5,
+        "x0": 2.0,
+        "horizon": 10,
+        "tolerance": 0.01,
+        "r": 0.0,
+        "q": 0.0,
+        "regime": "one_step",
+        "stability": "asymptotically_stable",
+        "theoretical_first_hit": 1,
+        "actual_first_hit": 1,
+        "stop_reason": "iteration_limit"
+      },
+      {
+        "case": "eta_0.75",
+        "a": 2.0,
+        "eta": 0.75,
+        "x0": 2.0,
+        "horizon": 10,
+        "tolerance": 0.01,
+        "r": -0.5,
+        "q": 0.5,
+        "regime": "oscillatory_convergent",
+        "stability": "asymptotically_stable",
+        "theoretical_first_hit": 8,
+        "actual_first_hit": 8,
+        "stop_reason": "iteration_limit"
+      },
+      {
+        "case": "eta_1",
+        "a": 2.0,
+        "eta": 1.0,
+        "x0": 2.0,
+        "horizon": 10,
+        "tolerance": 0.01,
+        "r": -1.0,
+        "q": 1.0,
+        "regime": "persistent_oscillation",
+        "stability": "stable",
+        "theoretical_first_hit": null,
+        "actual_first_hit": null,
+        "stop_reason": "iteration_limit"
+      },
+      {
+        "case": "eta_1.1",
+        "a": 2.0,
+        "eta": 1.1,
+        "x0": 2.0,
+        "horizon": 10,
+        "tolerance": 0.01,
+        "r": -1.2000000000000002,
+        "q": 1.2000000000000002,
+        "regime": "oscillatory_divergent",
+        "stability": "unstable",
+        "theoretical_first_hit": null,
+        "actual_first_hit": null,
+        "stop_reason": "iteration_limit"
+      }
+    ],
+    "learning_rate_and_convergence": {
+      "a": 2.0,
+      "q_formula": "abs(1 - a * eta)",
+      "optimal_eta": 0.5,
+      "persistent_oscillation_eta": 1.0,
+      "observations": [
+        {
+          "eta": 0.0,
+          "q_theoretical": 1.0,
+          "q_observed": 1.0
+        },
+        {
+          "eta": 0.125,
+          "q_theoretical": 0.75,
+          "q_observed": 0.75
+        },
+        {
+          "eta": 0.25,
+          "q_theoretical": 0.5,
+          "q_observed": 0.5
+        },
+        {
+          "eta": 0.375,
+          "q_theoretical": 0.25,
+          "q_observed": 0.25
+        },
+        {
+          "eta": 0.5,
+          "q_theoretical": 0.0,
+          "q_observed": 0.0
+        },
+        {
+          "eta": 0.625,
+          "q_theoretical": 0.25,
+          "q_observed": 0.25
+        },
+        {
+          "eta": 0.75,
+          "q_theoretical": 0.5,
+          "q_observed": 0.5
+        },
+        {
+          "eta": 0.875,
+          "q_theoretical": 0.75,
+          "q_observed": 0.75
+        },
+        {
+          "eta": 1.0,
+          "q_theoretical": 1.0,
+          "q_observed": 1.0
+        },
+        {
+          "eta": 1.125,
+          "q_theoretical": 1.25,
+          "q_observed": 1.25
+        },
+        {
+          "eta": 1.25,
+          "q_theoretical": 1.5,
+          "q_observed": 1.5
+        }
+      ],
+      "max_absolute_difference": 0.0
+    },
+    "curvature_and_stability": [
+      {
+        "case": "a_1",
+        "a": 1.0,
+        "eta": 0.5,
+        "x0": 2.0,
+        "horizon": 10,
+        "tolerance": 0.01,
+        "r": 0.5,
+        "q": 0.5,
+        "regime": "monotone",
+        "stability": "asymptotically_stable",
+        "theoretical_first_hit": 8,
+        "actual_first_hit": 8,
+        "stop_reason": "iteration_limit"
+      },
+      {
+        "case": "a_2",
+        "a": 2.0,
+        "eta": 0.5,
+        "x0": 2.0,
+        "horizon": 10,
+        "tolerance": 0.01,
+        "r": 0.0,
+        "q": 0.0,
+        "regime": "one_step",
+        "stability": "asymptotically_stable",
+        "theoretical_first_hit": 1,
+        "actual_first_hit": 1,
+        "stop_reason": "iteration_limit"
+      },
+      {
+        "case": "a_3",
+        "a": 3.0,
+        "eta": 0.5,
+        "x0": 2.0,
+        "horizon": 10,
+        "tolerance": 0.01,
+        "r": -0.5,
+        "q": 0.5,
+        "regime": "oscillatory_convergent",
+        "stability": "asymptotically_stable",
+        "theoretical_first_hit": 8,
+        "actual_first_hit": 8,
+        "stop_reason": "iteration_limit"
+      },
+      {
+        "case": "a_4",
+        "a": 4.0,
+        "eta": 0.5,
+        "x0": 2.0,
+        "horizon": 10,
+        "tolerance": 0.01,
+        "r": -1.0,
+        "q": 1.0,
+        "regime": "persistent_oscillation",
+        "stability": "stable",
+        "theoretical_first_hit": null,
+        "actual_first_hit": null,
+        "stop_reason": "iteration_limit"
+      },
+      {
+        "case": "a_4.4",
+        "a": 4.4,
+        "eta": 0.5,
+        "x0": 2.0,
+        "horizon": 10,
+        "tolerance": 0.01,
+        "r": -1.2000000000000002,
+        "q": 1.2000000000000002,
+        "regime": "oscillatory_divergent",
+        "stability": "unstable",
+        "theoretical_first_hit": null,
+        "actual_first_hit": null,
+        "stop_reason": "iteration_limit"
+      },
+      {
+        "case": "a_5",
+        "a": 5.0,
+        "eta": 0.5,
+        "x0": 2.0,
+        "horizon": 10,
+        "tolerance": 0.01,
+        "r": -1.5,
+        "q": 1.5,
+        "regime": "oscillatory_divergent",
+        "stability": "unstable",
+        "theoretical_first_hit": null,
+        "actual_first_hit": null,
+        "stop_reason": "iteration_limit"
+      }
+    ],
+    "same_loss": {
+      "alpha": 0.5,
+      "trials": [
+        {
+          "case": "monotone",
+          "a": 2.0,
+          "eta": 0.25,
+          "x0": 2.0,
+          "horizon": 10,
+          "tolerance": 0.01,
+          "r": 0.5,
+          "q": 0.5,
+          "regime": "monotone",
+          "stability": "asymptotically_stable",
+          "theoretical_first_hit": 8,
+          "actual_first_hit": 8,
+          "stop_reason": "iteration_limit"
+        },
+        {
+          "case": "alternating",
+          "a": 2.0,
+          "eta": 0.75,
+          "x0": 2.0,
+          "horizon": 10,
+          "tolerance": 0.01,
+          "r": -0.5,
+          "q": 0.5,
+          "regime": "oscillatory_convergent",
+          "stability": "asymptotically_stable",
+          "theoretical_first_hit": 8,
+          "actual_first_hit": 8,
+          "stop_reason": "iteration_limit"
+        }
+      ],
+      "max_absolute_error_difference": 0.0,
+      "max_loss_difference": 0.0
+    },
+    "recommended_thresholds": [
+      {
+        "case": "recommended_eta_0.1",
+        "a": 1.0,
+        "eta": 0.1,
+        "x0": 1.0,
+        "horizon": 150,
+        "tolerance": 1e-06,
+        "r": 0.9,
+        "q": 0.9,
+        "regime": "monotone",
+        "stability": "asymptotically_stable",
+        "theoretical_first_hit": 132,
+        "actual_first_hit": 132,
+        "stop_reason": "iteration_limit"
+      },
+      {
+        "case": "recommended_eta_0.25",
+        "a": 1.0,
+        "eta": 0.25,
+        "x0": 1.0,
+        "horizon": 150,
+        "tolerance": 1e-06,
+        "r": 0.75,
+        "q": 0.75,
+        "regime": "monotone",
+        "stability": "asymptotically_stable",
+        "theoretical_first_hit": 49,
+        "actual_first_hit": 49,
+        "stop_reason": "iteration_limit"
+      },
+      {
+        "case": "recommended_eta_0.5",
+        "a": 1.0,
+        "eta": 0.5,
+        "x0": 1.0,
+        "horizon": 150,
+        "tolerance": 1e-06,
+        "r": 0.5,
+        "q": 0.5,
+        "regime": "monotone",
+        "stability": "asymptotically_stable",
+        "theoretical_first_hit": 20,
+        "actual_first_hit": 20,
+        "stop_reason": "iteration_limit"
+      },
+      {
+        "case": "recommended_eta_1",
+        "a": 1.0,
+        "eta": 1.0,
+        "x0": 1.0,
+        "horizon": 150,
+        "tolerance": 1e-06,
+        "r": 0.0,
+        "q": 0.0,
+        "regime": "one_step",
+        "stability": "asymptotically_stable",
+        "theoretical_first_hit": 1,
+        "actual_first_hit": 1,
+        "stop_reason": "iteration_limit"
+      },
+      {
+        "case": "recommended_eta_1.5",
+        "a": 1.0,
+        "eta": 1.5,
+        "x0": 1.0,
+        "horizon": 150,
+        "tolerance": 1e-06,
+        "r": -0.5,
+        "q": 0.5,
+        "regime": "oscillatory_convergent",
+        "stability": "asymptotically_stable",
+        "theoretical_first_hit": 20,
+        "actual_first_hit": 20,
+        "stop_reason": "iteration_limit"
+      },
+      {
+        "case": "recommended_eta_1.75",
+        "a": 1.0,
+        "eta": 1.75,
+        "x0": 1.0,
+        "horizon": 150,
+        "tolerance": 1e-06,
+        "r": -0.75,
+        "q": 0.75,
+        "regime": "oscillatory_convergent",
+        "stability": "asymptotically_stable",
+        "theoretical_first_hit": 49,
+        "actual_first_hit": 49,
+        "stop_reason": "iteration_limit"
+      },
+      {
+        "case": "recommended_eta_1.9",
+        "a": 1.0,
+        "eta": 1.9,
+        "x0": 1.0,
+        "horizon": 150,
+        "tolerance": 1e-06,
+        "r": -0.8999999999999999,
+        "q": 0.8999999999999999,
+        "regime": "oscillatory_convergent",
+        "stability": "asymptotically_stable",
+        "theoretical_first_hit": 132,
+        "actual_first_hit": 132,
+        "stop_reason": "iteration_limit"
+      }
+    ],
+    "thresholds": [
+      {
+        "case": "regular_monotone",
+        "a": 2.0,
+        "eta": 0.25,
+        "x0": 2.0,
+        "horizon": 10,
+        "tolerance": 0.01,
+        "r": 0.5,
+        "q": 0.5,
+        "regime": "monotone",
+        "stability": "asymptotically_stable",
+        "theoretical_first_hit": 8,
+        "actual_first_hit": 8,
+        "stop_reason": "iteration_limit"
+      },
+      {
+        "case": "regular_oscillating",
+        "a": 2.0,
+        "eta": 0.75,
+        "x0": 2.0,
+        "horizon": 10,
+        "tolerance": 0.01,
+        "r": -0.5,
+        "q": 0.5,
+        "regime": "oscillatory_convergent",
+        "stability": "asymptotically_stable",
+        "theoretical_first_hit": 8,
+        "actual_first_hit": 8,
+        "stop_reason": "iteration_limit"
+      },
+      {
+        "case": "one_step",
+        "a": 2.0,
+        "eta": 0.5,
+        "x0": 2.0,
+        "horizon": 10,
+        "tolerance": 0.01,
+        "r": 0.0,
+        "q": 0.0,
+        "regime": "one_step",
+        "stability": "asymptotically_stable",
+        "theoretical_first_hit": 1,
+        "actual_first_hit": 1,
+        "stop_reason": "iteration_limit"
+      },
+      {
+        "case": "persistent_oscillation",
+        "a": 2.0,
+        "eta": 1.0,
+        "x0": 2.0,
+        "horizon": 10,
+        "tolerance": 0.01,
+        "r": -1.0,
+        "q": 1.0,
+        "regime": "persistent_oscillation",
+        "stability": "stable",
+        "theoretical_first_hit": null,
+        "actual_first_hit": null,
+        "stop_reason": "iteration_limit"
+      },
+      {
+        "case": "oscillatory_divergence",
+        "a": 2.0,
+        "eta": 1.1,
+        "x0": 2.0,
+        "horizon": 10,
+        "tolerance": 0.01,
+        "r": -1.2000000000000002,
+        "q": 1.2000000000000002,
+        "regime": "oscillatory_divergent",
+        "stability": "unstable",
+        "theoretical_first_hit": null,
+        "actual_first_hit": null,
+        "stop_reason": "iteration_limit"
+      },
+      {
+        "case": "zero_step",
+        "a": 2.0,
+        "eta": 0.0,
+        "x0": 2.0,
+        "horizon": 10,
+        "tolerance": 0.01,
+        "r": 1.0,
+        "q": 1.0,
+        "regime": "stationary",
+        "stability": "stable",
+        "theoretical_first_hit": null,
+        "actual_first_hit": null,
+        "stop_reason": "iteration_limit"
+      },
+      {
+        "case": "already_satisfied",
+        "a": 2.0,
+        "eta": 0.25,
+        "x0": 0.001,
+        "horizon": 10,
+        "tolerance": 0.01,
+        "r": 0.5,
+        "q": 0.5,
+        "regime": "monotone",
+        "stability": "asymptotically_stable",
+        "theoretical_first_hit": 0,
+        "actual_first_hit": 0,
+        "stop_reason": "iteration_limit"
+      },
+      {
+        "case": "outside_horizon",
+        "a": 2.0,
+        "eta": 0.25,
+        "x0": 2.0,
+        "horizon": 3,
+        "tolerance": 0.01,
+        "r": 0.5,
+        "q": 0.5,
+        "regime": "monotone",
+        "stability": "asymptotically_stable",
+        "theoretical_first_hit": 8,
+        "actual_first_hit": null,
+        "stop_reason": "iteration_limit"
+      },
+      {
+        "case": "below_rounding_boundary",
+        "a": 1.0,
+        "eta": 0.3,
+        "x0": 2.0,
+        "horizon": 10,
+        "tolerance": 1.3999999999999997,
+        "r": 0.7,
+        "q": 0.7,
+        "regime": "monotone",
+        "stability": "asymptotically_stable",
+        "theoretical_first_hit": 2,
+        "actual_first_hit": 2,
+        "stop_reason": "iteration_limit"
+      },
+      {
+        "case": "at_rounding_boundary",
+        "a": 1.0,
+        "eta": 0.3,
+        "x0": 2.0,
+        "horizon": 10,
+        "tolerance": 1.4,
+        "r": 0.7,
+        "q": 0.7,
+        "regime": "monotone",
+        "stability": "asymptotically_stable",
+        "theoretical_first_hit": 2,
+        "actual_first_hit": 1,
+        "stop_reason": "iteration_limit"
+      },
+      {
+        "case": "above_rounding_boundary",
+        "a": 1.0,
+        "eta": 0.3,
+        "x0": 2.0,
+        "horizon": 10,
+        "tolerance": 1.4000000000000001,
+        "r": 0.7,
+        "q": 0.7,
+        "regime": "monotone",
+        "stability": "asymptotically_stable",
+        "theoretical_first_hit": 1,
+        "actual_first_hit": 1,
+        "stop_reason": "iteration_limit"
+      }
+    ]
+  },
+  "cases": [
+    {
+      "name": "monotone",
+      "inputs": {
+        "a": 2,
+        "eta": 0.25,
+        "x0": 2,
+        "iterations": 4,
+        "tolerance": 1e-08
+      },
+      "expected": {
+        "r": 0.5,
+        "q": 0.5,
+        "regime": "monotone",
+        "stability": "asymptotically_stable",
+        "actualIterations": null,
+        "stopReason": "iteration_limit",
+        "records": [
+          {
+            "k": 0,
+            "x": 2.0,
+            "gradient": 4.0,
+            "delta": -1.0,
+            "loss": 4.0,
+            "error": 2.0
+          },
+          {
+            "k": 1,
+            "x": 1.0,
+            "gradient": 2.0,
+            "delta": -0.5,
+            "loss": 1.0,
+            "error": 1.0
+          },
+          {
+            "k": 2,
+            "x": 0.5,
+            "gradient": 1.0,
+            "delta": -0.25,
+            "loss": 0.25,
+            "error": 0.5
+          },
+          {
+            "k": 3,
+            "x": 0.25,
+            "gradient": 0.5,
+            "delta": -0.125,
+            "loss": 0.0625,
+            "error": 0.25
+          },
+          {
+            "k": 4,
+            "x": 0.125,
+            "gradient": 0.25,
+            "delta": null,
+            "loss": 0.015625,
+            "error": 0.125
+          }
+        ]
+      }
+    },
+    {
+      "name": "one-step",
+      "inputs": {
+        "a": 2,
+        "eta": 0.5,
+        "x0": 2,
+        "iterations": 4,
+        "tolerance": 1e-08
+      },
+      "expected": {
+        "r": 0.0,
+        "q": 0.0,
+        "regime": "one_step",
+        "stability": "asymptotically_stable",
+        "actualIterations": 1,
+        "stopReason": "iteration_limit",
+        "records": [
+          {
+            "k": 0,
+            "x": 2.0,
+            "gradient": 4.0,
+            "delta": -2.0,
+            "loss": 4.0,
+            "error": 2.0
+          },
+          {
+            "k": 1,
+            "x": 0.0,
+            "gradient": 0.0,
+            "delta": -0.0,
+            "loss": 0.0,
+            "error": 0.0
+          },
+          {
+            "k": 2,
+            "x": 0.0,
+            "gradient": 0.0,
+            "delta": -0.0,
+            "loss": 0.0,
+            "error": 0.0
+          },
+          {
+            "k": 3,
+            "x": 0.0,
+            "gradient": 0.0,
+            "delta": -0.0,
+            "loss": 0.0,
+            "error": 0.0
+          },
+          {
+            "k": 4,
+            "x": 0.0,
+            "gradient": 0.0,
+            "delta": null,
+            "loss": 0.0,
+            "error": 0.0
+          }
+        ]
+      }
+    },
+    {
+      "name": "oscillatory convergence",
+      "inputs": {
+        "a": 2,
+        "eta": 0.75,
+        "x0": 2,
+        "iterations": 4,
+        "tolerance": 1e-08
+      },
+      "expected": {
+        "r": -0.5,
+        "q": 0.5,
+        "regime": "oscillatory_convergent",
+        "stability": "asymptotically_stable",
+        "actualIterations": null,
+        "stopReason": "iteration_limit",
+        "records": [
+          {
+            "k": 0,
+            "x": 2.0,
+            "gradient": 4.0,
+            "delta": -3.0,
+            "loss": 4.0,
+            "error": 2.0
+          },
+          {
+            "k": 1,
+            "x": -1.0,
+            "gradient": -2.0,
+            "delta": 1.5,
+            "loss": 1.0,
+            "error": 1.0
+          },
+          {
+            "k": 2,
+            "x": 0.5,
+            "gradient": 1.0,
+            "delta": -0.75,
+            "loss": 0.25,
+            "error": 0.5
+          },
+          {
+            "k": 3,
+            "x": -0.25,
+            "gradient": -0.5,
+            "delta": 0.375,
+            "loss": 0.0625,
+            "error": 0.25
+          },
+          {
+            "k": 4,
+            "x": 0.125,
+            "gradient": 0.25,
+            "delta": null,
+            "loss": 0.015625,
+            "error": 0.125
+          }
+        ]
+      }
+    },
+    {
+      "name": "sustained oscillation",
+      "inputs": {
+        "a": 2,
+        "eta": 1,
+        "x0": 2,
+        "iterations": 4,
+        "tolerance": 1e-08
+      },
+      "expected": {
+        "r": -1.0,
+        "q": 1.0,
+        "regime": "persistent_oscillation",
+        "stability": "stable",
+        "actualIterations": null,
+        "stopReason": "iteration_limit",
+        "records": [
+          {
+            "k": 0,
+            "x": 2.0,
+            "gradient": 4.0,
+            "delta": -4.0,
+            "loss": 4.0,
+            "error": 2.0
+          },
+          {
+            "k": 1,
+            "x": -2.0,
+            "gradient": -4.0,
+            "delta": 4.0,
+            "loss": 4.0,
+            "error": 2.0
+          },
+          {
+            "k": 2,
+            "x": 2.0,
+            "gradient": 4.0,
+            "delta": -4.0,
+            "loss": 4.0,
+            "error": 2.0
+          },
+          {
+            "k": 3,
+            "x": -2.0,
+            "gradient": -4.0,
+            "delta": 4.0,
+            "loss": 4.0,
+            "error": 2.0
+          },
+          {
+            "k": 4,
+            "x": 2.0,
+            "gradient": 4.0,
+            "delta": null,
+            "loss": 4.0,
+            "error": 2.0
+          }
+        ]
+      }
+    },
+    {
+      "name": "oscillatory divergence",
+      "inputs": {
+        "a": 2,
+        "eta": 1.1,
+        "x0": 2,
+        "iterations": 4,
+        "tolerance": 1e-08
+      },
+      "expected": {
+        "r": -1.2000000000000002,
+        "q": 1.2000000000000002,
+        "regime": "oscillatory_divergent",
+        "stability": "unstable",
+        "actualIterations": null,
+        "stopReason": "iteration_limit",
+        "records": [
+          {
+            "k": 0,
+            "x": 2.0,
+            "gradient": 4.0,
+            "delta": -4.4,
+            "loss": 4.0,
+            "error": 2.0
+          },
+          {
+            "k": 1,
+            "x": -2.4000000000000004,
+            "gradient": -4.800000000000001,
+            "delta": 5.280000000000001,
+            "loss": 5.760000000000002,
+            "error": 2.4000000000000004
+          },
+          {
+            "k": 2,
+            "x": 2.880000000000001,
+            "gradient": 5.760000000000002,
+            "delta": -6.336000000000002,
+            "loss": 8.294400000000005,
+            "error": 2.880000000000001
+          },
+          {
+            "k": 3,
+            "x": -3.4560000000000013,
+            "gradient": -6.912000000000003,
+            "delta": 7.603200000000004,
+            "loss": 11.94393600000001,
+            "error": 3.4560000000000013
+          },
+          {
+            "k": 4,
+            "x": 4.147200000000002,
+            "gradient": 8.294400000000005,
+            "delta": null,
+            "loss": 17.19926784000002,
+            "error": 4.147200000000002
+          }
+        ]
+      }
+    },
+    {
+      "name": "zero step",
+      "inputs": {
+        "a": 2,
+        "eta": 0,
+        "x0": 2,
+        "iterations": 4,
+        "tolerance": 1e-08
+      },
+      "expected": {
+        "r": 1.0,
+        "q": 1.0,
+        "regime": "stationary",
+        "stability": "stable",
+        "actualIterations": null,
+        "stopReason": "iteration_limit",
+        "records": [
+          {
+            "k": 0,
+            "x": 2.0,
+            "gradient": 4.0,
+            "delta": -0.0,
+            "loss": 4.0,
+            "error": 2.0
+          },
+          {
+            "k": 1,
+            "x": 2.0,
+            "gradient": 4.0,
+            "delta": -0.0,
+            "loss": 4.0,
+            "error": 2.0
+          },
+          {
+            "k": 2,
+            "x": 2.0,
+            "gradient": 4.0,
+            "delta": -0.0,
+            "loss": 4.0,
+            "error": 2.0
+          },
+          {
+            "k": 3,
+            "x": 2.0,
+            "gradient": 4.0,
+            "delta": -0.0,
+            "loss": 4.0,
+            "error": 2.0
+          },
+          {
+            "k": 4,
+            "x": 2.0,
+            "gradient": 4.0,
+            "delta": null,
+            "loss": 4.0,
+            "error": 2.0
+          }
+        ]
+      }
+    },
+    {
+      "name": "zero initial point in an unstable system",
+      "inputs": {
+        "a": 2,
+        "eta": 1.1,
+        "x0": 0,
+        "iterations": 4,
+        "tolerance": 1e-08
+      },
+      "expected": {
+        "r": -1.2000000000000002,
+        "q": 1.2000000000000002,
+        "regime": "oscillatory_divergent",
+        "stability": "unstable",
+        "actualIterations": 0,
+        "stopReason": "iteration_limit",
+        "records": [
+          {
+            "k": 0,
+            "x": 0.0,
+            "gradient": 0.0,
+            "delta": -0.0,
+            "loss": 0.0,
+            "error": 0.0
+          },
+          {
+            "k": 1,
+            "x": 0.0,
+            "gradient": 0.0,
+            "delta": -0.0,
+            "loss": 0.0,
+            "error": 0.0
+          },
+          {
+            "k": 2,
+            "x": 0.0,
+            "gradient": 0.0,
+            "delta": -0.0,
+            "loss": 0.0,
+            "error": 0.0
+          },
+          {
+            "k": 3,
+            "x": 0.0,
+            "gradient": 0.0,
+            "delta": -0.0,
+            "loss": 0.0,
+            "error": 0.0
+          },
+          {
+            "k": 4,
+            "x": 0.0,
+            "gradient": 0.0,
+            "delta": null,
+            "loss": 0.0,
+            "error": 0.0
+          }
+        ]
+      }
+    },
+    {
+      "name": "negative initial point",
+      "inputs": {
+        "a": 2.5,
+        "eta": 0.18,
+        "x0": -1.3,
+        "iterations": 4,
+        "tolerance": 1e-08
+      },
+      "expected": {
+        "r": 0.55,
+        "q": 0.55,
+        "regime": "monotone",
+        "stability": "asymptotically_stable",
+        "actualIterations": null,
+        "stopReason": "iteration_limit",
+        "records": [
+          {
+            "k": 0,
+            "x": -1.3,
+            "gradient": -3.25,
+            "delta": 0.585,
+            "loss": 2.1125000000000003,
+            "error": 1.3
+          },
+          {
+            "k": 1,
+            "x": -0.7150000000000001,
+            "gradient": -1.7875,
+            "delta": 0.32175,
+            "loss": 0.63903125,
+            "error": 0.7150000000000001
+          },
+          {
+            "k": 2,
+            "x": -0.3932500000000001,
+            "gradient": -0.9831250000000002,
+            "delta": 0.17696250000000005,
+            "loss": 0.1933069531250001,
+            "error": 0.3932500000000001
+          },
+          {
+            "k": 3,
+            "x": -0.21628750000000005,
+            "gradient": -0.5407187500000001,
+            "delta": 0.09732937500000002,
+            "loss": 0.05847535332031253,
+            "error": 0.21628750000000005
+          },
+          {
+            "k": 4,
+            "x": -0.11895812500000003,
+            "gradient": -0.29739531250000006,
+            "delta": null,
+            "loss": 0.017688794379394537,
+            "error": 0.11895812500000003
+          }
+        ]
+      }
+    },
+    {
+      "name": "zero-step horizon",
+      "inputs": {
+        "a": 2,
+        "eta": 0.5,
+        "x0": 2,
+        "iterations": 0,
+        "tolerance": 1e-08
+      },
+      "expected": {
+        "r": 0.0,
+        "q": 0.0,
+        "regime": "one_step",
+        "stability": "asymptotically_stable",
+        "actualIterations": null,
+        "stopReason": "iteration_limit",
+        "records": [
+          {
+            "k": 0,
+            "x": 2.0,
+            "gradient": 4.0,
+            "delta": null,
+            "loss": 4.0,
+            "error": 2.0
+          }
+        ]
+      }
+    },
+    {
+      "name": "initial state already within tolerance",
+      "inputs": {
+        "a": 2,
+        "eta": 0,
+        "x0": 2,
+        "iterations": 4,
+        "tolerance": 2
+      },
+      "expected": {
+        "r": 1.0,
+        "q": 1.0,
+        "regime": "stationary",
+        "stability": "stable",
+        "actualIterations": 0,
+        "stopReason": "iteration_limit",
+        "records": [
+          {
+            "k": 0,
+            "x": 2.0,
+            "gradient": 4.0,
+            "delta": -0.0,
+            "loss": 4.0,
+            "error": 2.0
+          },
+          {
+            "k": 1,
+            "x": 2.0,
+            "gradient": 4.0,
+            "delta": -0.0,
+            "loss": 4.0,
+            "error": 2.0
+          },
+          {
+            "k": 2,
+            "x": 2.0,
+            "gradient": 4.0,
+            "delta": -0.0,
+            "loss": 4.0,
+            "error": 2.0
+          },
+          {
+            "k": 3,
+            "x": 2.0,
+            "gradient": 4.0,
+            "delta": -0.0,
+            "loss": 4.0,
+            "error": 2.0
+          },
+          {
+            "k": 4,
+            "x": 2.0,
+            "gradient": 4.0,
+            "delta": null,
+            "loss": 4.0,
+            "error": 2.0
+          }
+        ]
+      }
+    },
+    {
+      "name": "target before final row",
+      "inputs": {
+        "a": 2,
+        "eta": 0.25,
+        "x0": 2,
+        "iterations": 4,
+        "tolerance": 0.5
+      },
+      "expected": {
+        "r": 0.5,
+        "q": 0.5,
+        "regime": "monotone",
+        "stability": "asymptotically_stable",
+        "actualIterations": 2,
+        "stopReason": "iteration_limit",
+        "records": [
+          {
+            "k": 0,
+            "x": 2.0,
+            "gradient": 4.0,
+            "delta": -1.0,
+            "loss": 4.0,
+            "error": 2.0
+          },
+          {
+            "k": 1,
+            "x": 1.0,
+            "gradient": 2.0,
+            "delta": -0.5,
+            "loss": 1.0,
+            "error": 1.0
+          },
+          {
+            "k": 2,
+            "x": 0.5,
+            "gradient": 1.0,
+            "delta": -0.25,
+            "loss": 0.25,
+            "error": 0.5
+          },
+          {
+            "k": 3,
+            "x": 0.25,
+            "gradient": 0.5,
+            "delta": -0.125,
+            "loss": 0.0625,
+            "error": 0.25
+          },
+          {
+            "k": 4,
+            "x": 0.125,
+            "gradient": 0.25,
+            "delta": null,
+            "loss": 0.015625,
+            "error": 0.125
+          }
+        ]
+      }
+    },
+    {
+      "name": "iteration budget before target",
+      "inputs": {
+        "a": 2,
+        "eta": 0.25,
+        "x0": 2,
+        "iterations": 1,
+        "tolerance": 0.5
+      },
+      "expected": {
+        "r": 0.5,
+        "q": 0.5,
+        "regime": "monotone",
+        "stability": "asymptotically_stable",
+        "actualIterations": null,
+        "stopReason": "iteration_limit",
+        "records": [
+          {
+            "k": 0,
+            "x": 2.0,
+            "gradient": 4.0,
+            "delta": -1.0,
+            "loss": 4.0,
+            "error": 2.0
+          },
+          {
+            "k": 1,
+            "x": 1.0,
+            "gradient": 2.0,
+            "delta": null,
+            "loss": 1.0,
+            "error": 1.0
+          }
+        ]
+      }
+    },
+    {
+      "name": "below the one-step boundary",
+      "inputs": {
+        "a": 2,
+        "eta": 0.49999999999999994,
+        "x0": 2,
+        "iterations": 4,
+        "tolerance": 1e-08
+      },
+      "expected": {
+        "r": 1.1102230246251565e-16,
+        "q": 1.1102230246251565e-16,
+        "regime": "monotone",
+        "stability": "asymptotically_stable",
+        "actualIterations": 1,
+        "stopReason": "iteration_limit",
+        "records": [
+          {
+            "k": 0,
+            "x": 2.0,
+            "gradient": 4.0,
+            "delta": -1.9999999999999998,
+            "loss": 4.0,
+            "error": 2.0
+          },
+          {
+            "k": 1,
+            "x": 2.220446049250313e-16,
+            "gradient": 4.440892098500626e-16,
+            "delta": -2.2204460492503128e-16,
+            "loss": 4.930380657631324e-32,
+            "error": 2.220446049250313e-16
+          },
+          {
+            "k": 2,
+            "x": 2.465190328815662e-32,
+            "gradient": 4.930380657631324e-32,
+            "delta": -2.4651903288156616e-32,
+            "loss": 6.077163357286271e-64,
+            "error": 2.465190328815662e-32
+          },
+          {
+            "k": 3,
+            "x": 2.7369110631344083e-48,
+            "gradient": 5.473822126268817e-48,
+            "delta": -2.736911063134408e-48,
+            "loss": 7.490682167507517e-96,
+            "error": 2.7369110631344083e-48
+          },
+          {
+            "k": 4,
+            "x": 3.0385816786431356e-64,
+            "gradient": 6.077163357286271e-64,
+            "delta": null,
+            "loss": 9.232978617785736e-128,
+            "error": 3.0385816786431356e-64
+          }
+        ]
+      }
+    },
+    {
+      "name": "above the one-step boundary",
+      "inputs": {
+        "a": 2,
+        "eta": 0.5000000000000001,
+        "x0": 2,
+        "iterations": 4,
+        "tolerance": 1e-08
+      },
+      "expected": {
+        "r": -2.220446049250313e-16,
+        "q": 2.220446049250313e-16,
+        "regime": "oscillatory_convergent",
+        "stability": "asymptotically_stable",
+        "actualIterations": 1,
+        "stopReason": "iteration_limit",
+        "records": [
+          {
+            "k": 0,
+            "x": 2.0,
+            "gradient": 4.0,
+            "delta": -2.0000000000000004,
+            "loss": 4.0,
+            "error": 2.0
+          },
+          {
+            "k": 1,
+            "x": -4.440892098500626e-16,
+            "gradient": -8.881784197001252e-16,
+            "delta": 4.440892098500627e-16,
+            "loss": 1.9721522630525295e-31,
+            "error": 4.440892098500626e-16
+          },
+          {
+            "k": 2,
+            "x": 9.860761315262648e-32,
+            "gradient": 1.9721522630525295e-31,
+            "delta": -9.86076131526265e-32,
+            "loss": 9.723461371658034e-63,
+            "error": 9.860761315262648e-32
+          },
+          {
+            "k": 3,
+            "x": -2.1895288505075267e-47,
+            "gradient": -4.3790577010150533e-47,
+            "delta": 2.189528850507527e-47,
+            "loss": 4.794036587204811e-94,
+            "error": 2.1895288505075267e-47
+          },
+          {
+            "k": 4,
+            "x": 4.861730685829017e-63,
+            "gradient": 9.723461371658034e-63,
+            "delta": null,
+            "loss": 2.3636425261531484e-125,
+            "error": 4.861730685829017e-63
+          }
+        ]
+      }
+    },
+    {
+      "name": "below the sustained boundary",
+      "inputs": {
+        "a": 2,
+        "eta": 0.9999999999999999,
+        "x0": 2,
+        "iterations": 4,
+        "tolerance": 1e-08
+      },
+      "expected": {
+        "r": -0.9999999999999998,
+        "q": 0.9999999999999998,
+        "regime": "oscillatory_convergent",
+        "stability": "asymptotically_stable",
+        "actualIterations": null,
+        "stopReason": "iteration_limit",
+        "records": [
+          {
+            "k": 0,
+            "x": 2.0,
+            "gradient": 4.0,
+            "delta": -3.9999999999999996,
+            "loss": 4.0,
+            "error": 2.0
+          },
+          {
+            "k": 1,
+            "x": -1.9999999999999996,
+            "gradient": -3.999999999999999,
+            "delta": 3.9999999999999987,
+            "loss": 3.9999999999999982,
+            "error": 1.9999999999999996
+          },
+          {
+            "k": 2,
+            "x": 1.9999999999999991,
+            "gradient": 3.9999999999999982,
+            "delta": -3.999999999999998,
+            "loss": 3.9999999999999964,
+            "error": 1.9999999999999991
+          },
+          {
+            "k": 3,
+            "x": -1.9999999999999987,
+            "gradient": -3.9999999999999973,
+            "delta": 3.999999999999997,
+            "loss": 3.9999999999999947,
+            "error": 1.9999999999999987
+          },
+          {
+            "k": 4,
+            "x": 1.9999999999999982,
+            "gradient": 3.9999999999999964,
+            "delta": null,
+            "loss": 3.999999999999993,
+            "error": 1.9999999999999982
+          }
+        ]
+      }
+    },
+    {
+      "name": "above the sustained boundary",
+      "inputs": {
+        "a": 2,
+        "eta": 1.0000000000000002,
+        "x0": 2,
+        "iterations": 4,
+        "tolerance": 1e-08
+      },
+      "expected": {
+        "r": -1.0000000000000004,
+        "q": 1.0000000000000004,
+        "regime": "oscillatory_divergent",
+        "stability": "unstable",
+        "actualIterations": null,
+        "stopReason": "iteration_limit",
+        "records": [
+          {
+            "k": 0,
+            "x": 2.0,
+            "gradient": 4.0,
+            "delta": -4.000000000000001,
+            "loss": 4.0,
+            "error": 2.0
+          },
+          {
+            "k": 1,
+            "x": -2.000000000000001,
+            "gradient": -4.000000000000002,
+            "delta": 4.000000000000003,
+            "loss": 4.0000000000000036,
+            "error": 2.000000000000001
+          },
+          {
+            "k": 2,
+            "x": 2.0000000000000018,
+            "gradient": 4.0000000000000036,
+            "delta": -4.000000000000004,
+            "loss": 4.000000000000007,
+            "error": 2.0000000000000018
+          },
+          {
+            "k": 3,
+            "x": -2.0000000000000027,
+            "gradient": -4.000000000000005,
+            "delta": 4.000000000000006,
+            "loss": 4.000000000000011,
+            "error": 2.0000000000000027
+          },
+          {
+            "k": 4,
+            "x": 2.0000000000000036,
+            "gradient": 4.000000000000007,
+            "delta": null,
+            "loss": 4.000000000000014,
+            "error": 2.0000000000000036
+          }
+        ]
+      }
+    },
+    {
+      "name": "rounded product looks like the one-step boundary",
+      "inputs": {
+        "a": 3,
+        "eta": 0.3333333333333333,
+        "x0": 2,
+        "iterations": 4,
+        "tolerance": 1e-08
+      },
+      "expected": {
+        "r": 5.551115123125783e-17,
+        "q": 5.551115123125783e-17,
+        "regime": "monotone",
+        "stability": "asymptotically_stable",
+        "actualIterations": 1,
+        "stopReason": "iteration_limit",
+        "records": [
+          {
+            "k": 0,
+            "x": 2.0,
+            "gradient": 6.0,
+            "delta": -2.0,
+            "loss": 6.0,
+            "error": 2.0
+          },
+          {
+            "k": 1,
+            "x": 0.0,
+            "gradient": 0.0,
+            "delta": -0.0,
+            "loss": 0.0,
+            "error": 0.0
+          },
+          {
+            "k": 2,
+            "x": 0.0,
+            "gradient": 0.0,
+            "delta": -0.0,
+            "loss": 0.0,
+            "error": 0.0
+          },
+          {
+            "k": 3,
+            "x": 0.0,
+            "gradient": 0.0,
+            "delta": -0.0,
+            "loss": 0.0,
+            "error": 0.0
+          },
+          {
+            "k": 4,
+            "x": 0.0,
+            "gradient": 0.0,
+            "delta": null,
+            "loss": 0.0,
+            "error": 0.0
+          }
+        ]
+      }
+    },
+    {
+      "name": "rounded product looks like the sustained boundary",
+      "inputs": {
+        "a": 3,
+        "eta": 0.6666666666666666,
+        "x0": 2,
+        "iterations": 4,
+        "tolerance": 1e-08
+      },
+      "expected": {
+        "r": -0.9999999999999999,
+        "q": 0.9999999999999999,
+        "regime": "oscillatory_convergent",
+        "stability": "asymptotically_stable",
+        "actualIterations": null,
+        "stopReason": "iteration_limit",
+        "records": [
+          {
+            "k": 0,
+            "x": 2.0,
+            "gradient": 6.0,
+            "delta": -4.0,
+            "loss": 6.0,
+            "error": 2.0
+          },
+          {
+            "k": 1,
+            "x": -2.0,
+            "gradient": -6.0,
+            "delta": 4.0,
+            "loss": 6.0,
+            "error": 2.0
+          },
+          {
+            "k": 2,
+            "x": 2.0,
+            "gradient": 6.0,
+            "delta": -4.0,
+            "loss": 6.0,
+            "error": 2.0
+          },
+          {
+            "k": 3,
+            "x": -2.0,
+            "gradient": -6.0,
+            "delta": 4.0,
+            "loss": 6.0,
+            "error": 2.0
+          },
+          {
+            "k": 4,
+            "x": 2.0,
+            "gradient": 6.0,
+            "delta": null,
+            "loss": 6.0,
+            "error": 2.0
+          }
+        ]
+      }
+    },
+    {
+      "name": "below the rounded tolerance",
+      "inputs": {
+        "a": 1,
+        "eta": 0.3,
+        "x0": 2,
+        "iterations": 4,
+        "tolerance": 1.3999999999999997
+      },
+      "expected": {
+        "r": 0.7,
+        "q": 0.7,
+        "regime": "monotone",
+        "stability": "asymptotically_stable",
+        "actualIterations": 2,
+        "stopReason": "iteration_limit",
+        "records": [
+          {
+            "k": 0,
+            "x": 2.0,
+            "gradient": 2.0,
+            "delta": -0.6,
+            "loss": 2.0,
+            "error": 2.0
+          },
+          {
+            "k": 1,
+            "x": 1.4,
+            "gradient": 1.4,
+            "delta": -0.42,
+            "loss": 0.9799999999999999,
+            "error": 1.4
+          },
+          {
+            "k": 2,
+            "x": 0.98,
+            "gradient": 0.98,
+            "delta": -0.294,
+            "loss": 0.48019999999999996,
+            "error": 0.98
+          },
+          {
+            "k": 3,
+            "x": 0.6859999999999999,
+            "gradient": 0.6859999999999999,
+            "delta": -0.20579999999999998,
+            "loss": 0.23529799999999995,
+            "error": 0.6859999999999999
+          },
+          {
+            "k": 4,
+            "x": 0.48019999999999996,
+            "gradient": 0.48019999999999996,
+            "delta": null,
+            "loss": 0.11529601999999999,
+            "error": 0.48019999999999996
+          }
+        ]
+      }
+    },
+    {
+      "name": "at the rounded tolerance",
+      "inputs": {
+        "a": 1,
+        "eta": 0.3,
+        "x0": 2,
+        "iterations": 4,
+        "tolerance": 1.4
+      },
+      "expected": {
+        "r": 0.7,
+        "q": 0.7,
+        "regime": "monotone",
+        "stability": "asymptotically_stable",
+        "actualIterations": 1,
+        "stopReason": "iteration_limit",
+        "records": [
+          {
+            "k": 0,
+            "x": 2.0,
+            "gradient": 2.0,
+            "delta": -0.6,
+            "loss": 2.0,
+            "error": 2.0
+          },
+          {
+            "k": 1,
+            "x": 1.4,
+            "gradient": 1.4,
+            "delta": -0.42,
+            "loss": 0.9799999999999999,
+            "error": 1.4
+          },
+          {
+            "k": 2,
+            "x": 0.98,
+            "gradient": 0.98,
+            "delta": -0.294,
+            "loss": 0.48019999999999996,
+            "error": 0.98
+          },
+          {
+            "k": 3,
+            "x": 0.6859999999999999,
+            "gradient": 0.6859999999999999,
+            "delta": -0.20579999999999998,
+            "loss": 0.23529799999999995,
+            "error": 0.6859999999999999
+          },
+          {
+            "k": 4,
+            "x": 0.48019999999999996,
+            "gradient": 0.48019999999999996,
+            "delta": null,
+            "loss": 0.11529601999999999,
+            "error": 0.48019999999999996
+          }
+        ]
+      }
+    },
+    {
+      "name": "above the rounded tolerance",
+      "inputs": {
+        "a": 1,
+        "eta": 0.3,
+        "x0": 2,
+        "iterations": 4,
+        "tolerance": 1.4000000000000001
+      },
+      "expected": {
+        "r": 0.7,
+        "q": 0.7,
+        "regime": "monotone",
+        "stability": "asymptotically_stable",
+        "actualIterations": 1,
+        "stopReason": "iteration_limit",
+        "records": [
+          {
+            "k": 0,
+            "x": 2.0,
+            "gradient": 2.0,
+            "delta": -0.6,
+            "loss": 2.0,
+            "error": 2.0
+          },
+          {
+            "k": 1,
+            "x": 1.4,
+            "gradient": 1.4,
+            "delta": -0.42,
+            "loss": 0.9799999999999999,
+            "error": 1.4
+          },
+          {
+            "k": 2,
+            "x": 0.98,
+            "gradient": 0.98,
+            "delta": -0.294,
+            "loss": 0.48019999999999996,
+            "error": 0.98
+          },
+          {
+            "k": 3,
+            "x": 0.6859999999999999,
+            "gradient": 0.6859999999999999,
+            "delta": -0.20579999999999998,
+            "loss": 0.23529799999999995,
+            "error": 0.6859999999999999
+          },
+          {
+            "k": 4,
+            "x": 0.48019999999999996,
+            "gradient": 0.48019999999999996,
+            "delta": null,
+            "loss": 0.11529601999999999,
+            "error": 0.48019999999999996
+          }
+        ]
+      }
+    },
+    {
+      "name": "step too small for observable motion",
+      "inputs": {
+        "a": 1,
+        "eta": 5e-324,
+        "x0": 1,
+        "iterations": 4,
+        "tolerance": 0.5
+      },
+      "expected": {
+        "r": 1.0,
+        "q": 1.0,
+        "regime": "monotone",
+        "stability": "asymptotically_stable",
+        "actualIterations": null,
+        "stopReason": "iteration_limit",
+        "records": [
+          {
+            "k": 0,
+            "x": 1.0,
+            "gradient": 1.0,
+            "delta": -5e-324,
+            "loss": 0.5,
+            "error": 1.0
+          },
+          {
+            "k": 1,
+            "x": 1.0,
+            "gradient": 1.0,
+            "delta": -5e-324,
+            "loss": 0.5,
+            "error": 1.0
+          },
+          {
+            "k": 2,
+            "x": 1.0,
+            "gradient": 1.0,
+            "delta": -5e-324,
+            "loss": 0.5,
+            "error": 1.0
+          },
+          {
+            "k": 3,
+            "x": 1.0,
+            "gradient": 1.0,
+            "delta": -5e-324,
+            "loss": 0.5,
+            "error": 1.0
+          },
+          {
+            "k": 4,
+            "x": 1.0,
+            "gradient": 1.0,
+            "delta": null,
+            "loss": 0.5,
+            "error": 1.0
+          }
+        ]
+      }
+    },
+    {
+      "name": "nonfinite gradient and objective",
+      "inputs": {
+        "a": 1e+308,
+        "eta": 1e+308,
+        "x0": 10,
+        "iterations": 4,
+        "tolerance": 1e-08
+      },
+      "expected": {
+        "r": null,
+        "q": null,
+        "regime": "oscillatory_divergent",
+        "stability": "unstable",
+        "actualIterations": null,
+        "stopReason": "nonfinite",
+        "records": [
+          {
+            "k": 0,
+            "x": 10.0,
+            "gradient": null,
+            "delta": null,
+            "loss": null,
+            "error": 10.0
+          }
+        ]
+      }
+    },
+    {
+      "name": "nonfinite update",
+      "inputs": {
+        "a": 2,
+        "eta": 1e+308,
+        "x0": 2,
+        "iterations": 4,
+        "tolerance": 1e-08
+      },
+      "expected": {
+        "r": null,
+        "q": null,
+        "regime": "oscillatory_divergent",
+        "stability": "unstable",
+        "actualIterations": null,
+        "stopReason": "nonfinite",
+        "records": [
+          {
+            "k": 0,
+            "x": 2.0,
+            "gradient": 4.0,
+            "delta": null,
+            "loss": 4.0,
+            "error": 2.0
+          }
+        ]
+      }
+    },
+    {
+      "name": "finite objective after an overflowing naive square",
+      "inputs": {
+        "a": 1e-308,
+        "eta": 1,
+        "x0": 1e+200,
+        "iterations": 0,
+        "tolerance": 1e-08
+      },
+      "expected": {
+        "r": 1.0,
+        "q": 1.0,
+        "regime": "monotone",
+        "stability": "asymptotically_stable",
+        "actualIterations": null,
+        "stopReason": "iteration_limit",
+        "records": [
+          {
+            "k": 0,
+            "x": 1e+200,
+            "gradient": 9.999999999999999e-109,
+            "delta": null,
+            "loss": 4.999999999999999e+91,
+            "error": 1e+200
+          }
+        ]
+      }
+    },
+    {
+      "name": "finite objective after an underflowing naive square",
+      "inputs": {
+        "a": 1e+300,
+        "eta": 0,
+        "x0": 1e-200,
+        "iterations": 0,
+        "tolerance": 1e-08
+      },
+      "expected": {
+        "r": 1.0,
+        "q": 1.0,
+        "regime": "stationary",
+        "stability": "stable",
+        "actualIterations": 0,
+        "stopReason": "iteration_limit",
+        "records": [
+          {
+            "k": 0,
+            "x": 1e-200,
+            "gradient": 1e+100,
+            "delta": null,
+            "loss": 5e-101,
+            "error": 1e-200
+          }
+        ]
+      }
+    }
+  ],
+  "symmetric_steps": [
+    {
+      "a": 2,
+      "alpha": 0.5,
+      "etas": [
+        0.25,
+        0.75
+      ]
+    },
+    {
+      "a": 4,
+      "alpha": 0.75,
+      "etas": [
+        0.0625,
+        0.4375
+      ]
+    },
+    {
+      "a": 2.5,
+      "alpha": 0.32,
+      "etas": [
+        0.272,
+        0.528
+      ]
+    },
+    {
+      "a": 0.7,
+      "alpha": 0.1,
+      "etas": [
+        1.2857142857142858,
+        1.5714285714285716
+      ]
+    }
+  ]
+}

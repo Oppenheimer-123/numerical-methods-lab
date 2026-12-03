@@ -1,0 +1,9 @@
+---
+import PageLayout from '../../../layouts/PageLayout.astro';
+import ArticleLayout from '../../../components/ArticleLayout.astro';
+import Article from '../../../content/gradient-en.mdx';
+import { ARTICLE_ROUTE } from '../../../lib/site.mjs';
+---
+<PageLayout lang="en" route={ARTICLE_ROUTE} title="Understanding Gradient Descent" description="An interactive exploration of convergence, oscillation, and dynamical stability.">
+  <ArticleLayout lang="en"><Article /></ArticleLayout>
+</PageLayout>

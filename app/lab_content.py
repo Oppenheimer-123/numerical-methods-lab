@@ -9,7 +9,7 @@ import streamlit as st
 from numerical_lab.root_finding import RootProblem, run_root_experiment
 from numerical_lab.visualization import function_figure
 
-from lab_state import EXAMPLES, REPOSITORY, SUBTITLE, load_example, text
+from lab_state import EXAMPLES, REPOSITORY, SUBTITLE, load_example, navigate, text
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
 CHAPTER = Path("chapters/01-root-finding")
@@ -70,6 +70,14 @@ def overview_page(language, dark):
                 key=f"overview_{example_id}", width="stretch", on_click=load_example,
                 args=(example_id,), kwargs={"open_page": True},
             )
+
+
+    st.subheader(text(language, "Chapter 02 · Optimization", "第 02 章 · 优化"))
+    with st.container(border=True):
+        topic, action = st.columns([5, 2], vertical_alignment="center")
+        topic.markdown("**" + text(language, "2.1 · Gradient Descent Lab", "2.1 · 梯度下降实验室") + "**")
+        action.button(text(language, "Open optimization lab", "打开优化实验室"),
+                      key="overview_gradient", on_click=navigate, args=("gradient",), width="stretch")
 
 
 def _local_target(source, name):

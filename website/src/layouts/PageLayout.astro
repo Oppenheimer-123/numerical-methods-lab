@@ -1,0 +1,57 @@
+---
+import '@fontsource-variable/inter';
+import '@fontsource-variable/jetbrains-mono';
+import '@fontsource-variable/source-serif-4';
+import 'katex/dist/katex.min.css';
+import '../styles/site.css';
+import { REPO, sitePath } from '../lib/site.mjs';
+
+const { lang = 'en', title = 'Numerical Methods Lab', description, route = '' } = Astro.props;
+const zh = lang === 'zh';
+const nav = [
+  [zh ? '首页' : 'Home', sitePath(lang)],
+  [zh ? '项目' : 'Projects', sitePath(lang) + '#projects'],
+  [zh ? '学习路径' : 'Learning Path', sitePath(lang) + '#learning-path'],
+  [zh ? '关于' : 'About', sitePath(lang) + '#about'],
+  ['GitHub', REPO],
+];
+const pageTitle = title === 'Numerical Methods Lab' ? title : `${title} · Numerical Methods Lab`;
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+---
+<!doctype html>
+<html lang={zh ? 'zh-CN' : 'en'}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="dark" />
+    <meta name="description" content={description} />
+    <link rel="icon" type="image/svg+xml" href={`${base}/mark.svg`} />
+    <title>{pageTitle}</title>
+  </head>
+  <body>
+    <a class="skip" href="#main">{zh ? '跳到正文' : 'Skip to content'}</a>
+    <header class="site-header">
+      <div class="shell header-inner">
+        <a class="wordmark" href={sitePath(lang)}>
+          <svg viewBox="0 0 30 30" width="26" height="26" aria-hidden="true">
+            <path d="M4 25h22M7 27V4" fill="none" stroke="currentColor" opacity=".55"/>
+            <path d="M7 22c6-1 10-4 16-15" fill="none" stroke="var(--blue)" stroke-width="1.7" stroke-linecap="round"/>
+            <circle cx="19.5" cy="12.7" r="2" fill="var(--gold)"/>
+          </svg>
+          <span>Numerical Methods Lab</span>
+        </a>
+        <nav aria-label={zh ? '主导航' : 'Main navigation'}>
+          {nav.map(([label, href]) => <a href={href}>{label}{label === 'GitHub' && <span aria-hidden="true"> ↗</span>}</a>)}
+        </nav>
+        <a class="language" href={sitePath(zh ? 'en' : 'zh', route)} hreflang={zh ? 'en' : 'zh-CN'} lang={zh ? 'en' : 'zh-CN'}>{zh ? 'English' : '中文'}</a>
+      </div>
+    </header>
+    <main id="main"><slot /></main>
+    <footer class="site-footer">
+      <div class="shell footer-inner">
+        <p>{zh ? '开源 · 数学严谨 · 可复现实验' : 'Open source · Mathematical rigor · Reproducible experiments'}</p>
+        <div><a href={REPO}>GitHub ↗</a><a href={`${REPO}/blob/main/LICENSE`}>MIT License</a></div>
+      </div>
+    </footer>
+  </body>
+</html>
