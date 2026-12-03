@@ -8,7 +8,9 @@ Zifan Liu, Anhui Normal University · Numerical Methods Lab · Chapter 02, Secti
 
 The report analyzes fixed-step descent on a scalar positive quadratic and compares the exact dynamics with five numerical experiments. It includes the symmetric-step result and the separate half-ULP tolerance example. The mathematical analysis covers constant positive curvature and a fixed learning rate.
 
-[Release `section-2.1-v1.0.0`](https://github.com/Oppenheimer-123/numerical-methods-lab/releases/tag/section-2.1-v1.0.0) · [Section 2.1](../README.md) · [English interactive article](https://oppenheimer-123.github.io/numerical-methods-lab/explorations/gradient-descent/) · [中文交互文章](https://oppenheimer-123.github.io/numerical-methods-lab/zh/explorations/gradient-descent/)
+[Release `section-2.1-v1.0.0`](https://github.com/Oppenheimer-123/numerical-methods-lab/releases/tag/section-2.1-v1.0.0) · [Section 2.1](../README.md) · [English Interactive Article](https://oppenheimer-123.github.io/numerical-methods-lab/explorations/gradient-descent/) · [中文交互文章](https://oppenheimer-123.github.io/numerical-methods-lab/zh/explorations/gradient-descent/)
+
+[Technical Reports](../../../../README.md#technical-reports)
 
 ## Reproduce the experiments
 

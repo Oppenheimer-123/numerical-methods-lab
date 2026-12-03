@@ -1,6 +1,6 @@
 # Chapter 01 — Root Finding
 
-[Book contents](../../README.md) · [中文学习笔记](root_finding_zh.md)
+[Research Chapters](../../README.md#research-chapters) · [Interactive Root-Finding Lab](https://oppenheimer-numerical-lab.streamlit.app/) · [中文学习笔记](root_finding_zh.md)
 
 Given a real scalar function $f$, seek a root $r$ with $f(r)=0$. An algorithm produces approximations $x_k$. When a trusted reference root is available, measure the **absolute forward error** $|x_k-r|$. The **absolute residual** $|f(x_k)|$ can also be measured when the root is unknown.
 
