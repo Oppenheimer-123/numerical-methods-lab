@@ -16,6 +16,8 @@ const files = {
   'stability_regions.svg': `${chapter}/figures/stability_regions.svg`,
   'same_loss.svg': `${chapter}/figures/same_loss.svg`,
   'gradient_descent.gif': `${chapter}/figures/gradient_descent.gif`,
+  'gradient-descent-report.pdf': `${chapter}/report/gradient-descent-report.pdf`,
+  'gradient-descent-report.tex': `${chapter}/report/main.tex`,
 };
 
 export function getStaticPaths() {

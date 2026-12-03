@@ -61,10 +61,8 @@ The current app cannot prove every formula continuous, and its ordinary floating
 | :--- | :--- |
 | 2.1 | [Gradient Descent Lab](chapters/02-optimization/2.1-gradient-descent/README.md) |
 
-Compare actual iterates and exact trajectories, replay steps on a scalar quadratic, and explore how curvature and step size govern stability.
+Section 2.1 is complete and archived as `section-2.1-v1.0.0`. It covers fixed-step gradient descent on a scalar positive quadratic, with five reproducible experiments on convergence, oscillation, and discrete-time stability. [Interactive article](https://oppenheimer-123.github.io/numerical-methods-lab/explorations/gradient-descent/) · [中文交互文章](https://oppenheimer-123.github.io/numerical-methods-lab/zh/explorations/gradient-descent/)
 
-**[Technical Report TR-001 · English PDF](chapters/02-optimization/2.1-gradient-descent/report/gradient-descent-report.pdf)** · [Report and LaTeX sources](chapters/02-optimization/2.1-gradient-descent/README.md#technical-report-tr-001)
-
-[TR-001 中文版（PDF）](chapters/02-optimization/2.1-gradient-descent/report/gradient-descent-report-zh.pdf)
+**[Technical Report TR-001 · English PDF](chapters/02-optimization/2.1-gradient-descent/report/gradient-descent-report.pdf)** · [Report and LaTeX sources](chapters/02-optimization/2.1-gradient-descent/report/README.md)
 
 [Source](src/) · [Tests](tests/) · [MIT License](LICENSE)

@@ -4,7 +4,11 @@
 
 [Chapter 02](../README.md) · [Book contents](../../../README.md) · [Mathematical foundations](mathematical-foundations.md) · [中文学习整理](study-notes-zh.md)
 
+**Completed and archived** · [Section 2.1 release](https://github.com/Oppenheimer-123/numerical-methods-lab/releases/tag/section-2.1-v1.0.0)
+
 Study fixed-step gradient descent on $f(x)=\tfrac12ax^2$, with $a>0$, and use each numerical iterate to connect optimization with discrete-time control. The scalar model gives an exact answer against which to check the algorithm.
+
+[Numerical experiments](#reproduced-experiments) · [Interactive article](https://oppenheimer-123.github.io/numerical-methods-lab/explorations/gradient-descent/) · [中文交互文章](https://oppenheimer-123.github.io/numerical-methods-lab/zh/explorations/gradient-descent/) · [Interactive lab (local Streamlit)](#run-the-lab-locally) · [Reproduction instructions](report/README.md#reproduce-the-experiments)
 
 ## Technical Report TR-001
 
@@ -12,7 +16,7 @@ Study fixed-step gradient descent on $f(x)=\tfrac12ax^2$, with $a>0$, and use ea
 
 **[Read the English report (PDF)](report/gradient-descent-report.pdf)** · [English LaTeX source](report/main.tex)
 
-[阅读中文报告（PDF）](report/gradient-descent-report-zh.pdf) · [中文 LaTeX 源码](report/main-zh.tex)
+[Report archive and build commands](report/README.md)
 
 ## What determines the motion?
 

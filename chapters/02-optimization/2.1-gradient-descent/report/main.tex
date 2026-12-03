@@ -46,9 +46,12 @@
 \newcommand{\repoRoot}{https://github.com/Oppenheimer-123/numerical-methods-lab}
 \newcommand{\dataRoot}{https://github.com/Oppenheimer-123/numerical-methods-lab/tree/f9329994cee70810a039b5589a32e1efdf4565ad/chapters/02-optimization/2.1-gradient-descent}
 \newcommand{\articleurl}{https://oppenheimer-123.github.io/numerical-methods-lab/explorations/gradient-descent/}
-\newcommand{\axislabels}{\sffamily\fontsize{9}{11}\selectfont}
-\newcommand{\plotnotes}{\sffamily\fontsize{8}{10}\selectfont}
-\newcommand{\plotticks}{\sffamily\fontsize{7}{9}\selectfont}
+\newcommand{\baselineFiles}{https://github.com/Oppenheimer-123/numerical-methods-lab/blob/f9329994cee70810a039b5589a32e1efdf4565ad}
+\newcommand{\archiveFiles}{https://github.com/Oppenheimer-123/numerical-methods-lab/blob/section-2.1-v1.0.0/chapters/02-optimization/2.1-gradient-descent/report}
+\newcommand{\articleZhUrl}{https://oppenheimer-123.github.io/numerical-methods-lab/zh/explorations/gradient-descent/}
+\newcommand{\axislabels}{\sffamily\fontsize{9.5}{11.5}\selectfont}
+\newcommand{\plotnotes}{\sffamily\fontsize{8.5}{10.5}\selectfont}
+\newcommand{\plotticks}{\sffamily\fontsize{7.5}{9.5}\selectfont}
 \pgfplotsset{
   report axis/.style={
     axis lines=left, axis line style={muted}, tick align=outside,
@@ -76,7 +79,7 @@ Dynamical Systems Perspective: Convergence, Oscillation, and Stability Analysis}
 \keywords{Gradient descent, convergence, learning rate, discrete-time systems,
 Lyapunov stability, numerical experiments}
 \thanks{Affiliation: \AuthorInstitution. Numerical Methods Lab, Technical Report
-TR-001, Chapter 02, Section 2.1.}
+TR-001, version 1.0.0, Chapter 02, Section 2.1.}
 
 \begin{document}
 \begin{abstract}
@@ -110,13 +113,13 @@ toward an objective value. The associated state sequence can also reveal
 whether an iteration crosses a minimizer, settles on one side, or moves
 farther away.
 
-The question here is how the convergence of fixed-step gradient descent
-can be understood as a discrete-time dynamical system. A scalar positive
-quadratic isolates one curvature and has a known minimizer. Its exact
-iterates give a mathematical basis for comparing state motion, loss, and
-finite-precision results. The comparison of symmetric learning rates then
-gives a concrete example where a loss curve alone leaves the direction of
-motion unresolved.
+We use the exact trajectory of a scalar positive quadratic to explain
+the dynamics of fixed-step gradient descent. The symmetric-step example
+identifies the state information lost when only objective values are
+recorded. The same recurrence then connects optimization to the stability
+of an equilibrium in a discrete-time system. The known minimizer and
+constant curvature let us compare these predictions with finite-precision
+iterates under controlled conditions.
 
 \section{Mathematical Foundations}\label{sec:foundations}
 
@@ -179,7 +182,7 @@ integer \(k\ge0\), including \(x_k=0\) for \(k\ge1\) when \(r=0\).
 \draw[tracegold,line width=.95pt,-{Stealth[length=5pt]}] (axis cs:2,.28) -- (axis cs:1,.28);
 \node[report note,anchor=south east] at (axis cs:2,4) {\(x_0\)};
 \node[report note,anchor=south east] at (axis cs:1,1) {\(x_1\)};
-\node[report note,anchor=west] at (axis cs:1.05,3.3) {Tangent at \(x_0\)};
+\node[report note,anchor=west] at (axis cs:.72,3.38) {Tangent at \(x_0\)};
 \end{axis}
 \end{tikzpicture}
 \caption{A geometric update for \(a=2,\ x_0=2,\ \eta=0.25\).
@@ -443,7 +446,10 @@ The closed-form reference uses the exact rational multiplier of the
 stored inputs and evaluates its power independently with 64-digit
 decimal arithmetic before returning a rounded state. The first-hit
 reference uses the analytic count with high-precision logarithms and
-checks the threshold with rational powers when tractable. The observed
+checks the threshold with exact rational powers when tractable.
+These high-precision comparisons provide a reference for the tested inputs.
+A general certificate for binary64 roundoff would require separate analysis.
+The observed
 first hit is the smallest recorded \(k\) with \(\abs{x_k}\le\varepsilon\),
 including \(k=0\). Recording continues through the experiment horizon
 \(K\) unless a nonfinite diagnostic or update stops the run.
@@ -549,7 +555,7 @@ where these transitions occur as the curvature changes.
 \addplot[muted,densely dotted,forget plot] coordinates {(.86,.5) (5.22,.5)};
 \addplot[only marks,ink,mark=o,mark size=1.9pt,forget plot] coordinates { (1.0,0.5) (2.0,0.5) (3.0,0.5) (4.0,0.5) (4.4,0.5) (5.0,0.5) };
 \node[report note,anchor=west] at (axis cs:2.80,1.22) {Divergent oscillation};
-\node[report note,anchor=west] at (axis cs:1.28,.86) {Damped oscillation};
+\node[report note,anchor=west] at (axis cs:1.28,.83) {Damped oscillation};
 \node[report note,anchor=west] at (axis cs:1.15,.19) {Monotone convergence};
 \node[report note,anchor=west] at (axis cs:1.32,1.70) {\(\eta=2/a\)};
 \node[report note,anchor=west,text=mathblue] at (axis cs:1.03,1.08) {\(\eta=1/a\)};
@@ -652,6 +658,8 @@ of any physical plant or controller design.
 Finite numerical runs provide evidence for the listed parameter
 settings. Their empirical classification, tolerance checks, and
 matching traces complement the proofs in real arithmetic.
+The general mathematical claims follow from those proofs, while the experiments
+establish the reported observations for the chosen settings.
 Near a threshold, and near parameter values that round close to a
 regime boundary, the real model of the stored inputs and the recorded
 iteration require separate interpretation. \Cref{sec:exp5} gives a
@@ -669,15 +677,23 @@ first hit. The resulting link between optimization and discrete-time
 stability is the main learning outcome of the scalar study.
 
 \subsection*{Data and Code Availability}
-The \href{\repoRoot}{Numerical Methods Lab repository} includes the \href{\dataRoot}{revision-pinned experiment directory} at \texttt{f932999}.
-The directory contains the Python runner and its outputs in \code{results/}.
-The output files are \code{iteration\_trace.csv}, \code{summary.json},
-and \code{thresholds.csv}.
-With the project environment active, run the runner from the
-\code{2.1-gradient-descent} folder with \code{python run\_experiments.py --output-dir <directory>}.
-The \href{\articleurl}{companion article} provides interactive demonstrations.
-The source of this manuscript contains the reference list and vector graphics.
-Run \mbox{\code{latexmk -pdf main.tex}} with TeX Live and PGFPlots to compile it.
+The \href{\baselineFiles/src/numerical_lab/gradient_descent.py}{Python implementation},
+\href{\baselineFiles/chapters/02-optimization/2.1-gradient-descent/run_experiments.py}{experiment runner},
+and \href{\dataRoot/results}{raw results} are pinned to \code{f932999}.
+The \href{\archiveFiles/README.md}{reproduction guide} accompanies the
+\href{\archiveFiles/main.tex}{LaTeX source}.
+The \href{\articleurl}{English} and \href{\articleZhUrl}{Chinese}
+companion articles include interactive demonstrations.
+
+With the repository checked out and a Python environment active, run these commands from the repository root.
+\begin{quote}
+\small\ttfamily
+python -m pip install -r requirements.txt -e .\\
+cd chapters/02-optimization/2.1-gradient-descent\\
+python run\_experiments.py --output-dir reproduced
+\end{quote}
+With TeX Live and PGFPlots installed, run \code{latexmk -pdf main.tex}
+from the \code{report} directory.
 
 \subsection*{Acknowledgments}
 This manuscript was prepared with AI assistance as part of an undergraduate

@@ -4,6 +4,8 @@ const implementationUrl = sitePath("en", "data/gradient_descent.py");
 const experimentUrl = sitePath("en", "data/run_experiments.py");
 const notesUrl = sitePath("en", "data/study-notes-zh.md");
 const figureUrl = sitePath("en", "data/same_loss.svg");
+const reportPdf = sitePath("en", "data/gradient-descent-report.pdf");
+const reportSource = sitePath("en", "data/gradient-descent-report.tex");
 
 interface Props { lang: "en" | "zh" }
 const { lang } = Astro.props;
@@ -12,13 +14,29 @@ const hostedLab = import.meta.env.PUBLIC_GRADIENT_LAB_URL?.trim();
 const labUrl = hostedLab || "http://127.0.0.1:8501/?lab=gradient";
 ---
 
+<section class="article-resources article-report" aria-labelledby="technical-report">
+  <div>
+    <h3 id="technical-report">{zh ? "技术报告 TR-001" : "Technical Report TR-001"}</h3>
+    <p>{zh ? "动力系统视角下的梯度下降法" : "Gradient Descent from a Dynamical Systems Perspective"}</p>
+  </div>
+  <div>
+    <a class="report-primary" href={reportPdf}>
+      {zh ? "阅读英文报告（PDF）" : "Read the technical report (PDF)"}
+    </a>
+    <div class="report-actions">
+      <a href={reportPdf} download>{zh ? "下载 PDF" : "Download PDF"}</a>
+      <a href={reportSource} download="main.tex">{zh ? "LaTeX 源码" : "LaTeX source"}</a>
+    </div>
+  </div>
+</section>
+
 <section class="article-resources" aria-label={zh ? "实验室与项目文件" : "Laboratory and project files"} id="laboratory">
   <div>
     <h3>{zh ? "在完整实验室中继续" : "Continue in the full laboratory"}</h3>
     <p>
       {hostedLab
         ? (zh ? "调节参数、逐步回放并下载完整的迭代记录。" : "Change parameters, step through the run, and export its full trace.")
-        : (zh ? "先在本机启动 Streamlit，即可逐步回放并导出完整的迭代记录。" : "Start Streamlit locally to step through the run and export its full trace.")}
+        : (zh ? "完整的梯度下降实验室在本机运行。启动 Streamlit 后可逐步回放并导出迭代记录。" : "The full Gradient Descent Lab runs locally in Streamlit with step-by-step replay and trace export.")}
     </p>
     <a class="article-lab-button" href={labUrl}>
       {hostedLab ? (zh ? "打开梯度下降实验室" : "Open Gradient Descent Lab") : (zh ? "打开本地梯度下降实验室" : "Open local Gradient Descent Lab")}
@@ -40,6 +58,10 @@ const labUrl = hostedLab || "http://127.0.0.1:8501/?lab=gradient";
   .article-resources p { color: var(--muted); margin: 0 0 .9rem; }
   .article-resources ul { margin: 0; align-self: center; padding: 0 0 0 1.1rem; }
   .article-resources li { margin-block: .13rem; }
+  .article-report p { margin-bottom: 0; }
+  .article-report h3 { scroll-margin-top: 6rem; }
+  .report-primary { font-weight: 650; }
+  .report-actions { display: flex; gap: .9rem; font-size: .84rem; }
   .article-lab-button { display: inline-flex; gap: .5rem; align-items: center; border-radius: .4rem; background: var(--gold); color: var(--bg); padding: .48rem .72rem; text-decoration: none; font-weight: 600; }
   .article-lab-button:hover { filter: brightness(1.12); }
   @media (max-width: 590px) { .article-resources { grid-template-columns: minmax(0, 1fr); } }
