@@ -1,0 +1,66 @@
+\begingroup
+\setlength{\parskip}{.2em}
+\section*{Review and practice}
+
+\noindent\begin{minipage}[t]{.49\linewidth}
+\subsection*{Formula reference}
+\renewcommand{\arraystretch}{1.1}
+\noindent\begin{tabularx}{\linewidth}{@{}lY@{}}
+\toprule
+Update & $\xv_{k+1}=\xv_k-\eta\nabla f(\xv_k)$\\
+Error & $\ev_{k+1}=(I-\eta H)\ev_k$\\
+All starts & $0<\eta<2/L$ for $H=H^T\succ0$\\
+Best step & $\eta^*=2/(L+m)$, $q^*=(\kappa-1)/(\kappa+1)$\\
+Decay & Norm $q^k$, loss gap $q^{2k}$\\
+\bottomrule
+\end{tabularx}
+\end{minipage}\hfill
+\begin{minipage}[t]{.47\linewidth}
+\subsection*{Concepts in engineering}
+\renewcommand{\arraystretch}{1.1}
+\noindent\begin{tabularx}{\linewidth}{@{}lY@{}}
+\toprule
+Loss & Score a sensor fit.\\
+Curvature & Limit each step along the descent direction.\\
+Multiplier & Predict decay, oscillation, or growth.\\
+Tolerance & Decide whether the target was met.\\
+\bottomrule
+\end{tabularx}
+\end{minipage}
+
+\subsection*{Four questions}
+\begin{enumerate}[leftmargin=2em,itemsep=1pt]
+\item \textbf{Why does $\eta=0.25$ still converge from $(2,0)^T$?}
+The component with multiplier $-1$ starts at zero. The other shrinks by a factor of $1/2$.
+\item \textbf{If the loss gap falls to $10^{-6}$ of its initial value, does the parameter error drop by the same factor?}
+Along one eigenvector the gap is proportional to squared error, so the error factor is $10^{-3}$.
+\item \textbf{Why can the best fit have a larger error at zero volts than step two?}
+Improvement at the other readings can outweigh the zero-voltage error in the sum of squares.
+\item \textbf{Does crossing the speed target with gain $7$ imply instability?}
+The multiplier is $-0.6$, so its magnitude decreases. Gain $9$ gives constant-amplitude oscillation.
+\end{enumerate}
+
+\subsection*{Planned experiments}
+\noindent\begin{tabularx}{\linewidth}{@{}l>{\raggedright\arraybackslash}p{.41\linewidth}Y@{}}
+\toprule
+Experiment & Setup & What to compare\\
+\midrule
+E01 Rates & Start at $(2,1)^T$ and use the five rates & Signed paths and norms against scalar multipliers.\\
+E02 Coordinates & Supplement B's $H,Q$, $\zv_0=(2,1)^T$, $\ev_0=Q\zv_0$, $\eta=0.2$ & Paths and loss gaps after transformation.\\
+E03 Conditioning & $H=\operatorname{diag}(1,\kappa)$, $\eta^*$, target $10^{-6}$ & First norm target hit vs.\ worst-case count.\\
+E04 Calibration & The three samples, from zero, rates $0.1,0.3,0.75,0.85$ & Fits and losses vs.\ the least-squares reference.\\
+\bottomrule
+\end{tabularx}
+
+\begingroup\small
+\setlength{\parskip}{0pt}
+\begin{thebibliography}{5}
+\setlength{\itemsep}{1pt}
+\bibitem{lab21} Z. Liu, Numerical Methods Lab, \href{https://github.com/Oppenheimer-123/numerical-methods-lab/releases/tag/section-2.1-v1.0.0}{Section 2.1 archive and TR-001}.
+\bibitem{boyd} S. Boyd and L. Vandenberghe, \href{https://web.stanford.edu/~boyd/cvxbook/}{\emph{Convex Optimization}}, Chapters 3 and 9.
+\bibitem{bindelsteps} D. Bindel, Cornell CS 6241, \href{https://www.cs.cornell.edu/courses/cs6241/2025sp/lec/2025-01-30.html}{Sparse least squares and iterations}.
+\bibitem{bindellstsq} D. Bindel, Cornell CS 6210, \href{https://www.cs.cornell.edu/courses/cs6210/2025fa/lec/2025-09-24.html}{Introduction to least squares}.
+\bibitem{mit} M. Dahleh et al., MIT 6.241J, \href{https://ocw.mit.edu/courses/6-241j-dynamic-systems-and-control-spring-2011/pages/readings/}{\emph{Dynamic Systems and Control}}, Chapters 10 and 12--14.
+\end{thebibliography}
+\endgroup
+\endgroup

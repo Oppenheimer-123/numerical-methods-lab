@@ -1,0 +1,71 @@
+\section{Worked example: calibrating a displacement sensor}\label{sec:calibrate}
+\subsection{Turn a good fit into a measurable loss}
+Return to the three voltage--displacement pairs in Section~\ref{sec:start}. Let $\tv=(w,b)^T$, $\nd=3$, and write the $i$th residual as $s_i=wu_i+b-y_i$. The half mean squared loss is
+\begin{equation}
+ J(w,b)=\frac{1}{2\nd}\sum_{i=1}^{\nd}s_i^2
+       =\frac{(b-1)^2+(w+b-2)^2+(2w+b-4)^2}{6}. \label{eq:calib}
+\end{equation}
+Increasing $b$ changes each prediction at rate $1$. Increasing $w$ changes prediction $i$ at rate $u_i$. Thus the partial derivatives with respect to $w$ and $b$ are $\sum_i u_i s_i/\nd$ and $\sum_i s_i/\nd$. The data give
+\[
+ \nabla J(w,b)=
+ \begin{pmatrix}5w/3+b-10/3\\ w+b-7/3\end{pmatrix},
+ \qquad
+ H=\begin{pmatrix}5/3&1\\1&1\end{pmatrix}.
+\]
+Both gradient components depend on both parameters, so changing one parameter also changes the gradient of the other. Put $(u_i,1)$ in row $i$ of the design matrix $X$:
+\[
+ J=\frac{\nn{X\tv-\yv}^2}{2\nd},\quad
+ \nabla J=\frac{X^T(X\tv-\yv)}{\nd},\quad H=\frac{X^TX}{\nd}.
+\]
+The voltage column and the constant column are linearly independent. For nonzero $\vv$, this gives $\vv^T H\vv=\nn{X\vv}^2/\nd>0$. If the voltage column were constant, the data would identify only a combination of gain and offset.\cite{bindellstsq}
+
+\subsection{Find a reference and compute two updates by hand}
+Set both partial derivatives to zero. Subtracting the two equations gives $(2/3)w=1$. With $w+b=7/3$, it follows that
+\[
+ w^*=\frac32,\qquad b^*=\frac56,\qquad
+ (s_1^*,s_2^*,s_3^*)=(-1/6,1/3,-1/6),\qquad J^*=\frac1{36}.
+\]
+In physical units the gain is $1.5\,\mathrm{mm/V}$ and the offset is $(5/6)\,\mathrm{mm}$. The points are noncollinear. The best line minimizes the sum of their three squared residuals.
+
+Start at $\tv_0=(0,0)^T$ and choose $\eta=0.3$. The eigenvalues of $H$ are $(4\pm\sqrt{10})/3$, so the upper endpoint is $2/L\approx0.83772$ and the best worst-case step is $\eta^*=0.75$. Our rate lies in the convergence interval. The first gradient is $(-10/3,-7/3)^T$. Subtracting $\eta$ times this vector gives $\tv_1=(1,0.7)^T$. Both gradient components were negative, so gain and offset rise, taking predictions from zero to $(0.7,1.7,2.7)^T$. The next gradient is $(-29/30,-19/30)^T$, which gives
+\[
+ \tv_2=(1+0.29,\,0.7+0.19)^T=(1.29,0.89)^T.
+\]
+The new predictions are $(0.89,2.18,3.47)^T$. The middle voltage has gone from a slight underestimate to a slight overestimate. The loss drops from $3.5$ to about $0.31167$ and then to $0.05423$. At zero volts, the absolute error after two updates is $0.11\,\mathrm{mm}$, whereas at the optimum it is about $0.167\,\mathrm{mm}$. A better squared loss across the dataset can come at the expense of one reading.
+
+\learningfigure{calibration}{Locate the first two parameter updates from $(0,0)$ on the right, then look at the corresponding fitted lines on the left. The line after 80 floating-point updates is visually close to the analytic fit. The right panel uses contours of the same half mean squared loss.}{fig:calib}
+
+\subsection{Run the code and check the fitted line}
+The working update below is taken directly from the companion script. The first column of $X$ stores the dimensionless voltages and the second contains ones. The matrix product computes all predictions at once, then $X^T$ combines the residuals into the gain and offset gradients after division by the sample count.
+
+\lstinputlisting[firstline=1,lastline=10]{calibration_demo.py}
+
+After 80 NumPy updates, $w\approx1.499893$, $b\approx0.833482$, and $J\approx0.0277777825$. The starting point is saved as \texttt{history[0]}. The script computes half the mean squared residual and calls \texttt{lstsq} for an independent check of $(3/2,5/6)^T$. Linear algebra solves this small problem directly. The iterations let us watch the fit improve one step at a time.
+
+Model training uses samples to choose weights. Calibration uses reference readings to estimate gain and offset, and engineering parameter estimation uses observed responses to fit unknown coefficients. System identification applies the same idea to time-dependent inputs and outputs to fit a dynamic model. In each case, a model predicts measurements and a loss compares predictions with data.
+
+\section{Gradient descent and control engineering}\label{sec:control}
+\subsection{Why can a speed response cross its target repeatedly?}
+In the equation $\sv_{k+1}=A\sv_k$, the state $\sv_k$ carries the information needed for the next step and $A$ is the transition matrix. An equilibrium stays fixed under the update. The quadratic descent error uses $A=I-\eta H$ and has zero as its equilibrium.
+
+Take a simple teaching model with normalized speed $s_k$ and input $u_k$:
+$s_{k+1}=0.8s_k+0.2u_k$. For constant target speed $r$, choose feedback $u_k=r+K_p(r-s_k)$, where $K_p$ is the proportional gain. Set the scalar error to $e_k=s_k-r$. Then $u_k=r-K_p e_k$ and substitution gives
+\[
+ e_{k+1}=0.8(r+e_k)+0.2(r-K_p e_k)-r=(0.8-0.2K_p)e_k.
+\]
+The error tends to zero from every start exactly when $|0.8-0.2K_p|<1$, or $-1<K_p<9$. For nonnegative gains, this becomes $0\le K_p<9$. Gains $1$ and $7$ give multipliers $0.6$ and $-0.6$, the two factors for $\eta=0.2$ in Section~\ref{sec:step}. Gain $9$ gives constant-amplitude oscillation and gain $10$ makes it grow. This equation is a constructed teaching model.
+
+\learningfigure{feedback}{The left panel shows simulated responses from the same initial speed error. Gains $1$ and $7$ preserve the same fraction of the magnitude, while $7$ crosses the target each time. The right panel locates all four gains on the multiplier line. Crossing the $-1$ boundary makes the oscillation grow.}{fig:feedback}
+
+\textbf{Stability and asymptotic stability.}
+Lyapunov stability means small perturbations stay small. Global asymptotic stability also requires the state to return to the equilibrium from every initial condition. In the gradient iteration, $H=H^T$ gives $A^T=A$, and the spectral radius $\rho(A)$ is the largest multiplier magnitude. With $A$ symmetric, stability holds exactly for $\rho(A)\le1$, and global asymptotic stability for $\rho(A)<1$. Supplement C proves this using \eqref{eq:norm} and an eigenvector, and shows what can fail at the boundary without symmetry.\cite{mit}
+
+The quadratic objective gap serves as an energy $V(\ev)=\ev^TH\ev/2$. In the eigenvector coordinates, its change is
+\[
+ \Delta V_k=-\tfrac{\eta}{2}\sum_i\lambda_i^2(2-\eta\lambda_i)z_{i,k}^2.
+\]
+With $0<\eta<2/L$ and $\ev_k\ne0$, this change is strictly negative. The bounds $m\nn{\ev_k}^2/2\le V(\ev_k)\le q^{2k}V(\ev_0)$ show that both energy and error tend to zero in the positive definite quadratic iteration.
+
+\textbf{When should a program stop?}
+On a positive definite quadratic, $\nabla f=H\ev$ gives $\nn{\ev}\le\nn{\nabla f}/m$. With $H=\operatorname{diag}(10^{-6},1)$ and $\ev=(1,0)^T$, the gradient norm is $10^{-6}$ and the parameter error is $1$. Set the tolerance using the curvature scale and cap the update count. Distinguish tolerance met, budget exhausted, stagnation, and nonfinite results. A tiny update can come from the step size or rounding.
+\FloatBarrier

@@ -1,0 +1,98 @@
+% !TeX program = xelatex
+\documentclass[a4paper,11pt]{article}
+\newcommand{\GuideHeader}{Section 2.2 \enspace Supplement}
+\input{guide-style}
+\renewcommand{\thesection}{\Alph{section}}
+\hypersetup{pdftitle={Multivariate Gradient Descent: Supplementary Derivations}}
+\begin{document}
+{\color{LabGold}\bfseries SECTION 2.2 \quad SUPPLEMENTARY DERIVATIONS\par}
+{\huge\bfseries Multivariate Gradient Descent\par}
+{\Large Supplementary Derivations\par}
+\medskip
+This companion follows the guide's notation. A covers convexity, B covers quadratic geometry, C treats stability, and D derives a gradient stopping bound. The proofs use exact real arithmetic.
+
+\section{Stationary points, convexity, and the Hessian test}
+\textbf{Why must a differentiable local minimizer be stationary?}
+Let $\xv^*$ be a local minimizer in an open domain. Along coordinate vector $\bm v_i$, the scalar function $g_i(t)=f(\xv^*+t\bm v_i)$ is minimized locally at $t=0$. Hence $g_i'(0)=\partial_i f(\xv^*)=0$. This holds for every $i$, giving $\nabla f(\xv^*)=0$. The origin is stationary for each of $x^2+y^2$, $-x^2-y^2$, and $x^2-y^2$. Nearby values distinguish them as a minimum, a maximum, and a saddle. Here a saddle is a stationary point with both higher and lower values in every neighborhood.
+
+If $f\in C^2$ and the Hessian at the stationary point $\bm p$ is indefinite, there are two unit directions $\vv_1,\vv_2$ with quadratic form values of opposite sign. Along either one,
+\[
+ f(\bm p+t\vv_j)-f(\bm p)=\tfrac{t^2}{2}\vv_j^T\nabla^2f(\bm p)\vv_j+o(t^2).
+\]
+For sufficiently small nonzero $t$, the leading term controls the sign, giving a saddle. This is a sufficient test. For example, $f(x,y)=x^2-y^4$ has Hessian $\operatorname{diag}(2,0)\succeq0$ at the origin, yet the two axes give opposite signs, so the origin is a saddle. The scalar function $x^3$ has zero first and second derivatives at the origin while taking both signs nearby.
+
+\textbf{Why does the Hessian test for convexity use the whole domain?}
+Let $\Omega\subseteq\RR^n$ be nonempty, open, and convex, and suppose $f\in C^2(\Omega)$. Fix $\xv,\bv\in\Omega$, write $\vv=\bv-\xv$, and consider the segment restriction $g(t)=f(\xv+t\vv)$. If the Hessian is positive semidefinite everywhere, $g''(t)=\vv^T\nabla^2 f(\xv+t\vv)\vv\ge0$, so $g'$ is nondecreasing. For $0<t<1$, its average on $[0,t]$ cannot exceed its average on $[t,1]$:
+\[
+ \frac{g(t)-g(0)}{t}\le\frac{g(1)-g(t)}{1-t}.
+\]
+Rearranging gives $g(t)\le(1-t)g(0)+tg(1)$. The endpoints were arbitrary, so $f$ is convex. If $H$ is everywhere positive definite and the endpoints differ, $\vv\ne0$ and $g''(t)>0$. The comparison of averages becomes strict, giving strict convexity.
+
+For the converse, fix $\xv\in\Omega$ and any direction $\vv$. Because $\Omega$ is open, $\xv\pm h\vv$ lie in the domain for small enough $h>0$. Convexity at their midpoint gives $f(\xv+h\vv)+f(\xv-h\vv)-2f(\xv)\ge0$. Divide by $h^2$ and let $h$ tend to zero using second-order Taylor expansion. This gives $\vv^T\nabla^2 f(\xv)\vv\ge0$ for every direction and point. Thus the Hessian is positive semidefinite throughout the domain. For $x^4$, the derivative $4x^3$ is strictly increasing, giving strict convexity, while $f''(0)=0$. Strict convexity gives at most one minimizer because two minimizers would force a lower value between them. Existence is a separate question. For example, $e^x$ is strictly convex on $\RR$ and its infimum is approached as $x\to-\infty$.
+
+\textbf{Why is a stationary point enough for a convex function?}
+For a differentiable convex function and $0<t\le1$,
+\[
+ \frac{f(\xv+t(\bv-\xv))-f(\xv)}{t}\le f(\bv)-f(\xv).
+\]
+Letting $t\downarrow0$ gives $f(\bv)\ge f(\xv)+\nabla f(\xv)^T(\bv-\xv)$. At a stationary point, the right side equals $f(\xv)$, proving global optimality. Differentiability alone only gives the necessary condition for an interior minimum.
+
+\section{Quadratic equivalences and geometry}
+\textbf{Which assumptions make the three conditions equivalent?}
+Work on all of $\RR^n$ with the unconstrained quadratic $f(\xv)=\xv^TH\xv/2-\cv^T\xv+d$ and real symmetric constant $H$. Positive definiteness gives strict convexity, and completing the square gives
+\[
+ \xv^*=H^{-1}\cv,\qquad
+ f(\xv)-f(\xv^*)=\tfrac12(\xv-\xv^*)^TH(\xv-\xv^*).
+\]
+It follows that there is a unique global minimizer. For the converse, a negative eigenvalue yields a line along which the negative quadratic term dominates the linear term as the displacement grows. The function is unbounded below and its restriction to that line fails convexity. If $H\succeq0$ is singular, take nonzero $\vv$ with $H\vv=0$. Along $\xv+t\vv$, the function equals $f(\xv)-t\cv^T\vv$. This affine restriction rules out strict convexity. If $\cv^T\vv\ne0$, it is unbounded below. If $\cv^T\vv=0$, any minimizer yields an entire line of minimizers. Both cases rule out a unique global minimizer.
+
+\textbf{How do we check the principal axes and match the starting points?}
+The coupled matrix and the basis chosen in the figure are
+\[
+ H=\begin{pmatrix}5&-3\\-3&5\end{pmatrix},\qquad
+ Q=2^{-1/2}\begin{pmatrix}1&-1\\1&1\end{pmatrix}.
+\]
+The roots of $(5-\lambda)^2-9$ are $2$ and $8$, and multiplication gives $Q^THQ=\operatorname{diag}(2,8)=\Lambda$. The eigenvector signs give $\det Q=1$, so the change is a rotation. If $\ev_0=Q\zv_0$, the identity $(I-\eta H)Q=Q(I-\eta\Lambda)$ gives $\ev_k=Q\zv_k$ on every step. Thus $\nn{\ev_k}=\nn{\zv_k}$ and $\ev_k^TH\ev_k=\zv_k^T\Lambda\zv_k$. The matching rule matters: the same pair of coordinate values in two different bases generally represents two different errors.
+
+A contour is centered at the minimizer. With $\zv=Q^T(\xv-\xv^*)$, the level $f(\xv)=f(\xv^*)+\gamma$ gives $\sum_i\lambda_i z_i^2=2\gamma$. Dividing by $2\gamma$ gives the standard two-dimensional ellipse equation. Its squared semiaxis lengths are $2\gamma/\lambda_1$ and $2\gamma/\lambda_2$. The shallow direction has the longest semiaxis and the ratio is $\sqrt{L/m}$. The circle and elongated ellipse use $\gamma=2$ with $H=2I$ and $H=\operatorname{diag}(2,32)$. Their ratios are $1$ and $4$.
+
+\textbf{How should we handle boundary cases?}
+An error direction that attains the largest multiplier magnitude attains the bound in the guide. For $q^*=0$, a nonzero initial error takes one update to move from relative error $1$ to $0$. Zero initial error already meets the target. A component that starts at zero stays zero in exact arithmetic even if its multiplier is critical or unstable. In floating-point experiments, rounding can introduce components absent in the exact initial condition.
+
+Strict convexity alone gives no guarantee for arbitrary fixed rates. For example, $f(x,y)=x^4+y^2$ is strictly convex. With $\eta=1/4$, the update from $(2,0)^T$ jumps to $(-6,0)^T$, taking the objective from $16$ to $1296$. Subsequently $y$ stays zero and $x$ changes to $x(1-x^2)$. Whenever $|x|\ge2$, its magnitude increases by a factor of at least three. The trajectory diverges, illustrating the role of the constant curvature assumption in the quadratic proof.
+
+\section{Stability at the boundary and Lyapunov energy}
+\textbf{The boundary for real symmetric state matrices.}
+The zero equilibrium is Lyapunov stable if for every $\varepsilon>0$ there is a $\delta>0$ such that $\nn{\ev_0}<\delta$ implies $\nn{\ev_k}<\varepsilon$ for all $k\ge0$. Global asymptotic stability also requires every initial state to converge to zero. For a real symmetric $A$, orthogonal diagonalization gives
+\[
+ \nn{A^k\ev_0}\le \rho(A)^k\nn{\ev_0}\qquad (k\ge1).
+\]
+If $\rho(A)\le1$, take $\delta=\varepsilon$. If $\rho(A)>1$, an arbitrarily small nonzero error along an eigenvector attaining that magnitude eventually leaves any fixed neighborhood. If $\rho(A)<1$, every error decays to zero. When $\rho(A)=1$, symmetry gives an eigenvector of $1$ or $-1$ along which the state fails to tend to zero. Thus the two criteria are $\rho(A)\le1$ and $\rho(A)<1$, respectively.
+
+\textbf{What happens at the boundary without symmetry?}
+Take $B=\begin{psmallmatrix}1&1\\0&1\end{psmallmatrix}$, which has spectral radius $1$. Since $(B-I)^2=0$, we have $B^k=I+k(B-I)$. From any arbitrarily small initial vector $(0,\alpha)^T$ with $\alpha>0$, the state at step $k$ is $(k\alpha,\alpha)^T$ and leaves a fixed neighborhood. This shows instability at unit spectral radius. For a real symmetric matrix, the orthogonal basis rules out this accumulation. The global asymptotic stability criterion for a general finite-dimensional discrete linear system is still $\rho(A)<1$.
+
+\textbf{How is the energy difference computed?}
+For the positive definite quadratic, $A=I-\eta H$ is symmetric and commutes with $H$. So
+\begin{align*}
+ V(A\ev)-V(\ev)
+ &=\tfrac12\ev^T(A^THA-H)\ev\\
+ &=\tfrac12\ev^T(-2\eta H^2+\eta^2H^3)\ev\\
+ &=-\tfrac{\eta}{2}\ev^TH^2(2I-\eta H)\ev
+ =-\tfrac{\eta}{2}\sum_i\lambda_i^2(2-\eta\lambda_i)z_i^2 .
+\end{align*}
+For $0<\eta<2/L$, all weights are positive and every nonzero error causes a strict decrease. Also $m\nn{\ev}^2/2\le V(\ev)\le L\nn{\ev}^2/2$ and $V(\ev_k)\le q^{2k}V(\ev_0)$, so the error tends to zero. A decreasing quantity bounded below has a limit. The geometric bound identifies that limit as zero here.
+
+\section{Gradient tolerance and parameter error}
+For a positive definite quadratic, $\nabla f(\xv)=H\ev$. In the eigenvector coordinates,
+\[
+ m^2\sum_i z_i^2\le\nn{H\ev}^2=\sum_i\lambda_i^2 z_i^2\le L^2\sum_i z_i^2.
+\]
+Taking square roots gives $\nn{\nabla f(\xv)}/L\le\nn{\ev}\le\nn{\nabla f(\xv)}/m$. This is a global bound for the quadratic. For a general $C^2$ function, suppose $\nabla f(\xv^*)=0$ and $mI\preceq\nabla^2 f\preceq LI$ with $m>0$ on the segment between $\xv^*$ and $\xv$. Then the averaged Hessian inherits the same bounds, and
+\[
+ \nabla f(\xv)=\left(\int_0^1 \nabla^2 f(\xv^*+t\ev)\,\mathrm dt\right)\ev.
+\]
+The same estimates apply on that segment. Outside a convex neighborhood with uniform bounds, the hypotheses need to be checked again.
+
+Gradient, parameter-change, and objective-change tolerances measure different quantities. A tiny update can reflect a small step or floating-point stagnation. Check the initial gradient and check again after each step. Report tolerance met, nonfinite result, stagnation, and budget exhausted separately. The update count excludes step zero. The calibration script shows a fixed number of floating-point updates.
+\end{document}

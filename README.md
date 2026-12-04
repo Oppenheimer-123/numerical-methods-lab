@@ -51,6 +51,7 @@ On the recorded square-root benchmark, QEB used **9 function evaluations** and b
 | Section | Study |
 | :--- | :--- |
 | 2.1 | [Gradient Descent](chapters/02-optimization/2.1-gradient-descent/README.md) · Archived v1.0.0 |
+| 2.2 | [Multivariate Gradient Descent](chapters/02-optimization/2.2-multivariate-gradient-descent/english-guide/README.md) · Study guide and supplementary derivations |
 
 Section 2.1 studies convergence, oscillation, symmetric learning rates, Lyapunov stability, and the effect of floating-point rounding on when an iterate meets a tolerance.
 

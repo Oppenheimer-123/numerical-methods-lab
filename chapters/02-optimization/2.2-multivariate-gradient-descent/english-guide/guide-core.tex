@@ -1,0 +1,151 @@
+\section{Why do we need multivariate gradient descent?}\label{sec:start}
+Suppose a displacement sensor outputs a voltage $U$, and we want to estimate the displacement $Y$. The table contains three \textbf{synthetic examples}. Once we have these reference readings, how can we estimate displacement from a new voltage?
+
+\begin{center}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Voltage $U$ (V) & 0 & 1 & 2\\
+Reference displacement $Y$ (mm) & 1 & 2 & 4\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Use $1\,\mathrm V$ and $1\,\mathrm{mm}$ as reference scales. Fit $\hat y=wu+b$ to the dimensionless numbers $u=U/(1\,\mathrm V)$ and $y=Y/(1\,\mathrm{mm})$. The gain parameter $w$ sets the slope, so it determines how many millimeters the prediction changes per extra volt. The offset $b$ sets the prediction at zero volts. Raising $b$ shifts every prediction equally. Increasing $w$ changes high-voltage predictions more. We need to choose these two parameters together. After fitting, express the gain in $\mathrm{mm/V}$ and the offset in $\mathrm{mm}$.
+
+The three points are noncollinear, so we need a way to score an entire fit. At each point, take the prediction minus the reference value as the \emph{residual}. Our loss is half the mean of the squared residuals. Squaring gives larger deviations more weight. Gradient descent starts with a trial line, estimates which way to change the parameters to lower the score, and repeats. Section~\ref{sec:calibrate} works through the actual numbers.
+
+Section 2.1 used the scalar function $f(x)=ax^2/2$ with $a>0$. With learning rate $\eta$, the update was $x_{k+1}=(1-\eta a)x_k$. The sign of the multiplier tells us whether the iterate crosses zero, and its magnitude tells us how much error remains.\cite{lab21} With several parameters, one learning rate has to serve every direction. To choose it, we first need to understand what direction and curvature tell us. The proofs below use exact real arithmetic. Captions identify the floating-point demonstrations.
+
+\section{Gradient, Hessian, and the descent rule}\label{sec:gradient}
+Consider $f(x,y)=x^2+4y^2$. Moving the same distance from the origin along each axis increases the function four times as much on the $y$ axis. Figure~\ref{fig:directions} connects a scalar curve, the two-dimensional contours, and the axis slices. A tangent to a contour leaves the function unchanged to first order. One normal points uphill and the other downhill.
+
+\learningfigure{directions}{Start with the marked point and its tangent in the middle panel. The gradient and its negative are perpendicular to the tangent. The slices on the right show the larger curvature along $y$. All curves come from formulas, and the arrows are shortened equally to show direction.}{fig:directions}
+
+\textbf{Which direction decreases the function fastest at this point?}
+Put the partial derivatives in a column, $\gv=\nabla f(\xv)$, where $\xv$ is the parameter vector. If $f$ is differentiable at an interior point $\xv$, then
+\[
+ f(\xv+\bm h)=f(\xv)+\gv^T\bm h+o(\nn{\bm h}).
+\]
+With $\bm h=t\vv$, divide by $t$ and take the limit to get $D_{\vv}f(\xv)=\gv^T\vv$. Fix $\nn{\vv}=1$ for an equal-scale comparison. Cauchy--Schwarz gives
+\[
+ D_{\vv}f(\xv)\ge-|\gv^T\vv|\ge-\nn{\gv}\nn{\vv}=-\nn{\gv}.
+\]
+For $\gv\ne0$, equality in both bounds requires $\vv$ to be collinear with $\gv$ and to point in the opposite direction. Thus $-\gv/\nn{\gv}$ is the unique minimizing unit direction. If $\gv=0$, all first-order directional derivatives vanish. Along a smooth contour, differentiating the constant function value also gives a zero inner product between the gradient and the tangent.
+
+\textbf{How far can we move in that direction?}
+At a fixed point with $\gv\ne0$, choose $\bm h=-\eta\gv$. Since $\nn{\bm h}=\eta\nn{\gv}$ for $\eta>0$,
+\[
+ f(\xv-\eta\gv)-f(\xv)=-\eta\nn{\gv}^2+o(\eta).
+\]
+For sufficiently small positive $\eta$, the new point stays in the domain and the remainder has absolute value at most $\eta\nn{\gv}^2/2$. The function therefore decreases strictly. Repeated use of the direction gives
+\begin{equation}
+ \xv_{k+1}=\xv_k-\eta\nabla f(\xv_k). \label{eq:gd}
+\end{equation}
+The steepest-direction result concerns first-order change among Euclidean unit directions. The small-step condition can depend on the current point. A fixed rate for the entire trajectory needs further information.\cite[Chapter 9]{boyd}
+
+\textbf{Why do different directions tolerate different steps?}
+For $f\in C^2$, the Hessian $H(\xv)$ has entries $\partial_j\partial_i f$, and equality of mixed partials makes it symmetric. Along $\xv+t\vv$, the first derivative is $\nabla f(\xv+t\vv)^T\vv$ and the second is $\vv^T H(\xv+t\vv)\vv$. At $t=0$ with unit $\vv$, this is the second-order rate of change in that direction. In our example,
+\[
+ \nabla f(x,y)=\begin{pmatrix}2x\\8y\end{pmatrix},
+ \qquad H=\begin{pmatrix}2&0\\0&8\end{pmatrix}.
+\]
+Starting at $\xv_0=(2,1)^T$ with $\eta=0.1$ multiplies the two components by $0.8$ and $0.2$ on each step:
+\[
+ \xv_1=(1.6,0.2)^T,\quad \xv_2=(1.28,0.04)^T,\quad
+ \xv_3=(1.024,0.008)^T.
+\]
+After three steps, $y$ is already close to zero while $x$ has much farther to go. A scalar problem has only one such rate to manage.
+
+\begin{quote}\small
+\textbf{Stationary points and convexity.} A local minimum is smallest in a neighborhood, whereas a global minimum is smallest over the domain. A differentiable unconstrained interior minimum has zero gradient. A zero gradient identifies a stationary point, which may be a saddle. At the origin, both $x^2+y^2$ and $x^2-y^2$ have zero gradient, and the latter rises along one axis and falls along the other. Convexity bounds function values on each segment by linear interpolation of the endpoint values. Strict convexity gives a strict inequality between distinct endpoints. For $f\in C^2$ on a nonempty open convex domain, convexity is equivalent to a positive semidefinite Hessian \emph{everywhere}. A positive definite Hessian everywhere implies strict convexity. The strictly convex function $x^4$ has zero second derivative at the origin, so the converse fails. An interior stationary point of a differentiable convex function is a global minimizer. See Supplement A.\cite[Chapter 3]{boyd}
+\end{quote}
+\FloatBarrier
+
+\section{Why does gradient descent converge?}\label{sec:converge}
+The calibration loss is quadratic in its parameters. Section~\ref{sec:calibrate} computes its Hessian. First consider the general model on $\RR^n$,
+\[
+ f(\xv)=\tfrac12\xv^T H\xv-\cv^T\xv+d,\qquad H=H^T\succ0,
+\]
+where $\cv$ is the coefficient vector of the linear term and $d$ is constant. Expand $f(\xv+\bm h)-f(\xv)$. Symmetry combines the two cross terms into $\bm h^T(H\xv-\cv)$ and leaves the second-order term $\bm h^TH\bm h/2$. Hence $\nabla f(\xv)=H\xv-\cv$. Positive definiteness gives $H$ a trivial null space, so the unique stationary point is $\xv^*=H^{-1}\cv$. Set $\ev=\xv-\xv^*$ and $\fstar=f(\xv^*)$. The same expansion yields
+\begin{equation}
+ f(\xv)-\fstar=\ev^T(H\xv^*-\cv)+\tfrac12\ev^T H\ev
+              =\tfrac12\ev^T H\ev. \label{eq:gap}
+\end{equation}
+The right side is zero only at $\ev=0$, so $\xv^*$ is the unique global minimizer. In numerical work, solve $H\xv^*=\cv$. The equivalence of positive definiteness, strict convexity, and a unique global minimizer here applies to an unconstrained quadratic with a real symmetric matrix on all of $\RR^n$. See Supplement B.
+
+\textbf{Why track error?}
+Subtract $\xv^*$ from both sides of \eqref{eq:gd} and cancel the constant term with $H\xv^*=\cv$:
+\begin{equation}
+ \ev_{k+1}=\ev_k-\eta(H\xv_k-\cv)=(I-\eta H)\ev_k. \label{eq:error}
+\end{equation}
+The optimum is now the origin in error coordinates. In the original coordinates, off-diagonal entries of $H$ can make each update depend on other components. The first two panels of Figure~\ref{fig:axes} show the same quadratic before and after choosing coordinates along its principal axes. In the latter coordinates, the directions evolve independently.
+
+\learningfigure{axes}{The first two panels use the same levels and coordinate scale. Aligning the coordinate axes with the principal axes turns the tilted ellipses into axis-aligned ellipses. The last panel compares a circle with a more elongated ellipse for Section~\ref{sec:step}.}{fig:axes}
+
+The spectral theorem gives an orthonormal basis of eigenvectors of the real symmetric matrix $H$. Use those vectors as the columns of $Q$. Then $H=Q\Lambda Q^T$, $\Lambda=\operatorname{diag}(\lambda_i)$ and $Q^TQ=QQ^T=I$. The coordinates $\zv_k=Q^T\ev_k$ preserve length because $\nn{\zv_k}^2=\ev_k^TQQ^T\ev_k$. Multiplying \eqref{eq:error} by $Q^T$ gives
+\[
+ \zv_{k+1}=Q^T(I-\eta H)Q\zv_k=(I-\eta\Lambda)\zv_k,
+ \qquad z_{i,k+1}=(1-\eta\lambda_i)z_{i,k}.
+\]
+Each direction follows its own scalar update from Section 2.1. With $r_i=1-\eta\lambda_i$ we have $z_{i,k}=r_i^k z_{i,0}$ for $k\ge1$. At $k=0$ use the initial value. A component with $r_i=0$ vanishes in one update, and zero initial error stays zero.\cite{bindelsteps}
+
+\textbf{The criterion for convergence from every starting point.}
+Let $m=\min_i\lambda_i>0$ and $L=\max_i\lambda_i$. If $0<\eta<2/L$, then $0<\eta\lambda_i<2$ for every $i$, so $|r_i|<1$. All $z_{i,k}$ tend to zero. Orthogonality then gives $\ev_k\to0$.
+
+Conversely, take the initial error to be a unit eigenvector of $L$. The only multiplier is $1-\eta L$. When $\eta<0$, it exceeds $1$ and the error grows. When $\eta=0$, the error stays unchanged. When $\eta=2/L$, it alternates with constant magnitude, and when $\eta>2/L$, it alternates and grows. Each case rules out convergence for every initial vector. Thus the exact range is $0<\eta<2/L$. For a particular initial vector, it suffices that the multipliers for all its nonzero spectral components have magnitude below one.
+
+\textbf{How much can the error decrease?}
+Let $q=q(\eta)=\max_i|r_i|$. Orthogonality and the component formula give, for $k\ge1$,
+\begin{equation}
+ \nn{\ev_k}^2=\sum_i r_i^{2k}z_{i,0}^2
+ \le q^{2k}\sum_i z_{i,0}^2,\qquad \nn{\ev_k}\le q^k\nn{\ev_0}. \label{eq:norm}
+\end{equation}
+For the objective gap, use \eqref{eq:gap} with the positive eigenvalue weights in the same basis:
+\begin{align}
+ f(\xv_k)-\fstar
+ &=\tfrac12\sum_i\lambda_i r_i^{2k}z_{i,0}^2
+ \le q^{2k}\tfrac12\sum_i\lambda_i z_{i,0}^2
+ =q^{2k}\bigl(f(\xv_0)-\fstar\bigr). \label{eq:loss}
+\end{align}
+Starting along a direction where $|r_i|=q$ attains both bounds. The parameter norm has a worst-case factor $q$ per step, and the objective gap has factor $q^2$ because it uses squared components. Converting the norm bound using only $m$ and $L$ would introduce an extra factor $L/m$. The weighted calculation gives the sharp constant.
+\FloatBarrier
+
+\section{How should we choose the learning rate?}\label{sec:step}
+Return to $x^2+4y^2$ and start at $(2,1)^T$. The steep direction uses $r_y=1-8\eta$, and the shallow direction uses $r_x=1-2\eta$. In Figure~\ref{fig:rates}, the steep component changes sign for both $\eta=0.2$ and $\eta=0.25$. Its magnitude shrinks in the first case and stays constant in the second. The size of the multiplier determines the rate.
+
+\learningfigure{rates}{Direct floating-point updates from the same starting point. The left panel shows the paths for three stable rates. The right panel compares the signed steep-direction components for all five rates.}{fig:rates}
+
+\begin{center}
+\begin{tabularx}{\linewidth}{@{}rrrY@{}}
+\toprule
+$\eta$ & $r_x$ & $r_y$ & Behavior\\
+\midrule
+$0.05$ & $0.90$ & $0.60$ & Same-side decay. The shallow direction keeps $90\%$ on each step.\\
+$0.125$ & $0.75$ & $0$ & One update removes the steep component.\\
+$0.2$ & $0.60$ & $-0.60$ & Equal magnitudes, with the best worst-case rate.\\
+$0.25$ & $0.50$ & $-1$ & The steep component alternates with constant magnitude.\\
+$0.3$ & $0.40$ & $-1.40$ & The steep component alternates and grows.\\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\textbf{Find the best worst-case rate.}
+Write any eigenvalue as $\lambda_i=(1-t)m+tL$ with $0\le t\le1$. By the triangle inequality, $|1-\eta\lambda_i|\le(1-t)|1-\eta m|+t|1-\eta L|$, which is bounded by the larger endpoint value. As both endpoints are eigenvalues, $q(\eta)=\max\{|1-\eta m|,|1-\eta L|\}$.
+
+For $m<L$, put $\bar\eta=2/(L+m)$.
+\begin{itemize}[leftmargin=2em]
+\item For $0\le\eta\le\bar\eta$, $1-\eta m$ is at least both $1-\eta L$ and $\eta L-1$ since $\eta(L-m)\ge0$ and $\eta(L+m)\le2$. Thus $1-\eta m$ is nonnegative and dominates $|1-\eta L|$. The maximum is $q(\eta)=1-\eta m$, which strictly decreases.
+\item For $\eta\ge\bar\eta$, $\eta L-1$ is at least both $\eta m-1$ and $1-\eta m$ since $\eta(L-m)\ge0$ and $\eta(L+m)\ge2$. Thus $\eta L-1$ is nonnegative and dominates $|1-\eta m|$. The maximum is $q(\eta)=\eta L-1$, which strictly increases.
+\end{itemize}
+The two pieces meet at $\bar\eta$. Among all nonnegative fixed rates, the unique minimizer of the \emph{worst-direction factor} is
+\begin{equation}
+ \eta^*=\frac{2}{L+m},\qquad q^*=\frac{L-m}{L+m}. \label{eq:optimal}
+\end{equation}
+A direction with eigenvalue $\lambda_i$ would need $\eta=1/\lambda_i$ to disappear in one step. When $m=L$, we have $H=mI$, so all directions can use $\eta^*=1/m$ and $q^*=0$, recovering the scalar case. For a known initial direction, a different step can yield a faster particular trajectory.
+
+\textbf{See the condition number in the contours.}
+The $2$-norm condition number is $\kappa=\|H\|_2\|H^{-1}\|_2=L/m$. The largest amplification of the positive definite matrix $H$ is $L$ and that of its inverse is $1/m$. Hence $q^*=(\kappa-1)/(\kappa+1)$. Center a contour at $\xv^*$ and write $f=\fstar+\gamma$ with $\gamma>0$. In two dimensions, $\sum_i\lambda_i z_i^2/2=\gamma$, so the semiaxis lengths are $\sqrt{2\gamma/\lambda_i}$. The circle and the elongated ellipse in Figure~\ref{fig:axes} use the same $\gamma$. Their long-to-short semiaxis ratios are $\sqrt\kappa$. As $L$ grows relative to $m$, the steep direction caps the learning rate and the shallow direction may move very slowly.
+
+\textbf{Which error are we reducing to one part in a million?}
+Suppose $\ev_0\ne0$, $0<\tau<1$, and $0<q^*<1$. To guarantee $\nn{\ev_k}/\nn{\ev_0}\le\tau$, the worst direction needs $(q^*)^k\le\tau$. Taking logarithms and dividing by the negative number $\log q^*$ reverses the inequality. The number of updates is $\lceil\log\tau/\log q^*\rceil$. For the target $(f(\xv_k)-\fstar)/(f(\xv_0)-\fstar)\le\tau$, the denominator becomes $2\log q^*$. At $\kappa=100$ and $\tau=10^{-6}$ the two counts are $691$ and $346$. If $q^*=0$, a nonzero initial error meets either target in one update. For $\ev_0=0$, record zero updates and leave both ratios undefined.
+\FloatBarrier
